@@ -1,0 +1,106 @@
+﻿Imports System.ComponentModel
+
+Public Class FrmClientes
+    Private ReadOnly clientes As New BindingList(Of Cliente)
+    Private idAplicado As Integer = 0
+    Private nombreAplicado As String = ""
+    Private Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
+        If MostrarSalir() Then
+            Me.Close()
+        End If
+    End Sub
+    Private Async Sub FrmClientes_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        ConfigurarGrid()
+        BtnModificarCliente.Enabled = False
+        BtnVerCliente.Enabled = False
+        Await RecargarAsync()
+    End Sub
+    Private Sub ConfigurarGrid()
+        With DgvClientes
+            .AutoGenerateColumns = False
+            .Columns.Clear()
+        End With
+
+        AgregarColumna("Id", "Id", 60, fijo:=True)
+        AgregarColumna("Nombre", "Nombre", 120)
+        AgregarColumna("Contacto", "Contacto", 120)
+        AgregarColumna("Correo", "Correo", 140)
+        AgregarColumna("Telefono", "Teléfono", 90)
+    End Sub
+    Private Sub ActualizarTabla()
+        Dim visibles As New BindingList(Of Cliente)
+        For Each cliente As Cliente In clientes
+            If ClienteCoincide(cliente, idAplicado, nombreAplicado) Then
+                visibles.Add(cliente)
+            End If
+        Next
+        DgvClientes.DataSource = visibles
+    End Sub
+    Private Sub AgregarColumna(propiedad As String, rotulo As String, ancho As Integer,
+                           Optional fijo As Boolean = False)
+        Dim columna As New DataGridViewTextBoxColumn With {
+            .Name = propiedad,
+            .DataPropertyName = propiedad,
+            .HeaderText = rotulo,
+            .SortMode = DataGridViewColumnSortMode.NotSortable
+        }
+
+        If fijo Then
+            columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.None
+            columna.Width = ancho
+        Else
+            columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            columna.FillWeight = ancho   ' proporción relativa entre columnas
+        End If
+
+        DgvClientes.Columns.Add(columna)
+    End Sub
+    Private Sub BtnVerCliente_Click(sender As Object, e As EventArgs) Handles BtnVerCliente.Click
+        Using ventana As New FrmDetalleCliente()
+            ventana.ShowDialog(Me)
+        End Using
+    End Sub
+    Private Sub DgvClientes_SelectionChanged(sender As Object, e As EventArgs) Handles DgvClientes.SelectionChanged
+        Dim haySeleccion As Boolean = DgvClientes.CurrentRow IsNot Nothing
+        BtnModificarCliente.Enabled = haySeleccion
+        BtnVerCliente.Enabled = haySeleccion
+    End Sub
+    Private Sub DgvClientes_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvClientes.CellDoubleClick
+        If e.RowIndex >= 0 Then BtnVerCliente.PerformClick()
+    End Sub
+    Private Async Sub BtnRecargar_Click(sender As Object, e As EventArgs) Handles BtnRecargar.Click
+        BtnRecargar.Enabled = False
+        Try
+            Await RecargarAsync()
+        Finally
+            BtnRecargar.Enabled = True
+        End Try
+    End Sub
+    Private Async Function RecargarAsync(Optional altaGuardada As Boolean = False) As Task
+        Try
+            Dim nuevas = Await Api.ConsultarClientesAsync()
+            clientes.Clear()
+            For Each fila As Cliente In nuevas
+                clientes.Add(fila)
+            Next
+            ActualizarTabla()
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error al cargar los clientes",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Function
+    Private Function MostrarSalir() As Boolean
+        Dim ventana As New TaskDialogPage() With {
+            .Caption = "Salir",
+            .Heading = "¿Salir?",
+            .Text = "¿Seguro que quieres salir?",
+            .Icon = TaskDialogIcon.Information,
+            .AllowCancel = True
+        }
+        Dim btnSalir As New TaskDialogButton("&Salir")
+        Dim btnVolver As New TaskDialogButton("&Volver")
+        ventana.Buttons.Add(btnSalir)
+        ventana.Buttons.Add(btnVolver)
+        Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
+    End Function
+End Class
