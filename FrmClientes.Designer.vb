@@ -33,6 +33,7 @@ Partial Class FrmClientes
         BtnModificarCliente = New Button()
         BtnVerCliente = New Button()
         BtnSalir = New Button()
+        BtnRecargar = New Button()
         CType(DgvClientes, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
         ' 
@@ -144,6 +145,17 @@ Partial Class FrmClientes
         BtnVerCliente.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
         BtnVerCliente.TabIndex = 3
         '
+        ' BtnRecargar
+        '
+        BtnRecargar.Name = "BtnRecargar"
+        BtnRecargar.Text = "&Recargar"
+        BtnRecargar.Location = New Point(490, 570)
+        BtnRecargar.Size = New Size(130, 40)
+        BtnRecargar.Margin = New Padding(2, 2, 2, 2)
+        BtnVerCliente.UseVisualStyleBackColor = True
+        BtnVerCliente.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left
+        BtnVerCliente.TabIndex = 4
+        '
         ' BtnSalir
         '
         BtnSalir.Name = "BtnSalir"
@@ -153,7 +165,7 @@ Partial Class FrmClientes
         BtnSalir.Margin = New Padding(2, 2, 2, 2)
         BtnSalir.UseVisualStyleBackColor = True
         BtnSalir.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right
-        BtnSalir.TabIndex = 4
+        BtnSalir.TabIndex = 5
         ' 
         ' FrmClientes
         ' 
@@ -168,6 +180,7 @@ Partial Class FrmClientes
         Controls.Add(BtnModificarCliente)
         Controls.Add(BtnVerCliente)
         Controls.Add(BtnSalir)
+        Controls.Add(BtnRecargar)
         MinimumSize = New Size(1280, 720)
         Name = "FrmClientes"
         StartPosition = FormStartPosition.CenterScreen
@@ -184,5 +197,6 @@ Partial Class FrmClientes
     Friend WithEvents BtnModificarCliente As Button
     Friend WithEvents BtnVerCliente As Button
     Friend WithEvents BtnSalir As Button
+    Friend WithEvents BtnRecargar As Button
 
 End Class
