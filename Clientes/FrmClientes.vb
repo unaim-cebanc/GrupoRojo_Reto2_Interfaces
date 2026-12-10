@@ -56,7 +56,10 @@ Public Class FrmClientes
         DgvClientes.Columns.Add(columna)
     End Sub
     Private Sub BtnVerCliente_Click(sender As Object, e As EventArgs) Handles BtnVerCliente.Click
-        Using ventana As New FrmDetalleCliente()
+        If DgvClientes.CurrentRow Is Nothing Then Return
+        Dim seleccionado As Cliente = TryCast(DgvClientes.CurrentRow.DataBoundItem, Cliente)
+        If seleccionado Is Nothing Then Return
+        Using ventana As New FrmDetalleCliente(seleccionado)
             ventana.ShowDialog(Me)
         End Using
     End Sub

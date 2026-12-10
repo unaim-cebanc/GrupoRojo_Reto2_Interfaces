@@ -4,7 +4,7 @@ Imports System.Text.Json
 
 Public Module Api
     Private ReadOnly api As New HttpClient With {
-        .BaseAddress = New Uri("http://192.168.97.62:2080/"),
+        .BaseAddress = New Uri("http://100.74.200.53:2080/"),
         .Timeout = TimeSpan.FromSeconds(5)
     }
     Private Const Clientes As String = "clientes"
