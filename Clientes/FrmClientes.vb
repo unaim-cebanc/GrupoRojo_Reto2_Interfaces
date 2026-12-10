@@ -55,13 +55,19 @@ Public Class FrmClientes
 
         DgvClientes.Columns.Add(columna)
     End Sub
-    Private Sub BtnVerCliente_Click(sender As Object, e As EventArgs) Handles BtnVerCliente.Click
+    Private Async Sub BtnVerCliente_Click(sender As Object, e As EventArgs) Handles BtnVerCliente.Click
         If DgvClientes.CurrentRow Is Nothing Then Return
         Dim seleccionado As Cliente = TryCast(DgvClientes.CurrentRow.DataBoundItem, Cliente)
         If seleccionado Is Nothing Then Return
-        Using ventana As New FrmDetalleCliente(seleccionado)
-            ventana.ShowDialog(Me)
-        End Using
+        Try
+            Dim cliente As Cliente = Await Api.ConsultarClientePorId(seleccionado.Id)
+            Using ventana As New FrmDetalleCliente(cliente)
+                ventana.ShowDialog(Me)
+            End Using
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error al cargar el cliente",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
     Private Sub DgvClientes_SelectionChanged(sender As Object, e As EventArgs) Handles DgvClientes.SelectionChanged
         Dim haySeleccion As Boolean = DgvClientes.CurrentRow IsNot Nothing
