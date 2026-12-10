@@ -378,11 +378,11 @@ Partial Class FrmDetalleCliente
         ' 
         AutoScaleDimensions = New SizeF(7.0F, 15.0F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1000, 600)
+        ClientSize = New Size(1080, 620)
         Controls.Add(PnlContenido)
         Controls.Add(PnlCabecera)
         Controls.Add(PnlBotones)
-        MinimumSize = New Size(900, 550)
+        MinimumSize = New Size(980, 620)
         Name = "FrmDetalleCliente"
         StartPosition = FormStartPosition.CenterScreen
         Text = "FrmDetalleCliente"

@@ -21,21 +21,24 @@ Public Module ConexionApi
         End Try
     End Function
     Public Async Function CrearConexionAsync() As Task(Of HttpClient)
+        Dim errores As New List(Of String)
         For Each url As String In candidatos
             Dim api As New HttpClient With {
-                .BaseAddress = New Uri(url),
-                .Timeout = TimeSpan.FromSeconds(5)
+                .BaseAddress = New Uri(url)
             }
             Try
-                Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead)
-                    If respuesta.IsSuccessStatusCode Then Return api
+                Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(10))
+                    Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
+                        If respuesta.IsSuccessStatusCode Then Return api
+                    End Using
                 End Using
-            Catch ex As Exception When TypeOf ex Is HttpRequestException
-
+            Catch ex As Exception When TypeOf ex Is HttpRequestException OrElse
+                                       TypeOf ex Is TaskCanceledException
+                errores.Add($"{url}: {ex.ToString()}")
             End Try
             api.Dispose()
         Next
-        Throw New HttpRequestException("No se ha podido conectar a ninguna ruta")
+        Throw New HttpRequestException("No se ha podido conectar a ninguna ruta" & vbCrLf & String.Join(vbCrLf, errores))
     End Function
 End Module
 Public Module Api

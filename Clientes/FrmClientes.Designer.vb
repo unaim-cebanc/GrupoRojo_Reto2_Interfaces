@@ -23,8 +23,8 @@ Partial Class FrmClientes
         Dim DataGridViewCellStyle2 As DataGridViewCellStyle = New DataGridViewCellStyle()
         Dim DataGridViewCellStyle3 As DataGridViewCellStyle = New DataGridViewCellStyle()
         PnlCabecera = New Panel()
-        LblTitulo = New Label()
         LblSubtitulo = New Label()
+        LblTitulo = New Label()
         PnlContenido = New Panel()
         DgvClientes = New DataGridView()
         PnlBotones = New Panel()
@@ -40,218 +40,223 @@ Partial Class FrmClientes
         PnlBotones.SuspendLayout()
         FlpAcciones.SuspendLayout()
         SuspendLayout()
-        '
+        ' 
         ' PnlCabecera
-        '
-        PnlCabecera.BackColor = Color.FromArgb(255, 67, 67)
+        ' 
+        PnlCabecera.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
         PnlCabecera.Controls.Add(LblSubtitulo)
         PnlCabecera.Controls.Add(LblTitulo)
         PnlCabecera.Dock = DockStyle.Top
+        PnlCabecera.Location = New Point(0, 0)
         PnlCabecera.Name = "PnlCabecera"
-        PnlCabecera.Size = New Size(1264, 90)
+        PnlCabecera.Size = New Size(1280, 90)
         PnlCabecera.TabIndex = 2
-        '
+        ' 
+        ' LblSubtitulo
+        ' 
+        LblSubtitulo.AutoSize = True
+        LblSubtitulo.BackColor = Color.Transparent
+        LblSubtitulo.Font = New Font("Segoe UI", 10.0F)
+        LblSubtitulo.ForeColor = Color.FromArgb(CByte(255), CByte(230), CByte(230))
+        LblSubtitulo.Location = New Point(27, 52)
+        LblSubtitulo.Name = "LblSubtitulo"
+        LblSubtitulo.Size = New Size(121, 19)
+        LblSubtitulo.TabIndex = 1
+        LblSubtitulo.Text = "Listado de clientes"
+        ' 
         ' LblTitulo
-        '
+        ' 
         LblTitulo.AutoSize = True
         LblTitulo.BackColor = Color.Transparent
-        LblTitulo.Font = New Font("Segoe UI Semibold", 20.0F, FontStyle.Bold, GraphicsUnit.Point)
+        LblTitulo.Font = New Font("Segoe UI Semibold", 20.0F, FontStyle.Bold)
         LblTitulo.ForeColor = Color.White
         LblTitulo.Location = New Point(24, 12)
         LblTitulo.Name = "LblTitulo"
+        LblTitulo.Size = New Size(114, 37)
         LblTitulo.TabIndex = 0
         LblTitulo.Text = "Clientes"
-        '
-        ' LblSubtitulo
-        '
-        LblSubtitulo.AutoSize = True
-        LblSubtitulo.BackColor = Color.Transparent
-        LblSubtitulo.Font = New Font("Segoe UI", 10.0F, FontStyle.Regular, GraphicsUnit.Point)
-        LblSubtitulo.ForeColor = Color.FromArgb(255, 230, 230)
-        LblSubtitulo.Location = New Point(27, 52)
-        LblSubtitulo.Name = "LblSubtitulo"
-        LblSubtitulo.TabIndex = 1
-        LblSubtitulo.Text = "Listado de clientes"
-        '
+        ' 
         ' PnlContenido
-        '
+        ' 
         PnlContenido.Controls.Add(DgvClientes)
         PnlContenido.Dock = DockStyle.Fill
+        PnlContenido.Location = New Point(0, 90)
         PnlContenido.Name = "PnlContenido"
         PnlContenido.Padding = New Padding(24, 24, 24, 8)
+        PnlContenido.Size = New Size(1280, 558)
         PnlContenido.TabIndex = 0
-        '
+        ' 
         ' DgvClientes
-        '
+        ' 
         DgvClientes.AccessibleName = "Clientes encontrados"
         DgvClientes.AllowUserToAddRows = False
         DgvClientes.AllowUserToDeleteRows = False
         DgvClientes.AllowUserToResizeRows = False
+        DataGridViewCellStyle1.BackColor = Color.FromArgb(CByte(250), CByte(250), CByte(250))
+        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
+        DataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(CByte(40), CByte(40), CByte(40))
+        DgvClientes.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
         DgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         DgvClientes.BackgroundColor = Color.White
         DgvClientes.BorderStyle = BorderStyle.None
         DgvClientes.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal
         DgvClientes.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None
-        DgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        DataGridViewCellStyle2.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
+        DataGridViewCellStyle2.ForeColor = Color.FromArgb(CByte(60), CByte(60), CByte(60))
+        DataGridViewCellStyle2.Padding = New Padding(8, 0, 8, 0)
+        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        DataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(CByte(60), CByte(60), CByte(60))
+        DataGridViewCellStyle2.WrapMode = DataGridViewTriState.False
+        DgvClientes.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
         DgvClientes.ColumnHeadersHeight = 38
+        DgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing
+        DataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = Color.White
+        DataGridViewCellStyle3.Font = New Font("Segoe UI", 9.5F)
+        DataGridViewCellStyle3.ForeColor = Color.FromArgb(CByte(40), CByte(40), CByte(40))
+        DataGridViewCellStyle3.Padding = New Padding(8, 0, 8, 0)
+        DataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
+        DataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(CByte(40), CByte(40), CByte(40))
+        DataGridViewCellStyle3.WrapMode = DataGridViewTriState.False
+        DgvClientes.DefaultCellStyle = DataGridViewCellStyle3
         DgvClientes.Dock = DockStyle.Fill
         DgvClientes.EnableHeadersVisualStyles = False
-        DgvClientes.GridColor = Color.FromArgb(235, 235, 235)
+        DgvClientes.GridColor = Color.FromArgb(CByte(235), CByte(235), CByte(235))
+        DgvClientes.Location = New Point(24, 24)
         DgvClientes.MultiSelect = False
         DgvClientes.Name = "DgvClientes"
         DgvClientes.ReadOnly = True
         DgvClientes.RowHeadersVisible = False
         DgvClientes.RowTemplate.Height = 34
         DgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect
+        DgvClientes.Size = New Size(1232, 526)
         DgvClientes.StandardTab = True
         DgvClientes.TabIndex = 0
-        '
-        ' Estilo cabecera de columnas
-        '
-        DataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle1.BackColor = Color.FromArgb(245, 245, 245)
-        DataGridViewCellStyle1.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold, GraphicsUnit.Point)
-        DataGridViewCellStyle1.ForeColor = Color.FromArgb(60, 60, 60)
-        DataGridViewCellStyle1.Padding = New Padding(8, 0, 8, 0)
-        DataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(245, 245, 245)
-        DataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(60, 60, 60)
-        DataGridViewCellStyle1.WrapMode = DataGridViewTriState.False
-        DgvClientes.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle1
-        '
-        ' Estilo de celdas
-        '
-        DataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft
-        DataGridViewCellStyle2.BackColor = Color.White
-        DataGridViewCellStyle2.Font = New Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point)
-        DataGridViewCellStyle2.ForeColor = Color.FromArgb(40, 40, 40)
-        DataGridViewCellStyle2.Padding = New Padding(8, 0, 8, 0)
-        DataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(255, 226, 226)
-        DataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(40, 40, 40)
-        DataGridViewCellStyle2.WrapMode = DataGridViewTriState.False
-        DgvClientes.DefaultCellStyle = DataGridViewCellStyle2
-        '
-        ' Filas alternas
-        '
-        DataGridViewCellStyle3.BackColor = Color.FromArgb(250, 250, 250)
-        DataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(255, 226, 226)
-        DataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(40, 40, 40)
-        DgvClientes.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle3
-        '
+        ' 
         ' PnlBotones
-        '
+        ' 
         PnlBotones.Controls.Add(FlpAcciones)
         PnlBotones.Controls.Add(BtnSalir)
         PnlBotones.Dock = DockStyle.Bottom
+        PnlBotones.Location = New Point(0, 648)
         PnlBotones.Name = "PnlBotones"
         PnlBotones.Padding = New Padding(24, 12, 24, 20)
-        PnlBotones.Size = New Size(1264, 72)
+        PnlBotones.Size = New Size(1280, 72)
         PnlBotones.TabIndex = 1
-        '
+        ' 
         ' FlpAcciones
-        '
+        ' 
         FlpAcciones.Controls.Add(BtnCrearCliente)
         FlpAcciones.Controls.Add(BtnModificarCliente)
         FlpAcciones.Controls.Add(BtnVerCliente)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
-        FlpAcciones.FlowDirection = FlowDirection.LeftToRight
+        FlpAcciones.Location = New Point(24, 12)
         FlpAcciones.Name = "FlpAcciones"
+        FlpAcciones.Size = New Size(1092, 40)
         FlpAcciones.TabIndex = 0
         FlpAcciones.WrapContents = False
-        '
-        ' BtnCrearCliente (acción principal)
-        '
-        BtnCrearCliente.BackColor = Color.FromArgb(255, 67, 67)
+        ' 
+        ' BtnCrearCliente
+        ' 
+        BtnCrearCliente.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
         BtnCrearCliente.Cursor = Cursors.Hand
         BtnCrearCliente.FlatAppearance.BorderSize = 0
-        BtnCrearCliente.FlatAppearance.MouseDownBackColor = Color.FromArgb(200, 40, 40)
-        BtnCrearCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(230, 52, 52)
+        BtnCrearCliente.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnCrearCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
         BtnCrearCliente.FlatStyle = FlatStyle.Flat
-        BtnCrearCliente.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold, GraphicsUnit.Point)
+        BtnCrearCliente.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
         BtnCrearCliente.ForeColor = Color.White
+        BtnCrearCliente.Location = New Point(0, 0)
         BtnCrearCliente.Margin = New Padding(0, 0, 12, 0)
         BtnCrearCliente.Name = "BtnCrearCliente"
         BtnCrearCliente.Size = New Size(140, 40)
         BtnCrearCliente.TabIndex = 0
         BtnCrearCliente.Text = "&Añadir Cliente"
         BtnCrearCliente.UseVisualStyleBackColor = False
-        '
+        ' 
         ' BtnModificarCliente
-        '
+        ' 
         BtnModificarCliente.Cursor = Cursors.Hand
-        BtnModificarCliente.FlatAppearance.BorderColor = Color.FromArgb(200, 200, 200)
-        BtnModificarCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(245, 245, 245)
+        BtnModificarCliente.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnModificarCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnModificarCliente.FlatStyle = FlatStyle.Flat
         BtnModificarCliente.Font = New Font("Segoe UI", 9.5F)
+        BtnModificarCliente.Location = New Point(152, 0)
         BtnModificarCliente.Margin = New Padding(0, 0, 12, 0)
         BtnModificarCliente.Name = "BtnModificarCliente"
         BtnModificarCliente.Size = New Size(140, 40)
         BtnModificarCliente.TabIndex = 1
         BtnModificarCliente.Text = "&Modificar Cliente"
         BtnModificarCliente.UseVisualStyleBackColor = True
-        '
+        ' 
         ' BtnVerCliente
-        '
+        ' 
         BtnVerCliente.Cursor = Cursors.Hand
-        BtnVerCliente.FlatAppearance.BorderColor = Color.FromArgb(200, 200, 200)
-        BtnVerCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(245, 245, 245)
+        BtnVerCliente.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnVerCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnVerCliente.FlatStyle = FlatStyle.Flat
         BtnVerCliente.Font = New Font("Segoe UI", 9.5F)
+        BtnVerCliente.Location = New Point(304, 0)
         BtnVerCliente.Margin = New Padding(0, 0, 12, 0)
         BtnVerCliente.Name = "BtnVerCliente"
         BtnVerCliente.Size = New Size(140, 40)
         BtnVerCliente.TabIndex = 2
         BtnVerCliente.Text = "&Ver Cliente"
         BtnVerCliente.UseVisualStyleBackColor = True
-        '
+        ' 
         ' BtnRecargar
-        '
+        ' 
         BtnRecargar.Cursor = Cursors.Hand
-        BtnRecargar.FlatAppearance.BorderColor = Color.FromArgb(200, 200, 200)
-        BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(245, 245, 245)
+        BtnRecargar.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnRecargar.FlatStyle = FlatStyle.Flat
         BtnRecargar.Font = New Font("Segoe UI", 9.5F)
+        BtnRecargar.Location = New Point(456, 0)
         BtnRecargar.Margin = New Padding(0, 0, 12, 0)
         BtnRecargar.Name = "BtnRecargar"
         BtnRecargar.Size = New Size(140, 40)
         BtnRecargar.TabIndex = 3
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
-        '
+        ' 
         ' BtnSalir
-        '
+        ' 
         BtnSalir.Cursor = Cursors.Hand
         BtnSalir.Dock = DockStyle.Right
-        BtnSalir.FlatAppearance.BorderColor = Color.FromArgb(200, 200, 200)
-        BtnSalir.FlatAppearance.MouseOverBackColor = Color.FromArgb(245, 245, 245)
+        BtnSalir.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnSalir.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnSalir.FlatStyle = FlatStyle.Flat
         BtnSalir.Font = New Font("Segoe UI", 9.5F)
+        BtnSalir.Location = New Point(1116, 12)
         BtnSalir.Name = "BtnSalir"
         BtnSalir.Size = New Size(140, 40)
         BtnSalir.TabIndex = 1
         BtnSalir.Text = "&Salir"
         BtnSalir.UseVisualStyleBackColor = True
-        '
+        ' 
         ' FrmClientes
-        '
+        ' 
         AutoScaleDimensions = New SizeF(96.0F, 96.0F)
         AutoScaleMode = AutoScaleMode.Dpi
         BackColor = Color.White
-        ClientSize = New Size(1264, 681)
+        ClientSize = New Size(1280, 720)
         Controls.Add(PnlContenido)
         Controls.Add(PnlBotones)
         Controls.Add(PnlCabecera)
         Font = New Font("Segoe UI", 9.0F)
-        MinimumSize = New Size(1000, 600)
+        MinimumSize = New Size(1080, 620)
         Name = "FrmClientes"
         StartPosition = FormStartPosition.CenterScreen
         Text = "Clientes"
         PnlCabecera.ResumeLayout(False)
         PnlCabecera.PerformLayout()
-        CType(DgvClientes, ComponentModel.ISupportInitialize).EndInit()
         PnlContenido.ResumeLayout(False)
-        FlpAcciones.ResumeLayout(False)
+        CType(DgvClientes, ComponentModel.ISupportInitialize).EndInit()
         PnlBotones.ResumeLayout(False)
+        FlpAcciones.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
 

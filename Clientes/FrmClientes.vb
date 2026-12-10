@@ -78,14 +78,21 @@ Public Class FrmClientes
         If e.RowIndex >= 0 Then BtnVerCliente.PerformClick()
     End Sub
     Private Async Sub BtnRecargar_Click(sender As Object, e As EventArgs) Handles BtnRecargar.Click
-        BtnRecargar.Enabled = False
-        Try
-            Await RecargarAsync()
-        Finally
-            BtnRecargar.Enabled = True
-        End Try
+        Await RecargarAsync()
     End Sub
+    Private Sub BtnCrearCliente_Click(sender As Object, e As EventArgs) Handles BtnCrearCliente.Click
+        Using ventana As New FrmAñadirCliente()
+            ventana.ShowDialog(Me)
+        End Using
+    End Sub
+
     Private Async Function RecargarAsync(Optional altaGuardada As Boolean = False) As Task
+        BtnCrearCliente.Enabled = False
+        BtnModificarCliente.Enabled = False
+        BtnVerCliente.Enabled = False
+        BtnRecargar.Enabled = False
+        BtnSalir.Enabled = False
+        UseWaitCursor = True
         Try
             Dim nuevas = Await Api.ConsultarClientesAsync()
             clientes.Clear()
@@ -96,6 +103,13 @@ Public Class FrmClientes
         Catch ex As Exception
             MessageBox.Show(ex.Message, "Error al cargar los clientes",
                         MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Finally
+            BtnCrearCliente.Enabled = True
+            BtnModificarCliente.Enabled = True
+            BtnVerCliente.Enabled = True
+            BtnRecargar.Enabled = True
+            BtnSalir.Enabled = True
+            UseWaitCursor = False
         End Try
     End Function
     Private Function MostrarSalir() As Boolean
@@ -112,4 +126,8 @@ Public Class FrmClientes
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
     End Function
+
+    Private Sub DgvClientes_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvClientes.CellContentClick
+
+    End Sub
 End Class
