@@ -69,6 +69,20 @@ Public Class FrmClientes
                     MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
+    Private Async Sub BtnModificarCliente_Click(sender As Object, e As EventArgs) Handles BtnModificarCliente.Click
+        If DgvClientes.CurrentRow Is Nothing Then Return
+        Dim seleccionado As Cliente = TryCast(DgvClientes.CurrentRow.DataBoundItem, Cliente)
+        If seleccionado Is Nothing Then Return
+        Try
+            Dim cliente As Cliente = Await Api.ConsultarClientePorId(seleccionado.Id)
+            Using ventana As New FrmModificarCliente(cliente)
+                ventana.ShowDialog(Me)
+            End Using
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error al cargar el cliente",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
     Private Sub DgvClientes_SelectionChanged(sender As Object, e As EventArgs) Handles DgvClientes.SelectionChanged
         Dim haySeleccion As Boolean = DgvClientes.CurrentRow IsNot Nothing
         BtnModificarCliente.Enabled = haySeleccion
@@ -126,8 +140,4 @@ Public Class FrmClientes
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
     End Function
-
-    Private Sub DgvClientes_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvClientes.CellContentClick
-
-    End Sub
 End Class

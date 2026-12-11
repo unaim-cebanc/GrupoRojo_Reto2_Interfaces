@@ -14,7 +14,7 @@
         BtnVolver.Enabled = False
         UseWaitCursor = True
         Try
-            Dim nuevoCleinte As New Cliente With {
+            Dim nuevoCliente As New Cliente With {
                 .Nombre = TxtNombre.Text.Trim(),
                 .Contacto = TxtNombre.Text.Trim(),
                 .Correo = TxtCorreo.Text.Trim(),
@@ -25,7 +25,7 @@
                     .CiudadProvincia = TxtCiudadProvincia.Text.Trim()
                 }
             }
-            Await Api.CrearClienteAsync(nuevoCleinte)
+            Await Api.CrearClienteAsync(nuevoCliente)
         Finally
             BtnAñadir.Enabled = True
             BtnVolver.Enabled = True
@@ -33,7 +33,6 @@
             Me.Close()
         End Try
     End Sub
-
     Private Function ValidarCampo(txt As TextBox, etiqueta As String, min As Integer, max As Integer) As String
         Dim valor As String = txt.Text.Trim()
 
