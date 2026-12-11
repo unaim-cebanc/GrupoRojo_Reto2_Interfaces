@@ -16,4 +16,13 @@
     End Function
 
 
+    Public Function OportunidadCoincide(oportunidad As Oportunidad, texto As String, etapa As String) As Boolean
+        Dim coincideTexto As Boolean = String.IsNullOrEmpty(texto) OrElse
+            (oportunidad.Asunto IsNot Nothing AndAlso oportunidad.Asunto.Contains(texto, StringComparison.OrdinalIgnoreCase)) OrElse
+            (oportunidad.NombreCliente IsNot Nothing AndAlso oportunidad.NombreCliente.Contains(texto, StringComparison.OrdinalIgnoreCase))
+        Dim coincideEtapa As Boolean = String.IsNullOrEmpty(etapa) OrElse
+            String.Equals(oportunidad.Etapa, etapa, StringComparison.OrdinalIgnoreCase)
+        Return coincideTexto AndAlso coincideEtapa
+    End Function
+
 End Module

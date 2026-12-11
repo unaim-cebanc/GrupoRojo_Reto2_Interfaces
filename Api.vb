@@ -69,4 +69,18 @@ Public Module Api
         respuesta.EnsureSuccessStatusCode()
         Return Await respuesta.Content.ReadFromJsonAsync(Of Producto)
     End Function
+
+    Private Const Oportunidades As String = "oportunidades/"
+    Public Async Function ConsultarOportunidadesAsync() As Task(Of List(Of Oportunidad))
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Oportunidades)
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of Oportunidad))()
+    End Function
+    Public Async Function ConsultarOportunidadPorId(id As Integer) As Task(Of Oportunidad)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Oportunidades & id.ToString())
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of Oportunidad)
+    End Function
 End Module
