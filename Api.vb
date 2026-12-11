@@ -94,6 +94,42 @@ Public Module Api
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Function
+    Public Async Function ModifcarClienteAsync(cliente As Cliente) As Task
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim datos = New With {
+            .id = cliente.Id,
+            .nombre = cliente.Nombre,
+            .contacto = cliente.Contacto,
+            .correo = cliente.Correo,
+            .telefono = cliente.Telefono,
+            .direccion = New With {
+                .calle = cliente.Direccion.Calle,
+                .codigo_postal = cliente.Direccion.CodigoPostal,
+                .ciudad_provincia = cliente.Direccion.CiudadProvincia
+            }
+        }
+        Dim json As String = JsonSerializer.Serialize(datos)
+
+        Try
+            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+                Using res As HttpResponseMessage = Await http.PutAsync(Clientes & datos.id, contenido)
+                    Dim cuerpo As String = Await res.Content.ReadAsStringAsync()
+                    If res.IsSuccessStatusCode Then
+                        MessageBox.Show("El cliente se ha modificado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Else
+                        MessageBox.Show($"Error {res.StatusCode} {res.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    End If
+                End Using
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Function
     Private Const Productos As String = "productos/"
     Public Async Function ConsultarProductosAsync() As Task(Of List(Of Producto))
         Dim http = Await ConexionApi.ObtenerConexionAsync()
