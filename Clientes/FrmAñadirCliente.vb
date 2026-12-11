@@ -8,8 +8,30 @@
     Private Sub BtnVolver_Click(sender As Object, e As EventArgs) Handles BtnVolver.Click
         Me.Close()
     End Sub
-    Private Sub BtnAñadir_Click(sender As Object, e As EventArgs) Handles BtnAñadir.Click
+    Private Async Sub BtnAñadir_Click(sender As Object, e As EventArgs) Handles BtnAñadir.Click
         If Not ValidarFormulario() Then Return
+        BtnAñadir.Enabled = False
+        BtnVolver.Enabled = False
+        UseWaitCursor = True
+        Try
+            Dim nuevoCleinte As New Cliente With {
+                .Nombre = TxtNombre.Text.Trim(),
+                .Contacto = TxtNombre.Text.Trim(),
+                .Correo = TxtCorreo.Text.Trim(),
+                .Telefono = TxtTelefono.Text.Trim(),
+                .Direccion = New Direccion With {
+                    .Calle = TxtCalle.Text.Trim(),
+                    .CodigoPostal = TxtCodigoPostal.Text.Trim(),
+                    .CiudadProvincia = TxtCiudadProvincia.Text.Trim()
+                }
+            }
+            Await Api.CrearClienteAsync(nuevoCleinte)
+        Finally
+            BtnAñadir.Enabled = True
+            BtnVolver.Enabled = True
+            UseWaitCursor = False
+            Me.Close()
+        End Try
     End Sub
 
     Private Function ValidarCampo(txt As TextBox, etiqueta As String, min As Integer, max As Integer) As String

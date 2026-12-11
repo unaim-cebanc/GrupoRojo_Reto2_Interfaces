@@ -1,5 +1,8 @@
 ﻿Imports System.Net.Http
 Imports System.Net.Http.Json
+Imports System.Net.Security
+Imports System.Text
+Imports System.Text.Json
 Imports System.Threading
 Public Module ConexionApi
     Private ReadOnly candidatos As String() = {
@@ -55,7 +58,42 @@ Public Module Api
         respuesta.EnsureSuccessStatusCode()
         Return Await respuesta.Content.ReadFromJsonAsync(Of Cliente)
     End Function
+    Public Async Function CrearClienteAsync(cliente As Cliente) As Task
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
 
+        Dim datos = New With {
+            .nombre = cliente.Nombre,
+            .contacto = cliente.Contacto,
+            .correo = cliente.Correo,
+            .telefono = cliente.Telefono,
+            .direccion = New With {
+                .calle = cliente.Direccion.Calle,
+                .codigo_postal = cliente.Direccion.CodigoPostal,
+                .ciudad_provincia = cliente.Direccion.CiudadProvincia
+            }
+        }
+        Dim json As String = JsonSerializer.Serialize(datos)
+
+        Try
+            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+                Using respuesta As HttpResponseMessage = Await http.PostAsync(Clientes, contenido)
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    If respuesta.IsSuccessStatusCode Then
+                        MessageBox.Show("El cliente se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Else
+                        MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    End If
+                End Using
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Function
     Private Const Productos As String = "productos/"
     Public Async Function ConsultarProductosAsync() As Task(Of List(Of Producto))
         Dim http = Await ConexionApi.ObtenerConexionAsync()
