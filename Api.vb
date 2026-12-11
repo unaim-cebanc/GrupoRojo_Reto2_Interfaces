@@ -55,4 +55,18 @@ Public Module Api
         respuesta.EnsureSuccessStatusCode()
         Return Await respuesta.Content.ReadFromJsonAsync(Of Cliente)
     End Function
+
+    Private Const Productos As String = "productos/"
+    Public Async Function ConsultarProductosAsync() As Task(Of List(Of Producto))
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Productos)
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of Producto))()
+    End Function
+    Public Async Function ConsultarProductoPorId(id As Integer) As Task(Of Producto)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Productos & id.ToString())
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of Producto)
+    End Function
 End Module
