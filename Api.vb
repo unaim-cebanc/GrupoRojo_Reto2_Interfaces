@@ -157,4 +157,83 @@ Public Module Api
         respuesta.EnsureSuccessStatusCode()
         Return Await respuesta.Content.ReadFromJsonAsync(Of Oportunidad)
     End Function
+
+    ' Los pedidos se guardan en la API como presupuestos
+    Private Const Pedidos As String = "presupuestos/"
+    Public Async Function ConsultarPedidosAsync() As Task(Of List(Of Pedido))
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Pedidos)
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of Pedido))()
+    End Function
+    Public Async Function ConsultarPedidoPorId(id As Integer) As Task(Of Pedido)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Pedidos & id.ToString())
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of Pedido)
+    End Function
+    Public Async Function ConsultarLineasPedidoAsync(idPedido As Integer) As Task(Of List(Of LineaPedido))
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync("lineaventa?idPresupuesto=" & idPedido.ToString())
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of LineaPedido))()
+    End Function
+    Public Async Function CrearPedidoAsync(pedido As Pedido, lineas As IEnumerable(Of LineaPedido)) As Task(Of Boolean)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+
+        Dim datos = New With {
+            .idCliente = pedido.IdCliente,
+            .idOportunidad = pedido.IdOportunidad,
+            .fecha = pedido.Fecha.Value.ToString("yyyy-MM-dd"),
+            .estado = pedido.Estado,
+            .fechaValidez = pedido.FechaValidez.Value.ToString("yyyy-MM-dd"),
+            .lineas = lineas.Select(Function(l) New With {
+                .idProducto = l.IdProducto,
+                .descripcion = l.Descripcion,
+                .cantidad = l.Cantidad,
+                .precio = l.Precio,
+                .iva = l.Iva
+            }).ToList()
+        }
+        Dim json As String = JsonSerializer.Serialize(datos)
+
+        Try
+            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+                Using respuesta As HttpResponseMessage = Await http.PostAsync(Pedidos, contenido)
+                    If respuesta.IsSuccessStatusCode Then
+                        MessageBox.Show("El pedido se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        Return True
+                    End If
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Using
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
+    Public Async Function EliminarPedidoAsync(id As Integer) As Task(Of Boolean)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Try
+            Using respuesta As HttpResponseMessage = Await http.DeleteAsync(Pedidos & id.ToString())
+                If respuesta.IsSuccessStatusCode Then Return True
+                Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
 End Module
