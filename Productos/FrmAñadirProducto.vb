@@ -1,6 +1,28 @@
 ﻿Public Class FrmAñadirProducto
+    ' Si es Nothing el formulario da de alta; si no, modifica este producto
+    Private ReadOnly productoEditado As Producto
+
+    Public Sub New()
+        InitializeComponent()
+    End Sub
+
+    Public Sub New(producto As Producto)
+        Me.New()
+        productoEditado = producto
+
+        Text = "Modificar producto"
+        LblTitulo.Text = "Modificar producto"
+        LblSubtitulo.Text = $"Producto nº {producto.Id}"
+        BtnAñadir.Text = "&Guardar cambios"
+
+        TxtNombre.Text = producto.Nombre
+        NudCantidad.Value = Math.Clamp(CDec(producto.Cantidad), NudCantidad.Minimum, NudCantidad.Maximum)
+        NudPrecio.Value = Math.Clamp(producto.Precio, NudPrecio.Minimum, NudPrecio.Maximum)
+    End Sub
+
     Private Sub FrmAñadirProducto_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
         TxtNombre.Focus()
+        TxtNombre.SelectAll()
     End Sub
 
     Private Async Sub BtnAñadir_Click(sender As Object, e As EventArgs) Handles BtnAñadir.Click
@@ -8,12 +30,21 @@
 
         CambiarEstadoBotones(False)
         Try
-            Dim nuevoProducto As New Producto With {
+            Dim producto As New Producto With {
                 .Nombre = TxtNombre.Text.Trim(),
                 .Cantidad = CInt(NudCantidad.Value),
                 .Precio = NudPrecio.Value
             }
-            If Await Api.CrearProductoAsync(nuevoProducto) Then
+
+            Dim guardado As Boolean
+            If productoEditado Is Nothing Then
+                guardado = Await Api.CrearProductoAsync(producto)
+            Else
+                producto.Id = productoEditado.Id
+                guardado = Await Api.ModificarProductoAsync(producto)
+            End If
+
+            If guardado Then
                 DialogResult = DialogResult.OK
                 Close()
             End If

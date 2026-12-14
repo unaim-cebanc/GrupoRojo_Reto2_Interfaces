@@ -135,6 +135,23 @@ Public Class FrmProductos
         End Using
     End Sub
 
+    Private Async Sub BtnModificarProducto_Click(sender As Object, e As EventArgs) Handles BtnModificarProducto.Click
+        If DgvProductos.CurrentRow Is Nothing Then Return
+        Dim seleccionado As Producto = TryCast(DgvProductos.CurrentRow.DataBoundItem, Producto)
+        If seleccionado Is Nothing Then Return
+        Try
+            Dim producto As Producto = Await Api.ConsultarProductoPorId(seleccionado.Id)
+            Using ventana As New FrmAñadirProducto(producto)
+                If ventana.ShowDialog(Me) = DialogResult.OK Then
+                    Await RecargarAsync()
+                End If
+            End Using
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error al cargar el producto",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
 
 
 End Class
