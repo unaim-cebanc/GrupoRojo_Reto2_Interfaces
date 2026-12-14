@@ -126,4 +126,15 @@ Public Class FrmProductos
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
     End Function
+
+    Private Async Sub BtnCrearProducto_Click(sender As Object, e As EventArgs) Handles BtnCrearProducto.Click
+        Using ventana As New FrmAñadirProducto()
+            If ventana.ShowDialog(Me) = DialogResult.OK Then
+                Await RecargarAsync()
+            End If
+        End Using
+    End Sub
+
+
+
 End Class

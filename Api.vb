@@ -144,6 +144,38 @@ Public Module Api
         Return Await respuesta.Content.ReadFromJsonAsync(Of Producto)
     End Function
 
+    Public Async Function CrearProductoAsync(producto As Producto) As Task(Of Boolean)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+
+        Dim datos = New With {
+            .nombre = producto.Nombre,
+            .cantidad = producto.Cantidad,
+            .precio = producto.Precio
+        }
+        Dim json As String = JsonSerializer.Serialize(datos)
+
+        Try
+            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+                Using respuesta As HttpResponseMessage = Await http.PostAsync(Productos, contenido)
+                    If respuesta.IsSuccessStatusCode Then
+                        MessageBox.Show("El producto se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        Return True
+                    End If
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Using
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
+
     Private Const Oportunidades As String = "oportunidades/"
     Public Async Function ConsultarOportunidadesAsync() As Task(Of List(Of Oportunidad))
         Dim http = Await ConexionApi.ObtenerConexionAsync()
