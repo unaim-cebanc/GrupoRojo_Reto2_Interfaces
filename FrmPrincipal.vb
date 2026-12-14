@@ -6,7 +6,7 @@
         AgregarModulo("Oportunidades", "Oportunidades de venta por cliente y etapa", Function() New FrmOportunidades())
         AgregarModulo("Presupuestos", "Presupuestos enviados a clientes", Nothing)
         AgregarModulo("Seguimiento comercial", "Evolución de las oportunidades", Nothing)
-        AgregarModulo("Pedidos", "Pedidos y líneas de venta", Nothing)
+        AgregarModulo("Pedidos", "Pedidos y líneas de venta", Function() New FrmPedidos())
 
         Await ComprobarConexionAsync()
     End Sub
