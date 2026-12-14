@@ -224,6 +224,54 @@ Public Module Api
         Return Await respuesta.Content.ReadFromJsonAsync(Of Oportunidad)
     End Function
 
+
+    ' Si la oportunidad no tiene Id (0) se da de alta con POST; si lo tiene, se modifica con PUT
+    Public Async Function GuardarOportunidadAsync(oportunidad As Oportunidad) As Task(Of Boolean)
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim esNueva As Boolean = oportunidad.Id = 0
+
+        Dim datos As New Dictionary(Of String, Object) From {
+            {"asunto", oportunidad.Asunto},
+            {"idCliente", oportunidad.IdCliente},
+            {"idResponsable", oportunidad.IdResponsable},
+            {"etapa", oportunidad.Etapa},
+            {"fechaIngresoEstimada", FechaApi(oportunidad.FechaIngresoEstimada)},
+            {"fechaCierreEstimada", FechaApi(oportunidad.FechaCierreEstimada)},
+            {"motivoPerdida", oportunidad.MotivoPerdida}
+        }
+        If Not esNueva Then datos("id") = oportunidad.Id
+        Dim json As String = JsonSerializer.Serialize(datos)
+
+        Try
+            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+                Using respuesta As HttpResponseMessage = Await If(esNueva,
+                        http.PostAsync(Oportunidades, contenido),
+                        http.PutAsync(Oportunidades & oportunidad.Id.ToString(), contenido))
+                    If respuesta.IsSuccessStatusCode Then
+                        MessageBox.Show($"La oportunidad se ha {If(esNueva, "creado", "modificado")} correctamente", "OK",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        Return True
+                    End If
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
+                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Using
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
+
+    Private Function FechaApi(fecha As Date?) As String
+        If fecha.HasValue Then Return fecha.Value.ToString("yyyy-MM-dd")
+        Return Nothing
+    End Function
+
     ' Los pedidos se guardan en la API como presupuestos
     Private Const Pedidos As String = "presupuestos/"
     Public Async Function ConsultarPedidosAsync() As Task(Of List(Of Pedido))

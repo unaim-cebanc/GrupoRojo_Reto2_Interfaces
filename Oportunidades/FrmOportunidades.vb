@@ -160,4 +160,30 @@ Public Class FrmOportunidades
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
     End Function
+
+    Private Async Sub BtnCrearOportunidad_Click(sender As Object, e As EventArgs) Handles BtnCrearOportunidad.Click
+        Using ventana As New FrmAñadirOportunidad()
+            If ventana.ShowDialog(Me) = DialogResult.OK Then
+                Await RecargarAsync()
+            End If
+        End Using
+    End Sub
+
+    Private Async Sub BtnModificarOportunidad_Click(sender As Object, e As EventArgs) Handles BtnModificarOportunidad.Click
+        If DgvOportunidades.CurrentRow Is Nothing Then Return
+        Dim seleccionada As Oportunidad = TryCast(DgvOportunidades.CurrentRow.DataBoundItem, Oportunidad)
+        If seleccionada Is Nothing Then Return
+        Try
+            Dim oportunidad As Oportunidad = Await Api.ConsultarOportunidadPorId(seleccionada.Id)
+            Using ventana As New FrmAñadirOportunidad(oportunidad)
+                If ventana.ShowDialog(Me) = DialogResult.OK Then
+                    Await RecargarAsync()
+                End If
+            End Using
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error al cargar la oportunidad",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
 End Class
