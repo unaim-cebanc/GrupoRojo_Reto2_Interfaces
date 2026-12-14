@@ -1,11 +1,13 @@
 ﻿Imports System.ComponentModel
+Imports System.IO
 
 Public Class FrmClientes
     Private ReadOnly clientes As New BindingList(Of Cliente)
     Private idAplicado As Integer = 0
     Private nombreAplicado As String = ""
-    Private Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
+    Private Async Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
         If MostrarSalir() Then
+            Await EjecutarLogger(False)
             Me.Close()
         End If
     End Sub
@@ -13,6 +15,7 @@ Public Class FrmClientes
         ConfigurarGrid()
         BtnModificarCliente.Enabled = False
         BtnVerCliente.Enabled = False
+        Await EjecutarLogger(True)
         Await RecargarAsync()
     End Sub
     Private Sub ConfigurarGrid()
@@ -139,5 +142,17 @@ Public Class FrmClientes
         ventana.Buttons.Add(btnSalir)
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
+    End Function
+    Private Async Function EjecutarLogger(inicio As Boolean) As Task
+        Dim jarPath As String = Path.Combine(AppContext.BaseDirectory, "lib", "logger.jar")
+        Debug.WriteLine(jarPath)
+        Dim psi As New ProcessStartInfo()
+        psi.FileName = "java"
+        psi.Arguments = $"-jar ""{jarPath}"" {inicio.ToString().ToLower()}"
+        psi.UseShellExecute = False
+        psi.CreateNoWindow = True
+        Using p As Process = Process.Start(psi)
+            Await p.WaitForExitAsync()
+        End Using
     End Function
 End Class
