@@ -33,7 +33,7 @@ Partial Class FrmClientes
         BtnModificarCliente = New Button()
         BtnVerCliente = New Button()
         BtnRecargar = New Button()
-        BtnSalir = New Button()
+        BtnVolver = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
         CType(DgvClientes, ComponentModel.ISupportInitialize).BeginInit()
@@ -138,7 +138,7 @@ Partial Class FrmClientes
         ' PnlBotones
         ' 
         PnlBotones.Controls.Add(FlpAcciones)
-        PnlBotones.Controls.Add(BtnSalir)
+        PnlBotones.Controls.Add(BtnVolver)
         PnlBotones.Dock = DockStyle.Bottom
         PnlBotones.Location = New Point(0, 648)
         PnlBotones.Name = "PnlBotones"
@@ -222,20 +222,20 @@ Partial Class FrmClientes
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
         ' 
-        ' BtnSalir
+        ' BtnVolver
         ' 
-        BtnSalir.Cursor = Cursors.Hand
-        BtnSalir.Dock = DockStyle.Right
-        BtnSalir.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnSalir.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
-        BtnSalir.FlatStyle = FlatStyle.Flat
-        BtnSalir.Font = New Font("Segoe UI", 9.5F)
-        BtnSalir.Location = New Point(1116, 12)
-        BtnSalir.Name = "BtnSalir"
-        BtnSalir.Size = New Size(140, 40)
-        BtnSalir.TabIndex = 1
-        BtnSalir.Text = "&Salir"
-        BtnSalir.UseVisualStyleBackColor = True
+        BtnVolver.Cursor = Cursors.Hand
+        BtnVolver.Dock = DockStyle.Right
+        BtnVolver.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnVolver.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnVolver.FlatStyle = FlatStyle.Flat
+        BtnVolver.Font = New Font("Segoe UI", 9.5F)
+        BtnVolver.Location = New Point(1116, 12)
+        BtnVolver.Name = "BtnSalir"
+        BtnVolver.Size = New Size(140, 40)
+        BtnVolver.TabIndex = 1
+        BtnVolver.Text = "&Volver"
+        BtnVolver.UseVisualStyleBackColor = True
         ' 
         ' FrmClientes
         ' 
@@ -252,7 +252,6 @@ Partial Class FrmClientes
         StartPosition = FormStartPosition.CenterScreen
         Text = "Clientes"
         PnlCabecera.ResumeLayout(False)
-        PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         CType(DgvClientes, ComponentModel.ISupportInitialize).EndInit()
         PnlBotones.ResumeLayout(False)
@@ -271,6 +270,6 @@ Partial Class FrmClientes
     Friend WithEvents BtnModificarCliente As Button
     Friend WithEvents BtnVerCliente As Button
     Friend WithEvents BtnRecargar As Button
-    Friend WithEvents BtnSalir As Button
+    Friend WithEvents BtnVolver As Button
 
 End Class

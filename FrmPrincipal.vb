@@ -1,18 +1,26 @@
-﻿Public Class FrmPrincipal
+﻿Imports System.IO
+
+Public Class FrmPrincipal
+    Dim btnClientes As Button
+    Dim btnProductos As Button
+    Dim btnOportunidades As Button
+    Dim btnPresupuestos As Button
+    Dim btnComercial As Button
+    Dim btnPedidos As Button
     Private Async Sub FrmPrincipal_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ' Una línea por módulo. Cuando un módulo esté listo, cambia Nothing por su formulario.
-        AgregarModulo("Clientes", "Alta, consulta y modificación de clientes", Function() New FrmClientes())
-        AgregarModulo("Productos", "Catálogo, existencias y precios", Function() New FrmProductos())
-        AgregarModulo("Oportunidades", "Oportunidades de venta por cliente y etapa", Function() New FrmOportunidades())
-        AgregarModulo("Presupuestos", "Presupuestos enviados a clientes", Nothing)
-        AgregarModulo("Seguimiento comercial", "Evolución de las oportunidades", Nothing)
-        AgregarModulo("Pedidos", "Pedidos y líneas de venta", Nothing)
-
+        btnClientes = AgregarModulo("Clientes", "Alta, consulta y modificación de clientes", Function() New FrmClientes())
+        btnProductos = AgregarModulo("Productos", "Catálogo, existencias y precios", Function() New FrmProductos())
+        btnOportunidades = AgregarModulo("Oportunidades", "Oportunidades de venta por cliente y etapa", Function() New FrmOportunidades())
+        btnPresupuestos = AgregarModulo("Presupuestos", "Presupuestos enviados a clientes", Nothing)
+        btnComercial = AgregarModulo("Seguimiento comercial", "Evolución de las oportunidades", Nothing)
+        btnPedidos = AgregarModulo("Pedidos", "Pedidos y líneas de venta", Nothing)
+        Await EjecutarLogger(True)
         Await ComprobarConexionAsync()
     End Sub
 
     ' Crea una tarjeta de módulo. Si crear es Nothing, el módulo sale como "Próximamente".
-    Private Sub AgregarModulo(titulo As String, descripcion As String, crear As Func(Of Form))
+    Private Function AgregarModulo(titulo As String, descripcion As String, crear As Func(Of Form))
         Dim disponible As Boolean = crear IsNot Nothing
         Dim tarjeta As New Button With {
             .Text = titulo & vbCrLf & If(disponible, descripcion, "Próximamente"),
@@ -35,7 +43,8 @@
             AddHandler tarjeta.Click, Sub() AbrirModulo(crear)
         End If
         FlpModulos.Controls.Add(tarjeta)
-    End Sub
+        Return tarjeta
+    End Function
 
     Private Sub AbrirModulo(crear As Func(Of Form))
         Using ventana As Form = crear()
@@ -46,6 +55,10 @@
     Private Async Function ComprobarConexionAsync() As Task
         LblEstado.Text = "● Conectando con la API..."
         LblEstado.ForeColor = Color.Gray
+        btnClientes.Enabled = False
+        btnProductos.Enabled = False
+        btnOportunidades.Enabled = False
+        UseWaitCursor = True
         Try
             Await ConexionApi.ObtenerConexionAsync()
             LblEstado.Text = "● Conectado a la API"
@@ -53,6 +66,11 @@
         Catch ex As Exception
             LblEstado.Text = "● Sin conexión con la API"
             LblEstado.ForeColor = Color.Firebrick
+        Finally
+            btnClientes.Enabled = True
+            btnProductos.Enabled = True
+            btnOportunidades.Enabled = True
+            UseWaitCursor = False
         End Try
     End Function
 
@@ -73,5 +91,17 @@
         ventana.Buttons.Add(btnSalir)
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
+    End Function
+    Private Async Function EjecutarLogger(inicio As Boolean) As Task
+        Dim jarPath As String = Path.Combine(AppContext.BaseDirectory, "lib", "logger.jar")
+        Debug.WriteLine(jarPath)
+        Dim psi As New ProcessStartInfo()
+        psi.FileName = "java"
+        psi.Arguments = $"-jar ""{jarPath}"" {inicio.ToString().ToLower()}"
+        psi.UseShellExecute = False
+        psi.CreateNoWindow = True
+        Using p As Process = Process.Start(psi)
+            Await p.WaitForExitAsync()
+        End Using
     End Function
 End Class
