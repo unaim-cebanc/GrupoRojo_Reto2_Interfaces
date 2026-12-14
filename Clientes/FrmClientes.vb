@@ -5,17 +5,13 @@ Public Class FrmClientes
     Private ReadOnly clientes As New BindingList(Of Cliente)
     Private idAplicado As Integer = 0
     Private nombreAplicado As String = ""
-    Private Async Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
-        If MostrarSalir() Then
-            Await EjecutarLogger(False)
-            Me.Close()
-        End If
+    Private Sub BtnVolver_Click(sender As Object, e As EventArgs) Handles BtnVolver.Click
+        Me.Close()
     End Sub
     Private Async Sub FrmClientes_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
         BtnModificarCliente.Enabled = False
         BtnVerCliente.Enabled = False
-        Await EjecutarLogger(True)
         Await RecargarAsync()
     End Sub
     Private Sub ConfigurarGrid()
@@ -53,7 +49,7 @@ Public Class FrmClientes
             columna.Width = ancho
         Else
             columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-            columna.FillWeight = ancho   ' proporción relativa entre columnas
+            columna.FillWeight = ancho
         End If
 
         DgvClientes.Columns.Add(columna)
@@ -102,13 +98,12 @@ Public Class FrmClientes
             ventana.ShowDialog(Me)
         End Using
     End Sub
-
     Private Async Function RecargarAsync(Optional altaGuardada As Boolean = False) As Task
         BtnCrearCliente.Enabled = False
         BtnModificarCliente.Enabled = False
         BtnVerCliente.Enabled = False
         BtnRecargar.Enabled = False
-        BtnSalir.Enabled = False
+        BtnVolver.Enabled = False
         UseWaitCursor = True
         Try
             Dim nuevas = Await Api.ConsultarClientesAsync()
@@ -125,34 +120,8 @@ Public Class FrmClientes
             BtnModificarCliente.Enabled = True
             BtnVerCliente.Enabled = True
             BtnRecargar.Enabled = True
-            BtnSalir.Enabled = True
+            BtnVolver.Enabled = True
             UseWaitCursor = False
         End Try
-    End Function
-    Private Function MostrarSalir() As Boolean
-        Dim ventana As New TaskDialogPage() With {
-            .Caption = "Salir",
-            .Heading = "¿Salir?",
-            .Text = "¿Seguro que quieres salir?",
-            .Icon = TaskDialogIcon.Information,
-            .AllowCancel = True
-        }
-        Dim btnSalir As New TaskDialogButton("&Salir")
-        Dim btnVolver As New TaskDialogButton("&Volver")
-        ventana.Buttons.Add(btnSalir)
-        ventana.Buttons.Add(btnVolver)
-        Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
-    End Function
-    Private Async Function EjecutarLogger(inicio As Boolean) As Task
-        Dim jarPath As String = Path.Combine(AppContext.BaseDirectory, "lib", "logger.jar")
-        Debug.WriteLine(jarPath)
-        Dim psi As New ProcessStartInfo()
-        psi.FileName = "java"
-        psi.Arguments = $"-jar ""{jarPath}"" {inicio.ToString().ToLower()}"
-        psi.UseShellExecute = False
-        psi.CreateNoWindow = True
-        Using p As Process = Process.Start(psi)
-            Await p.WaitForExitAsync()
-        End Using
     End Function
 End Class
