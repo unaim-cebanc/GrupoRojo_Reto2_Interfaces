@@ -14,7 +14,7 @@ Public Class FrmPrincipal
         btnOportunidades = AgregarModulo("Oportunidades", "Oportunidades de venta por cliente y etapa", Function() New FrmOportunidades())
         btnPresupuestos = AgregarModulo("Presupuestos", "Presupuestos enviados a clientes", Nothing)
         btnComercial = AgregarModulo("Seguimiento comercial", "Evolución de las oportunidades", Nothing)
-        btnPedidos = AgregarModulo("Pedidos", "Pedidos y líneas de venta", Nothing)
+        btnPedidos = AgregarModulo("Pedidos", "Pedidos y líneas de venta", Function() New FrmPedidos())
         Await EjecutarLogger(True)
         Await ComprobarConexionAsync()
     End Sub
@@ -58,6 +58,7 @@ Public Class FrmPrincipal
         btnClientes.Enabled = False
         btnProductos.Enabled = False
         btnOportunidades.Enabled = False
+        btnPedidos.Enabled = False
         UseWaitCursor = True
         Try
             Await ConexionApi.ObtenerConexionAsync()
@@ -70,6 +71,7 @@ Public Class FrmPrincipal
             btnClientes.Enabled = True
             btnProductos.Enabled = True
             btnOportunidades.Enabled = True
+            btnPedidos.Enabled = True
             UseWaitCursor = False
         End Try
     End Function
