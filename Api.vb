@@ -1,4 +1,5 @@
 ﻿Imports System.Net.Http
+Imports System.Net.Http.Headers
 Imports System.Net.Http.Json
 Imports System.Net.Security
 Imports System.Text
@@ -25,10 +26,22 @@ Public Module ConexionApi
     End Function
     Public Async Function CrearConexionAsync() As Task(Of HttpClient)
         Dim errores As New List(Of String)
+
+        ' El token se lee de la variable de entorno API_TOKEN, nunca se escribe en el código
+        Dim token As String = Environment.GetEnvironmentVariable("API_TOKEN")
+        If String.IsNullOrWhiteSpace(token) Then
+            MessageBox.Show("No está configurada la variable de entorno API_TOKEN." & vbCrLf &
+                            "Podrás consultar los datos, pero el servidor rechazará las altas, modificaciones y borrados.",
+                            "Falta el token de la API", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+
         For Each url As String In candidatos
             Dim api As New HttpClient With {
                 .BaseAddress = New Uri(url)
             }
+            If Not String.IsNullOrWhiteSpace(token) Then
+                api.DefaultRequestHeaders.Authorization = New AuthenticationHeaderValue("Bearer", token.Trim())
+            End If
             Try
                 Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(10))
                     Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
