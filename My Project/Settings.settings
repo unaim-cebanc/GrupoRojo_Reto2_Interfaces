@@ -1,9 +1,5 @@
 ﻿<?xml version='1.0' encoding='utf-8'?>
 <SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
   <Profiles />
-  <Settings>
-    <Setting Name="Token" Type="System.String" Scope="User">
-      <Value Profile="(Default)">73b6f13b2b3f6ef6e188acde16328c04d178d6e5aeae3b2a25eaf6022ec11df5</Value>
-    </Setting>
-  </Settings>
+  <Settings />
 </SettingsFile>
