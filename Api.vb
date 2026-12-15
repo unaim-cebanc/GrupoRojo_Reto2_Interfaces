@@ -1,6 +1,6 @@
 ﻿Imports System.Net.Http
+Imports System.Net.Http.Headers
 Imports System.Net.Http.Json
-Imports System.Net.Security
 Imports System.Text
 Imports System.Text.Json
 Imports System.Threading
@@ -24,11 +24,16 @@ Public Module ConexionApi
         End Try
     End Function
     Public Async Function CrearConexionAsync() As Task(Of HttpClient)
+        Dim token As String = My.Settings.Token
+        If String.IsNullOrWhiteSpace(token) Then
+            Throw New InvalidOperationException("No hay token configurado.")
+        End If
         Dim errores As New List(Of String)
         For Each url As String In candidatos
             Dim api As New HttpClient With {
                 .BaseAddress = New Uri(url)
             }
+            api.DefaultRequestHeaders.Authorization = New AuthenticationHeaderValue("Bearer", token)
             Try
                 Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(10))
                     Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
