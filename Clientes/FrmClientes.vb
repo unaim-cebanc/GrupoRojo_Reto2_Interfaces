@@ -12,6 +12,7 @@ Public Class FrmClientes
         ConfigurarGrid()
         BtnModificarCliente.Enabled = False
         BtnVerCliente.Enabled = False
+        BtnEliminarCliente.Enabled = False
         Await RecargarAsync()
     End Sub
     Private Sub ConfigurarGrid()
@@ -86,7 +87,35 @@ Public Class FrmClientes
         Dim haySeleccion As Boolean = DgvClientes.CurrentRow IsNot Nothing
         BtnModificarCliente.Enabled = haySeleccion
         BtnVerCliente.Enabled = haySeleccion
+        BtnEliminarCliente.Enabled = haySeleccion
     End Sub
+    Private Async Sub BtnEliminarCliente_Click(sender As Object, e As EventArgs) Handles BtnEliminarCliente.Click
+        If DgvClientes.CurrentRow Is Nothing Then Return
+        Dim seleccionado As Cliente = TryCast(DgvClientes.CurrentRow.DataBoundItem, Cliente)
+        If seleccionado Is Nothing Then Return
+        If Not ConfirmarEliminar(seleccionado) Then Return
+
+        BtnEliminarCliente.Enabled = False
+        Try
+            If Await Api.EliminarClienteAsync(seleccionado.Id) Then Await RecargarAsync()
+        Finally
+            BtnEliminarCliente.Enabled = DgvClientes.CurrentRow IsNot Nothing
+        End Try
+    End Sub
+    Private Function ConfirmarEliminar(cliente As Cliente) As Boolean
+        Dim ventana As New TaskDialogPage() With {
+            .Caption = "Eliminar cliente",
+            .Heading = $"¿Eliminar el cliente {cliente.Nombre}?",
+            .Text = "Solo se puede eliminar un cliente sin oportunidades ni presupuestos. Esta acción no se puede deshacer.",
+            .Icon = TaskDialogIcon.Warning,
+            .AllowCancel = True
+        }
+        Dim btnEliminar As New TaskDialogButton("&Eliminar")
+        Dim btnCancelar As New TaskDialogButton("&Cancelar")
+        ventana.Buttons.Add(btnEliminar)
+        ventana.Buttons.Add(btnCancelar)
+        Return TaskDialog.ShowDialog(Me, ventana) Is btnEliminar
+    End Function
     Private Sub DgvClientes_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvClientes.CellDoubleClick
         If e.RowIndex >= 0 Then BtnVerCliente.PerformClick()
     End Sub
@@ -102,6 +131,7 @@ Public Class FrmClientes
         BtnCrearCliente.Enabled = False
         BtnModificarCliente.Enabled = False
         BtnVerCliente.Enabled = False
+        BtnEliminarCliente.Enabled = False
         BtnRecargar.Enabled = False
         BtnVolver.Enabled = False
         UseWaitCursor = True
@@ -119,6 +149,7 @@ Public Class FrmClientes
             BtnCrearCliente.Enabled = True
             BtnModificarCliente.Enabled = True
             BtnVerCliente.Enabled = True
+            BtnEliminarCliente.Enabled = DgvClientes.CurrentRow IsNot Nothing
             BtnRecargar.Enabled = True
             BtnVolver.Enabled = True
             UseWaitCursor = False

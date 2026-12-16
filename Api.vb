@@ -218,6 +218,57 @@ Public Module Api
         Return Nothing
     End Function
 
+    Public Function EliminarClienteAsync(id As Integer) As Task(Of Boolean)
+        Return EliminarAsync(Clientes & id.ToString(), "cliente")
+    End Function
+
+    Public Function EliminarOportunidadAsync(id As Integer) As Task(Of Boolean)
+        Return EliminarAsync(Oportunidades & id.ToString(), "oportunidad")
+    End Function
+
+    ' Borra un recurso de la API. Si tiene datos que dependen de él la API responde 409
+    ' y se enseña su mensaje, que dice qué hay que borrar antes
+    Private Async Function EliminarAsync(ruta As String, recurso As String) As Task(Of Boolean)
+        Try
+            Dim http = Await ConexionApi.ObtenerConexionAsync()
+            Using respuesta As HttpResponseMessage = Await http.DeleteAsync(ruta)
+                If respuesta.IsSuccessStatusCode Then Return True
+                Dim mensaje As String = Await LeerErrorAsync(respuesta)
+                Select Case respuesta.StatusCode
+                    Case Net.HttpStatusCode.Conflict
+                        MessageBox.Show(mensaje, $"No se puede eliminar el {recurso}",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Case Net.HttpStatusCode.NotFound
+                        MessageBox.Show($"El {recurso} ya no existe. Recarga la lista.", "No encontrado",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Case Else
+                        MessageBox.Show($"Error {CInt(respuesta.StatusCode)}: {mensaje}", "Error",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Select
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
+
+    ' La API devuelve los errores como {"error": "texto"}; si no viene así se enseña el cuerpo tal cual
+    Private Async Function LeerErrorAsync(respuesta As HttpResponseMessage) As Task(Of String)
+        Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+        Try
+            Using doc As JsonDocument = JsonDocument.Parse(cuerpo)
+                Dim errorApi As JsonElement
+                If doc.RootElement.TryGetProperty("error", errorApi) Then Return errorApi.GetString()
+            End Using
+        Catch ex As JsonException
+        End Try
+        Return cuerpo
+    End Function
+
     ' Los pedidos se guardan en la API como presupuestos
     Private Const Pedidos As String = "presupuestos/"
     Public Async Function ConsultarPedidosAsync() As Task(Of List(Of Pedido))
