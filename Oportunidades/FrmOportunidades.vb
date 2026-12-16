@@ -201,6 +201,19 @@ Public Class FrmOportunidades
             BtnEliminarOportunidad.Enabled = DgvOportunidades.CurrentRow IsNot Nothing
         End Try
     End Sub
+    Private Sub BtnVerActuaciones_Click(sender As Object, e As EventArgs) Handles BtnVerActuaciones.Click
+        If DgvOportunidades.CurrentRow Is Nothing Then
+            MessageBox.Show("Selecciona una oportunidad.")
+            Return
+        End If
+
+        ' Columna 0 = Id
+        Dim id As Integer = CInt(DgvOportunidades.CurrentRow.Cells(0).Value)
+
+        Using frm As New FrmSeguimiento(id)
+            frm.ShowDialog(Me)
+        End Using
+    End Sub
 
     Private Function ConfirmarEliminar(oportunidad As Oportunidad) As Boolean
         Dim ventana As New TaskDialogPage() With {
