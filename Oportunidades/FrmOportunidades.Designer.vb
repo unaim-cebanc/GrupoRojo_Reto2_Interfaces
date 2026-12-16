@@ -26,6 +26,13 @@ Partial Class FrmOportunidades
         LblSubtitulo = New Label()
         LblTitulo = New Label()
         PnlContenido = New Panel()
+        FlpFiltros = New FlowLayoutPanel()
+        LblBuscar = New Label()
+        TxtBuscar = New TextBox()
+        LblEtapa = New Label()
+        CmbEtapa = New ComboBox()
+        BtnLimpiarFiltros = New Button()
+        LblResultados = New Label()
         DgvOportunidades = New DataGridView()
         PnlBotones = New Panel()
         FlpAcciones = New FlowLayoutPanel()
@@ -37,6 +44,7 @@ Partial Class FrmOportunidades
         BtnSalir = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
+        FlpFiltros.SuspendLayout()
         CType(DgvOportunidades, ComponentModel.ISupportInitialize).BeginInit()
         PnlBotones.SuspendLayout()
         FlpAcciones.SuspendLayout()
@@ -83,6 +91,7 @@ Partial Class FrmOportunidades
         ' PnlContenido
         ' 
         PnlContenido.Controls.Add(DgvOportunidades)
+        PnlContenido.Controls.Add(FlpFiltros)
         PnlContenido.Dock = DockStyle.Fill
         PnlContenido.Location = New Point(0, 112)
         PnlContenido.Margin = New Padding(4)
@@ -93,7 +102,7 @@ Partial Class FrmOportunidades
         ' 
         ' DgvOportunidades
         ' 
-        DgvOportunidades.AccessibleName = "Clientes encontrados"
+        DgvOportunidades.AccessibleName = "Oportunidades encontradas"
         DgvOportunidades.AllowUserToAddRows = False
         DgvOportunidades.AllowUserToDeleteRows = False
         DgvOportunidades.AllowUserToResizeRows = False
@@ -140,7 +149,91 @@ Partial Class FrmOportunidades
         DgvOportunidades.SelectionMode = DataGridViewSelectionMode.FullRowSelect
         DgvOportunidades.Size = New Size(1520, 609)
         DgvOportunidades.StandardTab = True
-        DgvOportunidades.TabIndex = 0
+        DgvOportunidades.TabIndex = 1
+        ' 
+        ' FlpFiltros
+        ' 
+        FlpFiltros.Controls.Add(LblBuscar)
+        FlpFiltros.Controls.Add(TxtBuscar)
+        FlpFiltros.Controls.Add(LblEtapa)
+        FlpFiltros.Controls.Add(CmbEtapa)
+        FlpFiltros.Controls.Add(BtnLimpiarFiltros)
+        FlpFiltros.Controls.Add(LblResultados)
+        FlpFiltros.Dock = DockStyle.Top
+        FlpFiltros.Location = New Point(30, 30)
+        FlpFiltros.Margin = New Padding(0)
+        FlpFiltros.Name = "FlpFiltros"
+        FlpFiltros.Size = New Size(1520, 55)
+        FlpFiltros.TabIndex = 0
+        FlpFiltros.WrapContents = False
+        ' 
+        ' LblBuscar
+        ' 
+        LblBuscar.AutoSize = True
+        LblBuscar.Font = New Font("Segoe UI", 9.5F)
+        LblBuscar.Location = New Point(0, 9)
+        LblBuscar.Margin = New Padding(0, 9, 8, 0)
+        LblBuscar.Name = "LblBuscar"
+        LblBuscar.TabIndex = 0
+        LblBuscar.Text = "&Buscar:"
+        ' 
+        ' TxtBuscar
+        ' 
+        TxtBuscar.AccessibleName = "Buscar oportunidades por asunto o cliente"
+        TxtBuscar.Font = New Font("Segoe UI", 9.5F)
+        TxtBuscar.Location = New Point(70, 6)
+        TxtBuscar.Margin = New Padding(0, 6, 24, 0)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Asunto o cliente"
+        TxtBuscar.Size = New Size(320, 29)
+        TxtBuscar.TabIndex = 1
+        ' 
+        ' LblEtapa
+        ' 
+        LblEtapa.AutoSize = True
+        LblEtapa.Font = New Font("Segoe UI", 9.5F)
+        LblEtapa.Location = New Point(414, 9)
+        LblEtapa.Margin = New Padding(0, 9, 8, 0)
+        LblEtapa.Name = "LblEtapa"
+        LblEtapa.TabIndex = 2
+        LblEtapa.Text = "E&tapa:"
+        ' 
+        ' CmbEtapa
+        ' 
+        CmbEtapa.AccessibleName = "Filtrar por etapa"
+        CmbEtapa.DropDownStyle = ComboBoxStyle.DropDownList
+        CmbEtapa.Font = New Font("Segoe UI", 9.5F)
+        CmbEtapa.Location = New Point(470, 6)
+        CmbEtapa.Margin = New Padding(0, 6, 24, 0)
+        CmbEtapa.Name = "CmbEtapa"
+        CmbEtapa.Size = New Size(186, 29)
+        CmbEtapa.TabIndex = 3
+        ' 
+        ' BtnLimpiarFiltros
+        ' 
+        BtnLimpiarFiltros.Cursor = Cursors.Hand
+        BtnLimpiarFiltros.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnLimpiarFiltros.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnLimpiarFiltros.FlatStyle = FlatStyle.Flat
+        BtnLimpiarFiltros.Font = New Font("Segoe UI", 9.5F)
+        BtnLimpiarFiltros.Location = New Point(680, 0)
+        BtnLimpiarFiltros.Margin = New Padding(0, 0, 20, 0)
+        BtnLimpiarFiltros.Name = "BtnLimpiarFiltros"
+        BtnLimpiarFiltros.Size = New Size(160, 40)
+        BtnLimpiarFiltros.TabIndex = 4
+        BtnLimpiarFiltros.Text = "&Limpiar filtros"
+        BtnLimpiarFiltros.UseVisualStyleBackColor = True
+        ' 
+        ' LblResultados
+        ' 
+        LblResultados.AutoSize = True
+        LblResultados.Font = New Font("Segoe UI", 9.5F)
+        LblResultados.ForeColor = Color.FromArgb(CByte(110), CByte(110), CByte(110))
+        LblResultados.Location = New Point(860, 9)
+        LblResultados.Margin = New Padding(0, 9, 8, 0)
+        LblResultados.Name = "LblResultados"
+        LblResultados.TabIndex = 5
+        LblResultados.Text = ""
         ' 
         ' PnlBotones
         ' 
@@ -275,6 +368,7 @@ Partial Class FrmOportunidades
         Controls.Add(PnlCabecera)
         Font = New Font("Segoe UI", 9.0F)
         Margin = New Padding(4)
+        KeyPreview = True
         MinimumSize = New Size(1246, 738)
         Name = "FrmOportunidades"
         StartPosition = FormStartPosition.CenterScreen
@@ -283,6 +377,8 @@ Partial Class FrmOportunidades
         PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         CType(DgvOportunidades, ComponentModel.ISupportInitialize).EndInit()
+        FlpFiltros.ResumeLayout(False)
+        FlpFiltros.PerformLayout()
         PnlBotones.ResumeLayout(False)
         FlpAcciones.ResumeLayout(False)
         ResumeLayout(False)
@@ -301,5 +397,12 @@ Partial Class FrmOportunidades
     Friend WithEvents BtnEliminarOportunidad As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
+    Friend WithEvents FlpFiltros As FlowLayoutPanel
+    Friend WithEvents LblBuscar As Label
+    Friend WithEvents TxtBuscar As TextBox
+    Friend WithEvents LblEtapa As Label
+    Friend WithEvents CmbEtapa As ComboBox
+    Friend WithEvents BtnLimpiarFiltros As Button
+    Friend WithEvents LblResultados As Label
 
 End Class

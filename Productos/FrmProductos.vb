@@ -2,8 +2,6 @@
 
 Public Class FrmProductos
     Private ReadOnly productos As New BindingList(Of Producto)
-    Private idAplicado As Integer = 0
-    Private nombreAplicado As String = ""
 
     Private Async Sub FrmProductos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
@@ -49,14 +47,56 @@ Public Class FrmProductos
         DgvProductos.Columns.Add(columna)
     End Sub
 
+    ' Enseña solo los productos que cumplen los filtros. No vuelve a llamar a la API:
+    ' filtra la lista que ya se ha descargado
     Private Sub ActualizarTabla()
         Dim visibles As New BindingList(Of Producto)
         For Each producto As Producto In productos
-            If ProductoCoincide(producto, idAplicado, nombreAplicado) Then
+            If ProductoCoincide(producto, TxtBuscar.Text.Trim(), ChkConExistencias.Checked) Then
                 visibles.Add(producto)
             End If
         Next
         DgvProductos.DataSource = visibles
+
+        If productos.Count = 0 Then
+            LblResultados.Text = "No hay productos"
+        ElseIf visibles.Count = 0 Then
+            LblResultados.Text = "Ningún producto cumple los filtros"
+        Else
+            LblResultados.Text = $"{visibles.Count} de {productos.Count} productos"
+        End If
+        BtnVerProducto.Enabled = DgvProductos.CurrentRow IsNot Nothing
+    End Sub
+
+    Private Sub TxtBuscar_TextChanged(sender As Object, e As EventArgs) Handles TxtBuscar.TextChanged
+        ActualizarTabla()
+    End Sub
+
+    Private Sub ChkConExistencias_CheckedChanged(sender As Object, e As EventArgs) Handles ChkConExistencias.CheckedChanged
+        ActualizarTabla()
+    End Sub
+
+    Private Sub BtnLimpiarFiltros_Click(sender As Object, e As EventArgs) Handles BtnLimpiarFiltros.Click
+        TxtBuscar.Clear()
+        ChkConExistencias.Checked = False
+        TxtBuscar.Focus()
+    End Sub
+
+    ' Esc en el buscador borra lo escrito
+    Private Sub TxtBuscar_KeyDown(sender As Object, e As KeyEventArgs) Handles TxtBuscar.KeyDown
+        If e.KeyCode = Keys.Escape AndAlso TxtBuscar.TextLength > 0 Then
+            TxtBuscar.Clear()
+            e.SuppressKeyPress = True
+        End If
+    End Sub
+
+    ' Ctrl+F lleva al buscador desde cualquier parte de la ventana (KeyPreview = True)
+    Private Sub FrmProductos_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.Control AndAlso e.KeyCode = Keys.F Then
+            TxtBuscar.Focus()
+            TxtBuscar.SelectAll()
+            e.SuppressKeyPress = True
+        End If
     End Sub
 
     Private Async Function RecargarAsync() As Task
