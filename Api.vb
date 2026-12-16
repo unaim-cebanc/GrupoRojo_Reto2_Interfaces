@@ -182,6 +182,12 @@ Public Module Api
         respuesta.EnsureSuccessStatusCode()
         Return Await respuesta.Content.ReadFromJsonAsync(Of Oportunidad)
     End Function
+    Public Async Function ConsultarActuacionesPorId(id As Integer) As Task(Of List(Of Actuacion))
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim respuesta = Await http.GetAsync(Oportunidades & id.ToString() & "/actuaciones")
+        respuesta.EnsureSuccessStatusCode()
+        Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of Actuacion))
+    End Function
 
     ' Si la oportunidad no tiene Id (0) se da de alta con POST; si lo tiene, se modifica con PUT
     Public Async Function GuardarOportunidadAsync(oportunidad As Oportunidad) As Task(Of Boolean)
@@ -225,7 +231,6 @@ Public Module Api
         End Try
         Return False
     End Function
-
     Private Function FechaApi(fecha As Date?) As String
         If fecha.HasValue Then Return fecha.Value.ToString("yyyy-MM-dd")
         Return Nothing

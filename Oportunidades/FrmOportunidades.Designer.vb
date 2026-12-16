@@ -42,6 +42,7 @@ Partial Class FrmOportunidades
         BtnEliminarOportunidad = New Button()
         BtnRecargar = New Button()
         BtnSalir = New Button()
+        BtnVerActuaciones = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
         FlpFiltros.SuspendLayout()
@@ -252,6 +253,7 @@ Partial Class FrmOportunidades
         FlpAcciones.Controls.Add(BtnCrearOportunidad)
         FlpAcciones.Controls.Add(BtnModificarOportunidad)
         FlpAcciones.Controls.Add(BtnVerOportunidad)
+        FlpAcciones.Controls.Add(BtnVerActuaciones)
         FlpAcciones.Controls.Add(BtnEliminarOportunidad)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
@@ -292,7 +294,7 @@ Partial Class FrmOportunidades
         BtnModificarOportunidad.Name = "BtnModificarOportunidad"
         BtnModificarOportunidad.Size = New Size(175, 50)
         BtnModificarOportunidad.TabIndex = 1
-        BtnModificarOportunidad.Text = "&Modificar Oportunidad"
+        BtnModificarOportunidad.Text = "&Modificar"
         BtnModificarOportunidad.UseVisualStyleBackColor = True
         ' 
         ' BtnVerOportunidad
@@ -310,6 +312,21 @@ Partial Class FrmOportunidades
         BtnVerOportunidad.Text = "&Ver Oportunidad"
         BtnVerOportunidad.UseVisualStyleBackColor = True
         ' 
+        ' BtnVerActuaciones
+        ' 
+        BtnVerActuaciones.Cursor = Cursors.Hand
+        BtnVerActuaciones.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnVerActuaciones.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnVerActuaciones.FlatStyle = FlatStyle.Flat
+        BtnVerActuaciones.Font = New Font("Segoe UI", 9.5F)
+        BtnVerActuaciones.Location = New Point(570, 0)
+        BtnVerActuaciones.Margin = New Padding(0, 0, 15, 0)
+        BtnVerActuaciones.Name = "BtnVerActuaciones"
+        BtnVerActuaciones.Size = New Size(175, 50)
+        BtnVerActuaciones.TabIndex = 3
+        BtnVerActuaciones.Text = "Ver Ac&tuaciones"
+        BtnVerActuaciones.UseVisualStyleBackColor = True
+        ' 
         ' BtnEliminarOportunidad
         ' 
         BtnEliminarOportunidad.Cursor = Cursors.Hand
@@ -323,7 +340,7 @@ Partial Class FrmOportunidades
         BtnEliminarOportunidad.Name = "BtnEliminarOportunidad"
         BtnEliminarOportunidad.Size = New Size(175, 50)
         BtnEliminarOportunidad.TabIndex = 3
-        BtnEliminarOportunidad.Text = "&Eliminar Oportunidad"
+        BtnEliminarOportunidad.Text = "&Eliminar"
         BtnEliminarOportunidad.UseVisualStyleBackColor = True
         ' 
         ' BtnRecargar
@@ -374,7 +391,6 @@ Partial Class FrmOportunidades
         StartPosition = FormStartPosition.CenterScreen
         Text = "Oportunidades"
         PnlCabecera.ResumeLayout(False)
-        PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         CType(DgvOportunidades, ComponentModel.ISupportInitialize).EndInit()
         FlpFiltros.ResumeLayout(False)
@@ -397,6 +413,7 @@ Partial Class FrmOportunidades
     Friend WithEvents BtnEliminarOportunidad As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
+    Friend WithEvents BtnVerActuaciones As Button
     Friend WithEvents FlpFiltros As FlowLayoutPanel
     Friend WithEvents LblBuscar As Label
     Friend WithEvents TxtBuscar As TextBox
