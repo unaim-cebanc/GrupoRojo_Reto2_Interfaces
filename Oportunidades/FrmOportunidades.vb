@@ -95,6 +95,7 @@ Public Class FrmOportunidades
         BtnCrearOportunidad.Enabled = activo
         BtnModificarOportunidad.Enabled = activo AndAlso haySeleccion
         BtnVerOportunidad.Enabled = activo AndAlso haySeleccion
+        BtnEliminarOportunidad.Enabled = activo AndAlso haySeleccion
         BtnRecargar.Enabled = activo
         BtnSalir.Enabled = activo
         UseWaitCursor = Not activo
@@ -132,6 +133,7 @@ Public Class FrmOportunidades
         Dim haySeleccion As Boolean = DgvOportunidades.CurrentRow IsNot Nothing
         BtnModificarOportunidad.Enabled = haySeleccion
         BtnVerOportunidad.Enabled = haySeleccion
+        BtnEliminarOportunidad.Enabled = haySeleccion
     End Sub
 
     Private Sub DgvOportunidades_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvOportunidades.CellDoubleClick
@@ -185,5 +187,34 @@ Public Class FrmOportunidades
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
+
+    Private Async Sub BtnEliminarOportunidad_Click(sender As Object, e As EventArgs) Handles BtnEliminarOportunidad.Click
+        If DgvOportunidades.CurrentRow Is Nothing Then Return
+        Dim seleccionada As Oportunidad = TryCast(DgvOportunidades.CurrentRow.DataBoundItem, Oportunidad)
+        If seleccionada Is Nothing Then Return
+        If Not ConfirmarEliminar(seleccionada) Then Return
+
+        BtnEliminarOportunidad.Enabled = False
+        Try
+            If Await Api.EliminarOportunidadAsync(seleccionada.Id) Then Await RecargarAsync()
+        Finally
+            BtnEliminarOportunidad.Enabled = DgvOportunidades.CurrentRow IsNot Nothing
+        End Try
+    End Sub
+
+    Private Function ConfirmarEliminar(oportunidad As Oportunidad) As Boolean
+        Dim ventana As New TaskDialogPage() With {
+            .Caption = "Eliminar oportunidad",
+            .Heading = $"¿Eliminar la oportunidad {oportunidad.Id}?",
+            .Text = $"«{oportunidad.Asunto}». Solo se puede eliminar si no tiene presupuestos. Esta acción no se puede deshacer.",
+            .Icon = TaskDialogIcon.Warning,
+            .AllowCancel = True
+        }
+        Dim btnEliminar As New TaskDialogButton("&Eliminar")
+        Dim btnCancelar As New TaskDialogButton("&Cancelar")
+        ventana.Buttons.Add(btnEliminar)
+        ventana.Buttons.Add(btnCancelar)
+        Return TaskDialog.ShowDialog(Me, ventana) Is btnEliminar
+    End Function
 
 End Class

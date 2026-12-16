@@ -24,16 +24,23 @@ Public Module ConexionApi
         End Try
     End Function
     Public Async Function CrearConexionAsync() As Task(Of HttpClient)
-        Dim token As String = My.Settings.Token
-        If String.IsNullOrWhiteSpace(token) Then
-            Throw New InvalidOperationException("No hay token configurado.")
-        End If
         Dim errores As New List(Of String)
+
+        ' El token se lee de la variable de entorno API_TOKEN, nunca se escribe en el código
+        Dim token As String = Environment.GetEnvironmentVariable("API_TOKEN")
+        If String.IsNullOrWhiteSpace(token) Then
+            MessageBox.Show("No está configurada la variable de entorno API_TOKEN." & vbCrLf &
+                            "Podrás consultar los datos, pero el servidor rechazará las altas, modificaciones y borrados.",
+                            "Falta el token de la API", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+
         For Each url As String In candidatos
             Dim api As New HttpClient With {
                 .BaseAddress = New Uri(url)
             }
-            api.DefaultRequestHeaders.Authorization = New AuthenticationHeaderValue("Bearer", token)
+            If Not String.IsNullOrWhiteSpace(token) Then
+                api.DefaultRequestHeaders.Authorization = New AuthenticationHeaderValue("Bearer", token.Trim())
+            End If
             Try
                 Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(10))
                     Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
@@ -149,72 +156,6 @@ Public Module Api
         Return Await respuesta.Content.ReadFromJsonAsync(Of Producto)
     End Function
 
-    Public Async Function CrearProductoAsync(producto As Producto) As Task(Of Boolean)
-        Dim http = Await ConexionApi.ObtenerConexionAsync()
-
-        Dim datos = New With {
-            .nombre = producto.Nombre,
-            .cantidad = producto.Cantidad,
-            .precio = producto.Precio
-        }
-        Dim json As String = JsonSerializer.Serialize(datos)
-
-        Try
-            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
-                Using respuesta As HttpResponseMessage = Await http.PostAsync(Productos, contenido)
-                    If respuesta.IsSuccessStatusCode Then
-                        MessageBox.Show("El producto se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                        Return True
-                    End If
-                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
-                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
-                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End Using
-            End Using
-        Catch ex As TaskCanceledException
-            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-        Return False
-    End Function
-
-    Public Async Function ModificarProductoAsync(producto As Producto) As Task(Of Boolean)
-        Dim http = Await ConexionApi.ObtenerConexionAsync()
-
-        Dim datos = New With {
-            .id = producto.Id,
-            .nombre = producto.Nombre,
-            .cantidad = producto.Cantidad,
-            .precio = producto.Precio
-        }
-        Dim json As String = JsonSerializer.Serialize(datos)
-
-        Try
-            Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
-                Using respuesta As HttpResponseMessage = Await http.PutAsync(Productos & producto.Id.ToString(), contenido)
-                    If respuesta.IsSuccessStatusCode Then
-                        MessageBox.Show("El producto se ha modificado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                        Return True
-                    End If
-                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
-                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
-                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End Using
-            End Using
-        Catch ex As TaskCanceledException
-            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
-        Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-        Return False
-    End Function
-
-
     Private Const Oportunidades As String = "oportunidades/"
     Public Async Function ConsultarOportunidadesAsync() As Task(Of List(Of Oportunidad))
         Dim http = Await ConexionApi.ObtenerConexionAsync()
@@ -275,6 +216,57 @@ Public Module Api
     Private Function FechaApi(fecha As Date?) As String
         If fecha.HasValue Then Return fecha.Value.ToString("yyyy-MM-dd")
         Return Nothing
+    End Function
+
+    Public Function EliminarClienteAsync(id As Integer) As Task(Of Boolean)
+        Return EliminarAsync(Clientes & id.ToString(), "cliente")
+    End Function
+
+    Public Function EliminarOportunidadAsync(id As Integer) As Task(Of Boolean)
+        Return EliminarAsync(Oportunidades & id.ToString(), "oportunidad")
+    End Function
+
+    ' Borra un recurso de la API. Si tiene datos que dependen de él la API responde 409
+    ' y se enseña su mensaje, que dice qué hay que borrar antes
+    Private Async Function EliminarAsync(ruta As String, recurso As String) As Task(Of Boolean)
+        Try
+            Dim http = Await ConexionApi.ObtenerConexionAsync()
+            Using respuesta As HttpResponseMessage = Await http.DeleteAsync(ruta)
+                If respuesta.IsSuccessStatusCode Then Return True
+                Dim mensaje As String = Await LeerErrorAsync(respuesta)
+                Select Case respuesta.StatusCode
+                    Case Net.HttpStatusCode.Conflict
+                        MessageBox.Show(mensaje, $"No se puede eliminar el {recurso}",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Case Net.HttpStatusCode.NotFound
+                        MessageBox.Show($"El {recurso} ya no existe. Recarga la lista.", "No encontrado",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    Case Else
+                        MessageBox.Show($"Error {CInt(respuesta.StatusCode)}: {mensaje}", "Error",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Select
+            End Using
+        Catch ex As TaskCanceledException
+            MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Catch ex As HttpRequestException
+            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+        Return False
+    End Function
+
+    ' La API devuelve los errores como {"error": "texto"}; si no viene así se enseña el cuerpo tal cual
+    Private Async Function LeerErrorAsync(respuesta As HttpResponseMessage) As Task(Of String)
+        Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+        Try
+            Using doc As JsonDocument = JsonDocument.Parse(cuerpo)
+                Dim errorApi As JsonElement
+                If doc.RootElement.TryGetProperty("error", errorApi) Then Return errorApi.GetString()
+            End Using
+        Catch ex As JsonException
+        End Try
+        Return cuerpo
     End Function
 
     ' Los pedidos se guardan en la API como presupuestos

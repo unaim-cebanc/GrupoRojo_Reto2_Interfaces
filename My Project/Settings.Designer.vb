@@ -53,18 +53,6 @@ Namespace My
                 Return defaultInstance
             End Get
         End Property
-        
-        <Global.System.Configuration.UserScopedSettingAttribute(),  _
-         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("73b6f13b2b3f6ef6e188acde16328c04d178d6e5aeae3b2a25eaf6022ec11df5")>  _
-        Public Property Token() As String
-            Get
-                Return CType(Me("Token"),String)
-            End Get
-            Set
-                Me("Token") = value
-            End Set
-        End Property
     End Class
 End Namespace
 
