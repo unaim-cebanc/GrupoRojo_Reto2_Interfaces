@@ -1,12 +1,13 @@
 Imports System.ComponentModel
+Imports System.Drawing
 Imports System.Linq
 
 Public Class FrmPresupuestos
     Private ReadOnly presupuestos As New BindingList(Of Pedido)
 
-    ' Un presupuesto es, en el backend, un "pedido" (misma tabla/endpoint presupuestos/)
-    ' que todavía no se ha confirmado como venta.
-    Private ReadOnly estadosPresupuesto As String() = {"Borrador", "Enviado", "Rechazado"}
+    ' Incluye "Cancelado" para que los presupuestos cancelados (manuales o por oportunidad perdida)
+    ' sigan visibles en la lista marcados como Cancelado.
+    Private ReadOnly estadosPresupuesto As String() = {"Borrador", "Enviado", "Rechazado", "Cancelado"}
 
     Private Async Sub FrmPresupuestos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
@@ -80,6 +81,17 @@ Public Class FrmPresupuestos
         End Try
     End Function
 
+    Private Sub DgvPresupuestos_CellFormatting(sender As Object, e As DataGridViewCellFormattingEventArgs) Handles DgvPresupuestos.CellFormatting
+        If e.RowIndex < 0 Then Return
+        Dim fila As Pedido = TryCast(DgvPresupuestos.Rows(e.RowIndex).DataBoundItem, Pedido)
+        If fila Is Nothing Then Return
+
+        If String.Equals(fila.Estado, "Cancelado", StringComparison.OrdinalIgnoreCase) Then
+            e.CellStyle.ForeColor = Color.DarkRed
+            e.CellStyle.BackColor = Color.MistyRose
+        End If
+    End Sub
+
     Private Async Sub BtnVerPresupuesto_Click(sender As Object, e As EventArgs) Handles BtnVerPresupuesto.Click
         If DgvPresupuestos.CurrentRow Is Nothing Then Return
         Dim seleccionado As Pedido = TryCast(DgvPresupuestos.CurrentRow.DataBoundItem, Pedido)
@@ -89,7 +101,9 @@ Public Class FrmPresupuestos
             presupuesto.NombreCliente = seleccionado.NombreCliente
             Dim lineas As List(Of LineaPedido) = Await Api.ConsultarLineasPedidoAsync(presupuesto.Id)
             Using ventana As New FrmDetallePresupuesto(presupuesto, lineas)
-                ventana.ShowDialog(Me)
+                If ventana.ShowDialog(Me) = DialogResult.OK Then
+                    Await RecargarAsync()
+                End If
             End Using
         Catch ex As Exception
             MessageBox.Show(ex.Message, "Error al cargar el presupuesto",

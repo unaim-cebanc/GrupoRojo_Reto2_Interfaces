@@ -1,5 +1,4 @@
-﻿
-<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FrmDetallePresupuesto
     Inherits System.Windows.Forms.Form
 
@@ -36,6 +35,9 @@ Partial Class FrmDetallePresupuesto
         LblTotal = New Label()
         PnlBotones = New Panel()
         BtnVolver = New Button()
+        BtnCancelar = New Button()
+        BtnConfirmar = New Button()
+        BtnGuardar = New Button()
 
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
@@ -263,6 +265,9 @@ Partial Class FrmDetallePresupuesto
         '
         ' PnlBotones
         '
+        PnlBotones.Controls.Add(BtnGuardar)
+        PnlBotones.Controls.Add(BtnConfirmar)
+        PnlBotones.Controls.Add(BtnCancelar)
         PnlBotones.Controls.Add(BtnVolver)
         PnlBotones.Dock = DockStyle.Bottom
         PnlBotones.Location = New Point(0, 540)
@@ -271,6 +276,51 @@ Partial Class FrmDetallePresupuesto
         PnlBotones.Padding = New Padding(27, 14, 27, 20)
         PnlBotones.Size = New Size(900, 76)
         PnlBotones.TabIndex = 2
+
+        '
+        ' BtnGuardar
+        '
+        BtnGuardar.Cursor = Cursors.Hand
+        BtnGuardar.Dock = DockStyle.Left
+        BtnGuardar.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnGuardar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnGuardar.FlatStyle = FlatStyle.Flat
+        BtnGuardar.Font = New Font("Segoe UI", 9.5F)
+        BtnGuardar.Name = "BtnGuardar"
+        BtnGuardar.Size = New Size(150, 42)
+        BtnGuardar.TabIndex = 1
+        BtnGuardar.Text = "&Guardar cambios"
+        BtnGuardar.UseVisualStyleBackColor = True
+
+        '
+        ' BtnConfirmar
+        '
+        BtnConfirmar.Cursor = Cursors.Hand
+        BtnConfirmar.Dock = DockStyle.Left
+        BtnConfirmar.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnConfirmar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnConfirmar.FlatStyle = FlatStyle.Flat
+        BtnConfirmar.Font = New Font("Segoe UI", 9.5F)
+        BtnConfirmar.Name = "BtnConfirmar"
+        BtnConfirmar.Size = New Size(150, 42)
+        BtnConfirmar.TabIndex = 2
+        BtnConfirmar.Text = "C&onfirmar pedido"
+        BtnConfirmar.UseVisualStyleBackColor = True
+
+        '
+        ' BtnCancelar
+        '
+        BtnCancelar.Cursor = Cursors.Hand
+        BtnCancelar.Dock = DockStyle.Left
+        BtnCancelar.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnCancelar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnCancelar.FlatStyle = FlatStyle.Flat
+        BtnCancelar.Font = New Font("Segoe UI", 9.5F)
+        BtnCancelar.Name = "BtnCancelar"
+        BtnCancelar.Size = New Size(150, 42)
+        BtnCancelar.TabIndex = 3
+        BtnCancelar.Text = "Ca&ncelar"
+        BtnCancelar.UseVisualStyleBackColor = True
 
         '
         ' BtnVolver
@@ -330,5 +380,8 @@ Partial Class FrmDetallePresupuesto
     Friend WithEvents LblTotal As Label
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents BtnVolver As Button
+    Friend WithEvents BtnGuardar As Button
+    Friend WithEvents BtnConfirmar As Button
+    Friend WithEvents BtnCancelar As Button
 
 End Class
