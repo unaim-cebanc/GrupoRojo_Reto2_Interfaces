@@ -2,12 +2,17 @@
 
 Public Class FrmOportunidades
     Private ReadOnly oportunidades As New BindingList(Of Oportunidad)
-    Private textoAplicado As String = ""
-    Private etapaAplicada As String = ""
     Private fuenteEtapa As Font
+
+    ' Opciones del filtro de etapa. Por defecto no se ven las perdidas (en Odoo quedan archivadas):
+    ' para recuperar una hay que elegir "Perdida" en el filtro, abrirla y cambiarle la etapa
+    Private Const FiltroActivas As String = "Activas (sin perdidas)"
+    Private Const FiltroTodas As String = "Todas"
 
     Private Async Sub FrmOportunidades_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
+        CmbEtapa.Items.AddRange({FiltroActivas, FiltroTodas, "Nueva", "En proceso", "Completada", "Perdida"})
+        CmbEtapa.SelectedIndex = 0
         Await RecargarAsync()
     End Sub
 
@@ -52,14 +57,67 @@ Public Class FrmOportunidades
         DgvOportunidades.Columns.Add(columna)
     End Sub
 
+    ' Enseña solo las oportunidades que cumplen los filtros. No vuelve a llamar a la API:
+    ' filtra la lista que ya se ha descargado
     Private Sub ActualizarTabla()
+        Dim texto As String = TxtBuscar.Text.Trim()
+        Dim filtro As String = CStr(CmbEtapa.SelectedItem)
+        Dim ocultarPerdidas As Boolean = filtro = FiltroActivas
+        Dim etapa As String = If(filtro = FiltroActivas OrElse filtro = FiltroTodas, "", filtro)
+
         Dim visibles As New BindingList(Of Oportunidad)
+        Dim perdidasOcultas As Integer = 0
         For Each oportunidad As Oportunidad In oportunidades
-            If OportunidadCoincide(oportunidad, textoAplicado, etapaAplicada) Then
+            If OportunidadCoincide(oportunidad, texto, etapa, ocultarPerdidas) Then
                 visibles.Add(oportunidad)
+            ElseIf ocultarPerdidas AndAlso OportunidadCoincide(oportunidad, texto, "Perdida") Then
+                perdidasOcultas += 1
             End If
         Next
         DgvOportunidades.DataSource = visibles
+
+        If oportunidades.Count = 0 Then
+            LblResultados.Text = "No hay oportunidades"
+        ElseIf visibles.Count = 0 Then
+            LblResultados.Text = "Ninguna oportunidad cumple los filtros"
+        Else
+            LblResultados.Text = $"{visibles.Count} de {oportunidades.Count} oportunidades"
+        End If
+        If perdidasOcultas > 0 Then
+            LblResultados.Text &= $" · {perdidasOcultas} perdida(s) oculta(s): elige ""Perdida"" en Etapa para verlas"
+        End If
+        ActualizarBotonesSeleccion()
+    End Sub
+
+    Private Sub TxtBuscar_TextChanged(sender As Object, e As EventArgs) Handles TxtBuscar.TextChanged
+        ActualizarTabla()
+    End Sub
+
+    Private Sub CmbEtapa_SelectedIndexChanged(sender As Object, e As EventArgs) Handles CmbEtapa.SelectedIndexChanged
+        ActualizarTabla()
+    End Sub
+
+    Private Sub BtnLimpiarFiltros_Click(sender As Object, e As EventArgs) Handles BtnLimpiarFiltros.Click
+        TxtBuscar.Clear()
+        CmbEtapa.SelectedIndex = 0
+        TxtBuscar.Focus()
+    End Sub
+
+    ' Esc en el buscador borra lo escrito
+    Private Sub TxtBuscar_KeyDown(sender As Object, e As KeyEventArgs) Handles TxtBuscar.KeyDown
+        If e.KeyCode = Keys.Escape AndAlso TxtBuscar.TextLength > 0 Then
+            TxtBuscar.Clear()
+            e.SuppressKeyPress = True
+        End If
+    End Sub
+
+    ' Ctrl+F lleva al buscador desde cualquier parte de la ventana (KeyPreview = True)
+    Private Sub FrmOportunidades_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.Control AndAlso e.KeyCode = Keys.F Then
+            TxtBuscar.Focus()
+            TxtBuscar.SelectAll()
+            e.SuppressKeyPress = True
+        End If
     End Sub
 
     Private Async Function RecargarAsync() As Task
@@ -130,6 +188,11 @@ Public Class FrmOportunidades
     End Sub
 
     Private Sub DgvOportunidades_SelectionChanged(sender As Object, e As EventArgs) Handles DgvOportunidades.SelectionChanged
+        ActualizarBotonesSeleccion()
+    End Sub
+
+    ' Si el filtro deja la tabla vacia no hay nada seleccionado y estos botones se desactivan
+    Private Sub ActualizarBotonesSeleccion()
         Dim haySeleccion As Boolean = DgvOportunidades.CurrentRow IsNot Nothing
         BtnModificarOportunidad.Enabled = haySeleccion
         BtnVerOportunidad.Enabled = haySeleccion
