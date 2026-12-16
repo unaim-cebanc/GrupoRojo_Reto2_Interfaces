@@ -7,7 +7,6 @@ Public Class FrmProductos
 
     Private Async Sub FrmProductos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
-        BtnModificarProducto.Enabled = False
         BtnVerProducto.Enabled = False
         Await RecargarAsync()
     End Sub
@@ -91,7 +90,6 @@ Public Class FrmProductos
 
     Private Sub DgvProductos_SelectionChanged(sender As Object, e As EventArgs) Handles DgvProductos.SelectionChanged
         Dim haySeleccion As Boolean = DgvProductos.CurrentRow IsNot Nothing
-        BtnModificarProducto.Enabled = haySeleccion
         BtnVerProducto.Enabled = haySeleccion
     End Sub
 
@@ -126,32 +124,4 @@ Public Class FrmProductos
         ventana.Buttons.Add(btnVolver)
         Return TaskDialog.ShowDialog(Me, ventana) Is btnSalir
     End Function
-
-    Private Async Sub BtnCrearProducto_Click(sender As Object, e As EventArgs) Handles BtnCrearProducto.Click
-        Using ventana As New FrmAñadirProducto()
-            If ventana.ShowDialog(Me) = DialogResult.OK Then
-                Await RecargarAsync()
-            End If
-        End Using
-    End Sub
-
-    Private Async Sub BtnModificarProducto_Click(sender As Object, e As EventArgs) Handles BtnModificarProducto.Click
-        If DgvProductos.CurrentRow Is Nothing Then Return
-        Dim seleccionado As Producto = TryCast(DgvProductos.CurrentRow.DataBoundItem, Producto)
-        If seleccionado Is Nothing Then Return
-        Try
-            Dim producto As Producto = Await Api.ConsultarProductoPorId(seleccionado.Id)
-            Using ventana As New FrmAñadirProducto(producto)
-                If ventana.ShowDialog(Me) = DialogResult.OK Then
-                    Await RecargarAsync()
-                End If
-            End Using
-        Catch ex As Exception
-            MessageBox.Show(ex.Message, "Error al cargar el producto",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-    End Sub
-
-
-
 End Class

@@ -29,8 +29,6 @@ Partial Class FrmProductos
         DgvProductos = New DataGridView()
         PnlBotones = New Panel()
         FlpAcciones = New FlowLayoutPanel()
-        BtnCrearProducto = New Button()
-        BtnModificarProducto = New Button()
         BtnVerProducto = New Button()
         BtnRecargar = New Button()
         BtnSalir = New Button()
@@ -155,8 +153,6 @@ Partial Class FrmProductos
         ' 
         ' FlpAcciones
         ' 
-        FlpAcciones.Controls.Add(BtnCrearProducto)
-        FlpAcciones.Controls.Add(BtnModificarProducto)
         FlpAcciones.Controls.Add(BtnVerProducto)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
@@ -167,53 +163,23 @@ Partial Class FrmProductos
         FlpAcciones.TabIndex = 0
         FlpAcciones.WrapContents = False
         ' 
-        ' BtnCrearProducto
-        ' 
-        BtnCrearProducto.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
-        BtnCrearProducto.Cursor = Cursors.Hand
-        BtnCrearProducto.FlatAppearance.BorderSize = 0
-        BtnCrearProducto.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
-        BtnCrearProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
-        BtnCrearProducto.FlatStyle = FlatStyle.Flat
-        BtnCrearProducto.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
-        BtnCrearProducto.ForeColor = Color.White
-        BtnCrearProducto.Location = New Point(0, 0)
-        BtnCrearProducto.Margin = New Padding(0, 0, 15, 0)
-        BtnCrearProducto.Name = "BtnCrearProducto"
-        BtnCrearProducto.Size = New Size(175, 50)
-        BtnCrearProducto.TabIndex = 0
-        BtnCrearProducto.Text = "&Añadir Producto"
-        BtnCrearProducto.UseVisualStyleBackColor = False
-        ' 
-        ' BtnModificarProducto
-        ' 
-        BtnModificarProducto.Cursor = Cursors.Hand
-        BtnModificarProducto.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnModificarProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
-        BtnModificarProducto.FlatStyle = FlatStyle.Flat
-        BtnModificarProducto.Font = New Font("Segoe UI", 9.5F)
-        BtnModificarProducto.Location = New Point(190, 0)
-        BtnModificarProducto.Margin = New Padding(0, 0, 15, 0)
-        BtnModificarProducto.Name = "BtnModificarProducto"
-        BtnModificarProducto.Size = New Size(175, 50)
-        BtnModificarProducto.TabIndex = 1
-        BtnModificarProducto.Text = "&Modificar Producto"
-        BtnModificarProducto.UseVisualStyleBackColor = True
-        ' 
         ' BtnVerProducto
         ' 
+        BtnVerProducto.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
         BtnVerProducto.Cursor = Cursors.Hand
-        BtnVerProducto.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnVerProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnVerProducto.FlatAppearance.BorderSize = 0
+        BtnVerProducto.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnVerProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
         BtnVerProducto.FlatStyle = FlatStyle.Flat
-        BtnVerProducto.Font = New Font("Segoe UI", 9.5F)
-        BtnVerProducto.Location = New Point(380, 0)
+        BtnVerProducto.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
+        BtnVerProducto.ForeColor = Color.White
+        BtnVerProducto.Location = New Point(0, 0)
         BtnVerProducto.Margin = New Padding(0, 0, 15, 0)
         BtnVerProducto.Name = "BtnVerProducto"
         BtnVerProducto.Size = New Size(175, 50)
-        BtnVerProducto.TabIndex = 2
+        BtnVerProducto.TabIndex = 0
         BtnVerProducto.Text = "&Ver Producto"
-        BtnVerProducto.UseVisualStyleBackColor = True
+        BtnVerProducto.UseVisualStyleBackColor = False
         ' 
         ' BtnRecargar
         ' 
@@ -222,11 +188,11 @@ Partial Class FrmProductos
         BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnRecargar.FlatStyle = FlatStyle.Flat
         BtnRecargar.Font = New Font("Segoe UI", 9.5F)
-        BtnRecargar.Location = New Point(570, 0)
+        BtnRecargar.Location = New Point(190, 0)
         BtnRecargar.Margin = New Padding(0, 0, 15, 0)
         BtnRecargar.Name = "BtnRecargar"
         BtnRecargar.Size = New Size(175, 50)
-        BtnRecargar.TabIndex = 3
+        BtnRecargar.TabIndex = 1
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
         ' 
@@ -277,8 +243,6 @@ Partial Class FrmProductos
     Friend WithEvents DgvProductos As DataGridView
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents FlpAcciones As FlowLayoutPanel
-    Friend WithEvents BtnCrearProducto As Button
-    Friend WithEvents BtnModificarProducto As Button
     Friend WithEvents BtnVerProducto As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
