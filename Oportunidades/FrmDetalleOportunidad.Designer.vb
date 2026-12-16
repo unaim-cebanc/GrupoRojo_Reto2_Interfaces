@@ -31,6 +31,8 @@ Partial Class FrmDetalleOportunidad
         TxtResponsable = New TextBox()
         LblEtapa = New Label()
         TxtEtapa = New TextBox()
+        LblImporte = New Label()
+        TxtImporte = New TextBox()
         LblFechaIngreso = New Label()
         TxtFechaIngreso = New TextBox()
         LblFechaCierre = New Label()
@@ -121,18 +123,21 @@ Partial Class FrmDetalleOportunidad
         TlpDatos.Controls.Add(TxtResponsable, 1, 2)
         TlpDatos.Controls.Add(LblEtapa, 0, 3)
         TlpDatos.Controls.Add(TxtEtapa, 1, 3)
-        TlpDatos.Controls.Add(LblFechaIngreso, 0, 4)
-        TlpDatos.Controls.Add(TxtFechaIngreso, 1, 4)
-        TlpDatos.Controls.Add(LblFechaCierre, 0, 5)
-        TlpDatos.Controls.Add(TxtFechaCierre, 1, 5)
-        TlpDatos.Controls.Add(LblMotivoPerdida, 0, 6)
-        TlpDatos.Controls.Add(TxtMotivoPerdida, 1, 6)
+        TlpDatos.Controls.Add(LblImporte, 0, 4)
+        TlpDatos.Controls.Add(TxtImporte, 1, 4)
+        TlpDatos.Controls.Add(LblFechaIngreso, 0, 5)
+        TlpDatos.Controls.Add(TxtFechaIngreso, 1, 5)
+        TlpDatos.Controls.Add(LblFechaCierre, 0, 6)
+        TlpDatos.Controls.Add(TxtFechaCierre, 1, 6)
+        TlpDatos.Controls.Add(LblMotivoPerdida, 0, 7)
+        TlpDatos.Controls.Add(TxtMotivoPerdida, 1, 7)
         TlpDatos.Dock = DockStyle.Fill
         TlpDatos.Location = New Point(23, 54)
         TlpDatos.Margin = New Padding(3, 4, 3, 4)
         TlpDatos.Name = "TlpDatos"
         TlpDatos.Padding = New Padding(18, 16, 18, 16)
-        TlpDatos.RowCount = 8
+        TlpDatos.RowCount = 9
+        TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
@@ -248,6 +253,29 @@ Partial Class FrmDetalleOportunidad
         TxtEtapa.Size = New Size(821, 30)
         TxtEtapa.TabIndex = 7
         ' 
+        ' LblImporte
+        ' 
+        LblImporte.Anchor = AnchorStyles.Left
+        LblImporte.AutoSize = True
+        LblImporte.Font = New Font("Segoe UI", 10.0F)
+        LblImporte.Margin = New Padding(0, 0, 14, 0)
+        LblImporte.Name = "LblImporte"
+        LblImporte.TabIndex = 8
+        LblImporte.Text = "Ingreso previsto:"
+        ' 
+        ' TxtImporte
+        ' 
+        TxtImporte.BackColor = Color.White
+        TlpDatos.SetColumnSpan(TxtImporte, 2)
+        TxtImporte.Dock = DockStyle.Fill
+        TxtImporte.Font = New Font("Segoe UI", 10.0F)
+        TxtImporte.ForeColor = Color.Black
+        TxtImporte.Margin = New Padding(0, 8, 18, 8)
+        TxtImporte.Name = "TxtImporte"
+        TxtImporte.ReadOnly = True
+        TxtImporte.Size = New Size(821, 30)
+        TxtImporte.TabIndex = 9
+        ' 
         ' LblFechaIngreso
         ' 
         LblFechaIngreso.Anchor = AnchorStyles.Left
@@ -257,8 +285,8 @@ Partial Class FrmDetalleOportunidad
         LblFechaIngreso.Margin = New Padding(0, 0, 14, 0)
         LblFechaIngreso.Name = "LblFechaIngreso"
         LblFechaIngreso.Size = New Size(146, 23)
-        LblFechaIngreso.TabIndex = 8
-        LblFechaIngreso.Text = "Ingreso estimado:"
+        LblFechaIngreso.TabIndex = 10
+        LblFechaIngreso.Text = "Fecha de ingreso:"
         ' 
         ' TxtFechaIngreso
         ' 
@@ -272,7 +300,7 @@ Partial Class FrmDetalleOportunidad
         TxtFechaIngreso.Name = "TxtFechaIngreso"
         TxtFechaIngreso.ReadOnly = True
         TxtFechaIngreso.Size = New Size(821, 30)
-        TxtFechaIngreso.TabIndex = 9
+        TxtFechaIngreso.TabIndex = 11
         ' 
         ' LblFechaCierre
         ' 
@@ -283,7 +311,7 @@ Partial Class FrmDetalleOportunidad
         LblFechaCierre.Margin = New Padding(0, 0, 14, 0)
         LblFechaCierre.Name = "LblFechaCierre"
         LblFechaCierre.Size = New Size(134, 23)
-        LblFechaCierre.TabIndex = 10
+        LblFechaCierre.TabIndex = 12
         LblFechaCierre.Text = "Cierre estimado:"
         ' 
         ' TxtFechaCierre
@@ -298,7 +326,7 @@ Partial Class FrmDetalleOportunidad
         TxtFechaCierre.Name = "TxtFechaCierre"
         TxtFechaCierre.ReadOnly = True
         TxtFechaCierre.Size = New Size(821, 30)
-        TxtFechaCierre.TabIndex = 11
+        TxtFechaCierre.TabIndex = 13
         ' 
         ' LblMotivoPerdida
         ' 
@@ -309,7 +337,7 @@ Partial Class FrmDetalleOportunidad
         LblMotivoPerdida.Margin = New Padding(0, 0, 14, 0)
         LblMotivoPerdida.Name = "LblMotivoPerdida"
         LblMotivoPerdida.Size = New Size(154, 23)
-        LblMotivoPerdida.TabIndex = 12
+        LblMotivoPerdida.TabIndex = 14
         LblMotivoPerdida.Text = "Motivo de pérdida:"
         ' 
         ' TxtMotivoPerdida
@@ -324,7 +352,7 @@ Partial Class FrmDetalleOportunidad
         TxtMotivoPerdida.Name = "TxtMotivoPerdida"
         TxtMotivoPerdida.ReadOnly = True
         TxtMotivoPerdida.Size = New Size(821, 30)
-        TxtMotivoPerdida.TabIndex = 13
+        TxtMotivoPerdida.TabIndex = 15
         ' 
         ' PnlBotones
         ' 
@@ -390,6 +418,8 @@ Partial Class FrmDetalleOportunidad
     Friend WithEvents TxtResponsable As TextBox
     Friend WithEvents LblEtapa As Label
     Friend WithEvents TxtEtapa As TextBox
+    Friend WithEvents LblImporte As Label
+    Friend WithEvents TxtImporte As TextBox
     Friend WithEvents LblFechaIngreso As Label
     Friend WithEvents TxtFechaIngreso As TextBox
     Friend WithEvents LblFechaCierre As Label

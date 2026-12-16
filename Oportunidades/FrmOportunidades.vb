@@ -27,7 +27,8 @@ Public Class FrmOportunidades
         AgregarColumna("Asunto", "Asunto", 220)
         AgregarColumna("NombreCliente", "Cliente", 150)
         AgregarColumna("Etapa", "Etapa", 90)
-        AgregarColumna("FechaIngresoEstimada", "Ingreso estimado", 90, formato:="dd/MM/yyyy")
+        AgregarColumna("IngresoPrevisto", "Ingreso previsto", 100, formato:="C2")
+        AgregarColumna("FechaIngresoEstimada", "Fecha ingreso", 90, formato:="dd/MM/yyyy")
         AgregarColumna("FechaCierreEstimada", "Cierre estimado", 90, formato:="dd/MM/yyyy")
     End Sub
 
@@ -51,7 +52,10 @@ Public Class FrmOportunidades
 
         If formato IsNot Nothing Then
             columna.DefaultCellStyle.Format = formato
-            columna.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            ' Los importes a la derecha (para comparar cifras) y las fechas centradas
+            columna.DefaultCellStyle.Alignment = If(formato = "C2", DataGridViewContentAlignment.MiddleRight,
+                                                    DataGridViewContentAlignment.MiddleCenter)
+            columna.DefaultCellStyle.NullValue = "—"
         End If
 
         DgvOportunidades.Columns.Add(columna)

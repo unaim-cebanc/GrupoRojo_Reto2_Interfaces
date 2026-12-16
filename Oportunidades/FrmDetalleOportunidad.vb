@@ -8,6 +8,7 @@
         TxtResponsable.Text = oportunidad.IdResponsable.ToString()
         TxtEtapa.Text = oportunidad.Etapa
         TxtEtapa.ForeColor = ColorEtapa(oportunidad.Etapa)
+        TxtImporte.Text = If(oportunidad.IngresoPrevisto.HasValue, oportunidad.IngresoPrevisto.Value.ToString("C2"), "—")
         TxtFechaIngreso.Text = FormatearFecha(oportunidad.FechaIngresoEstimada)
         TxtFechaCierre.Text = FormatearFecha(oportunidad.FechaCierreEstimada)
 

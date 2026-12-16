@@ -23,6 +23,7 @@
         TxtAsunto.Text = oportunidad.Asunto
         NudResponsable.Value = Math.Clamp(CDec(oportunidad.IdResponsable), NudResponsable.Minimum, NudResponsable.Maximum)
         If etapas.Contains(oportunidad.Etapa) Then CmbEtapa.SelectedItem = oportunidad.Etapa
+        If oportunidad.IngresoPrevisto.HasValue Then TxtImporte.Text = oportunidad.IngresoPrevisto.Value.ToString("N2")
         PonerFecha(DtpIngreso, oportunidad.FechaIngresoEstimada)
         PonerFecha(DtpCierre, oportunidad.FechaCierreEstimada)
         TxtMotivo.Text = oportunidad.MotivoPerdida
@@ -69,6 +70,7 @@
                 .IdCliente = CInt(CmbCliente.SelectedValue),
                 .IdResponsable = CInt(NudResponsable.Value),
                 .Etapa = CStr(CmbEtapa.SelectedItem),
+                .IngresoPrevisto = LeerImporte(),
                 .FechaIngresoEstimada = LeerFecha(DtpIngreso),
                 .FechaCierreEstimada = LeerFecha(DtpCierre),
                 .MotivoPerdida = If(EstaPerdida(), TxtMotivo.Text.Trim(), Nothing)
@@ -113,6 +115,25 @@
         Return Nothing
     End Function
 
+    ' El ingreso previsto es opcional. Se acepta con o sin separador de miles y con el símbolo €
+    ' (1500, 1.500,50, 1500,50 €). Devuelve Nothing si está vacío o no es un importe válido
+    Private Function LeerImporte() As Decimal?
+        Dim texto As String = TxtImporte.Text.Replace("€", "").Trim()
+        ' Si solo hay un punto y no va seguido de 3 cifras (1500.5, 1500.50) es un decimal escrito
+        ' a la inglesa, no un separador de miles: sin esto 1500.50 se leería como 150050
+        Dim punto As Integer = texto.LastIndexOf("."c)
+        If Not texto.Contains(","c) AndAlso punto >= 0 AndAlso texto.IndexOf("."c) = punto AndAlso
+           texto.Length - punto - 1 <> 3 Then
+            texto = texto.Replace("."c, ","c)
+        End If
+        Dim importe As Decimal
+        If texto.Length > 0 AndAlso Decimal.TryParse(texto, Globalization.NumberStyles.Number,
+                                                      Globalization.CultureInfo.CurrentCulture, importe) Then
+            Return Math.Round(importe, 2)
+        End If
+        Return Nothing
+    End Function
+
     Private Function ValidarFormulario() As Boolean
         Dim asunto As String = TxtAsunto.Text.Trim()
         Dim ingreso As Date? = LeerFecha(DtpIngreso)
@@ -126,6 +147,10 @@
         ElseIf CmbCliente.SelectedIndex < 0 Then
             mensaje = "Elige un cliente."
             control = CmbCliente
+        ElseIf TxtImporte.Text.Trim().Length > 0 AndAlso
+               (Not LeerImporte().HasValue OrElse LeerImporte().Value < 0) Then
+            mensaje = "El ingreso previsto tiene que ser un importe en euros mayor o igual que 0 (por ejemplo 1500,00), o dejarse vacío."
+            control = TxtImporte
         ElseIf ingreso.HasValue AndAlso cierre.HasValue AndAlso cierre.Value < ingreso.Value Then
             mensaje = "La fecha de cierre no puede ser anterior a la de ingreso."
             control = DtpCierre
