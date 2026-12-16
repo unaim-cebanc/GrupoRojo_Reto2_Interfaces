@@ -6,6 +6,8 @@ Public Class Oportunidad
     Public Property IdCliente As Integer
     Public Property IdResponsable As Integer
     Public Property Etapa As String
+    ' Dinero que se espera ganar, en euros. Nothing si no se ha indicado
+    Public Property IngresoPrevisto As Decimal?
     Public Property FechaIngresoEstimada As Date?
     Public Property FechaCierreEstimada As Date?
     Public Property MotivoPerdida As String

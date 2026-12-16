@@ -181,6 +181,7 @@ Public Module Api
             {"idCliente", oportunidad.IdCliente},
             {"idResponsable", oportunidad.IdResponsable},
             {"etapa", oportunidad.Etapa},
+            {"ingresoPrevisto", oportunidad.IngresoPrevisto},
             {"fechaIngresoEstimada", FechaApi(oportunidad.FechaIngresoEstimada)},
             {"fechaCierreEstimada", FechaApi(oportunidad.FechaCierreEstimada)},
             {"motivoPerdida", oportunidad.MotivoPerdida}

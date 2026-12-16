@@ -36,6 +36,8 @@ Partial Class FrmAñadirOportunidad
         NudResponsable = New NumericUpDown()
         LblEtapa = New Label()
         CmbEtapa = New ComboBox()
+        LblImporte = New Label()
+        TxtImporte = New TextBox()
         LblIngreso = New Label()
         DtpIngreso = New DateTimePicker()
         LblCierre = New Label()
@@ -127,18 +129,21 @@ Partial Class FrmAñadirOportunidad
         TlpDatos.Controls.Add(NudResponsable, 1, 2)
         TlpDatos.Controls.Add(LblEtapa, 0, 3)
         TlpDatos.Controls.Add(CmbEtapa, 1, 3)
-        TlpDatos.Controls.Add(LblIngreso, 0, 4)
-        TlpDatos.Controls.Add(DtpIngreso, 1, 4)
-        TlpDatos.Controls.Add(LblCierre, 0, 5)
-        TlpDatos.Controls.Add(DtpCierre, 1, 5)
-        TlpDatos.Controls.Add(LblMotivo, 0, 6)
-        TlpDatos.Controls.Add(TxtMotivo, 1, 6)
+        TlpDatos.Controls.Add(LblImporte, 0, 4)
+        TlpDatos.Controls.Add(TxtImporte, 1, 4)
+        TlpDatos.Controls.Add(LblIngreso, 0, 5)
+        TlpDatos.Controls.Add(DtpIngreso, 1, 5)
+        TlpDatos.Controls.Add(LblCierre, 0, 6)
+        TlpDatos.Controls.Add(DtpCierre, 1, 6)
+        TlpDatos.Controls.Add(LblMotivo, 0, 7)
+        TlpDatos.Controls.Add(TxtMotivo, 1, 7)
         TlpDatos.Dock = DockStyle.Fill
         TlpDatos.Location = New Point(23, 54)
         TlpDatos.Margin = New Padding(3, 4, 3, 4)
         TlpDatos.Name = "TlpDatos"
         TlpDatos.Padding = New Padding(18, 16, 18, 16)
-        TlpDatos.RowCount = 7
+        TlpDatos.RowCount = 8
+        TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
         TlpDatos.RowStyles.Add(New RowStyle())
@@ -241,6 +246,28 @@ Partial Class FrmAñadirOportunidad
         CmbEtapa.Size = New Size(200, 31)
         CmbEtapa.TabIndex = 7
         ' 
+        ' LblImporte
+        ' 
+        LblImporte.Anchor = AnchorStyles.Left
+        LblImporte.AutoSize = True
+        LblImporte.Font = New Font("Segoe UI", 10.0F)
+        LblImporte.Margin = New Padding(0, 0, 14, 0)
+        LblImporte.Name = "LblImporte"
+        LblImporte.TabIndex = 8
+        LblImporte.Text = "Ingreso &previsto (€):"
+        ' 
+        ' TxtImporte
+        ' 
+        TxtImporte.AccessibleName = "Ingreso previsto en euros"
+        TxtImporte.Font = New Font("Segoe UI", 10.0F)
+        TxtImporte.Margin = New Padding(0, 8, 18, 8)
+        TxtImporte.MaxLength = 15
+        TxtImporte.Name = "TxtImporte"
+        TxtImporte.PlaceholderText = "Opcional, p. ej. 1500,00"
+        TxtImporte.Size = New Size(200, 30)
+        TxtImporte.TabIndex = 9
+        TxtImporte.TextAlign = HorizontalAlignment.Right
+        ' 
         ' LblIngreso
         ' 
         LblIngreso.Anchor = AnchorStyles.Left
@@ -250,8 +277,8 @@ Partial Class FrmAñadirOportunidad
         LblIngreso.Margin = New Padding(0, 0, 14, 0)
         LblIngreso.Name = "LblIngreso"
         LblIngreso.Size = New Size(146, 23)
-        LblIngreso.TabIndex = 8
-        LblIngreso.Text = "Ingreso estimado:"
+        LblIngreso.TabIndex = 10
+        LblIngreso.Text = "Fecha de ingreso:"
         ' 
         ' DtpIngreso
         ' 
@@ -262,7 +289,7 @@ Partial Class FrmAñadirOportunidad
         DtpIngreso.Name = "DtpIngreso"
         DtpIngreso.ShowCheckBox = True
         DtpIngreso.Size = New Size(200, 30)
-        DtpIngreso.TabIndex = 9
+        DtpIngreso.TabIndex = 11
         ' 
         ' LblCierre
         ' 
@@ -273,7 +300,7 @@ Partial Class FrmAñadirOportunidad
         LblCierre.Margin = New Padding(0, 0, 14, 0)
         LblCierre.Name = "LblCierre"
         LblCierre.Size = New Size(134, 23)
-        LblCierre.TabIndex = 10
+        LblCierre.TabIndex = 12
         LblCierre.Text = "Cierre estimado:"
         ' 
         ' DtpCierre
@@ -285,7 +312,7 @@ Partial Class FrmAñadirOportunidad
         DtpCierre.Name = "DtpCierre"
         DtpCierre.ShowCheckBox = True
         DtpCierre.Size = New Size(200, 30)
-        DtpCierre.TabIndex = 11
+        DtpCierre.TabIndex = 13
         ' 
         ' LblMotivo
         ' 
@@ -295,7 +322,7 @@ Partial Class FrmAñadirOportunidad
         LblMotivo.Margin = New Padding(0, 12, 14, 0)
         LblMotivo.Name = "LblMotivo"
         LblMotivo.Size = New Size(154, 23)
-        LblMotivo.TabIndex = 12
+        LblMotivo.TabIndex = 14
         LblMotivo.Text = "Motivo de pérdida:"
         ' 
         ' TxtMotivo
@@ -310,7 +337,7 @@ Partial Class FrmAñadirOportunidad
         TxtMotivo.Name = "TxtMotivo"
         TxtMotivo.ScrollBars = ScrollBars.Vertical
         TxtMotivo.Size = New Size(578, 74)
-        TxtMotivo.TabIndex = 13
+        TxtMotivo.TabIndex = 15
         ' 
         ' PnlBotones
         ' 
@@ -362,12 +389,12 @@ Partial Class FrmAñadirOportunidad
         AutoScaleDimensions = New SizeF(8.0F, 20.0F)
         AutoScaleMode = AutoScaleMode.Font
         CancelButton = BtnVolver
-        ClientSize = New Size(900, 720)
+        ClientSize = New Size(900, 770)
         Controls.Add(PnlContenido)
         Controls.Add(PnlCabecera)
         Controls.Add(PnlBotones)
         Margin = New Padding(3, 4, 3, 4)
-        MinimumSize = New Size(800, 700)
+        MinimumSize = New Size(800, 750)
         Name = "FrmAñadirOportunidad"
         StartPosition = FormStartPosition.CenterParent
         Text = "Añadir oportunidad"
@@ -396,6 +423,8 @@ Partial Class FrmAñadirOportunidad
     Friend WithEvents NudResponsable As NumericUpDown
     Friend WithEvents LblEtapa As Label
     Friend WithEvents CmbEtapa As ComboBox
+    Friend WithEvents LblImporte As Label
+    Friend WithEvents TxtImporte As TextBox
     Friend WithEvents LblIngreso As Label
     Friend WithEvents DtpIngreso As DateTimePicker
     Friend WithEvents LblCierre As Label
