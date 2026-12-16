@@ -149,9 +149,10 @@ Public Class FrmPrincipal
     End Function
 
     ' Botón para salir de la aplicación.
-    Private Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
+    Private Async Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click
 
         If MostrarSalir() Then
+            Await EjecutarLogger(False)
             Me.Close()
         End If
 
