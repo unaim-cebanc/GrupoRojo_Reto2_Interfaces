@@ -32,6 +32,7 @@ Partial Class FrmOportunidades
         BtnCrearOportunidad = New Button()
         BtnModificarOportunidad = New Button()
         BtnVerOportunidad = New Button()
+        BtnEliminarOportunidad = New Button()
         BtnRecargar = New Button()
         BtnSalir = New Button()
         PnlCabecera.SuspendLayout()
@@ -158,6 +159,7 @@ Partial Class FrmOportunidades
         FlpAcciones.Controls.Add(BtnCrearOportunidad)
         FlpAcciones.Controls.Add(BtnModificarOportunidad)
         FlpAcciones.Controls.Add(BtnVerOportunidad)
+        FlpAcciones.Controls.Add(BtnEliminarOportunidad)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
         FlpAcciones.Location = New Point(30, 15)
@@ -213,7 +215,24 @@ Partial Class FrmOportunidades
         BtnVerOportunidad.Size = New Size(175, 50)
         BtnVerOportunidad.TabIndex = 2
         BtnVerOportunidad.Text = "&Ver Oportunidad"
-        BtnVerOportunidad.UseVisualStyleBackColor = True        ' 
+        BtnVerOportunidad.UseVisualStyleBackColor = True
+        ' 
+        ' BtnEliminarOportunidad
+        ' 
+        BtnEliminarOportunidad.Cursor = Cursors.Hand
+        BtnEliminarOportunidad.FlatAppearance.BorderColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnEliminarOportunidad.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
+        BtnEliminarOportunidad.FlatStyle = FlatStyle.Flat
+        BtnEliminarOportunidad.Font = New Font("Segoe UI", 9.5F)
+        BtnEliminarOportunidad.ForeColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnEliminarOportunidad.Location = New Point(570, 0)
+        BtnEliminarOportunidad.Margin = New Padding(0, 0, 15, 0)
+        BtnEliminarOportunidad.Name = "BtnEliminarOportunidad"
+        BtnEliminarOportunidad.Size = New Size(175, 50)
+        BtnEliminarOportunidad.TabIndex = 3
+        BtnEliminarOportunidad.Text = "&Eliminar Oportunidad"
+        BtnEliminarOportunidad.UseVisualStyleBackColor = True
+        ' 
         ' BtnRecargar
         ' 
         BtnRecargar.Cursor = Cursors.Hand
@@ -221,11 +240,11 @@ Partial Class FrmOportunidades
         BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnRecargar.FlatStyle = FlatStyle.Flat
         BtnRecargar.Font = New Font("Segoe UI", 9.5F)
-        BtnRecargar.Location = New Point(570, 0)
+        BtnRecargar.Location = New Point(760, 0)
         BtnRecargar.Margin = New Padding(0, 0, 15, 0)
         BtnRecargar.Name = "BtnRecargar"
         BtnRecargar.Size = New Size(175, 50)
-        BtnRecargar.TabIndex = 3
+        BtnRecargar.TabIndex = 4
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
         ' 
@@ -279,6 +298,7 @@ Partial Class FrmOportunidades
     Friend WithEvents BtnCrearOportunidad As Button
     Friend WithEvents BtnModificarOportunidad As Button
     Friend WithEvents BtnVerOportunidad As Button
+    Friend WithEvents BtnEliminarOportunidad As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
 
