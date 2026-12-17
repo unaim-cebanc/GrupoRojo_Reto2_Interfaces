@@ -30,7 +30,7 @@ Public Module ConexionApi
         Dim errores As New List(Of String)
 
         ' El token se lee de la variable de entorno API_TOKEN, nunca se escribe en el código
-        Dim token As String = Environment.GetEnvironmentVariable("API_TOKEN")
+        Dim token As String = My.Settings.API_TOKEN
         If String.IsNullOrWhiteSpace(token) Then
             MessageBox.Show("No está configurada la variable de entorno API_TOKEN." & vbCrLf &
                             "Podrás consultar los datos, pero el servidor rechazará las altas, modificaciones y borrados.",
