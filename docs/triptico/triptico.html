@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tríptico · Grupo Rojo ERP</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Segoe UI", Arial, sans-serif; color: #2b2b2b; font-size: 9.5pt; line-height: 1.4; }
+  .hoja { width: 297mm; height: 210mm; display: flex; page-break-after: always; overflow: hidden; }
+  .hoja:last-child { page-break-after: auto; }
+  .panel { width: 99mm; height: 210mm; padding: 11mm 9mm 9mm; position: relative; }
+  .panel + .panel { border-left: 0.2mm dashed #e3e3e3; }
+  h2 { font-size: 13.5pt; color: #ff4343; margin-bottom: 2.5mm; font-weight: 600; }
+  h3 { font-size: 10.2pt; margin: 3.6mm 0 1.2mm; font-weight: 600; color: #222; }
+  p { margin-bottom: 1.8mm; }
+  ul, ol { margin: 0 0 1.8mm 4.2mm; }
+  li { margin-bottom: 0.9mm; }
+  b { font-weight: 600; }
+  img { width: 100%; display: block; border: 0.25mm solid #dcdcdc; border-radius: 1mm; }
+  .pie { font-size: 7.8pt; color: #777; margin: 1mm 0 2.5mm; }
+  .tecla { display: inline-block; border: 0.25mm solid #bdbdbd; border-bottom-width: 0.6mm; border-radius: 0.8mm; padding: 0 1.1mm; font-size: 7.6pt; background: #fafafa; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2mm; }
+  td { padding: 1mm 0.8mm; border-bottom: 0.2mm solid #ececec; vertical-align: top; }
+  td:first-child { width: 31mm; }
+  .teclas td:first-child { width: 40mm; }
+  .caja { background: #fff3f3; border-left: 1mm solid #ff4343; padding: 2mm 2.6mm; margin: 2.5mm 0; }
+  .flujo { list-style: none; margin: 2mm 0 2.5mm; counter-reset: paso; }
+  .flujo li { counter-increment: paso; position: relative; padding: 0 0 2mm 7mm; }
+  .flujo li::before { content: counter(paso); position: absolute; left: 0; top: 0.2mm; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: #ff4343; color: #fff; font-size: 7pt; font-weight: 600; text-align: center; line-height: 4.6mm; }
+  .modulo { margin-bottom: 2.2mm; }
+  .modulo b { color: #ff4343; }
+
+  /* Portada */
+  .portada { padding: 0; display: flex; flex-direction: column; }
+  .portada .banda { background: #ff4343; color: #fff; padding: 16mm 9mm 9mm; }
+  .portada .banda .marca { font-size: 23pt; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+  .portada .banda .sub { font-size: 10pt; color: #ffe6e6; margin-top: 2.5mm; }
+  .portada .cuerpo { padding: 8mm 9mm 0; flex: 1; }
+  .portada .lema { font-size: 12pt; line-height: 1.35; margin: 5mm 0 4mm; color: #333; }
+  .portada .lista { list-style: none; margin: 0; }
+  .portada .lista li { padding-left: 4mm; position: relative; margin-bottom: 1.4mm; }
+  .portada .lista li::before { content: ""; position: absolute; left: 0; top: 1.7mm; width: 1.6mm; height: 1.6mm; background: #ff4343; border-radius: 50%; }
+  .portada .firma { padding: 0 9mm 9mm; font-size: 8pt; color: #888; }
+
+  .estado { font-weight: 600; }
+  .verde { color: #2e8b57; }
+  .rojo { color: #b22222; }
+  .contra-pie { position: absolute; left: 9mm; right: 9mm; bottom: 9mm; font-size: 8pt; color: #888; border-top: 0.2mm solid #e5e5e5; padding-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- CARA EXTERIOR: solapa interior | contraportada | portada -->
+<section class="hoja">
+
+  <div class="panel">
+    <h2>Antes de empezar</h2>
+    <h3>Qué necesita el equipo</h3>
+    <ul>
+      <li>Windows 10 u 11 de 64 bits.</li>
+      <li>Java 25 o posterior (para el registro de actividad).</li>
+      <li>Red con acceso al servidor de la empresa.</li>
+      <li>No hace falta instalar .NET: va incluido.</li>
+    </ul>
+    <h3>Instalación</h3>
+    <ol>
+      <li>Copia la carpeta <b>GrupoRojo_ERP</b> en el equipo.</li>
+      <li>Crea un acceso directo a <b>GrupoRojo_Reto2.exe</b> en el escritorio.</li>
+      <li>Pide a informática que configure el <b>token</b> del equipo. Sin él se puede consultar, pero no guardar.</li>
+      <li>Abre la aplicación. Si Windows avisa, pulsa <b>Más información → Ejecutar de todas formas</b>.</li>
+    </ol>
+    <h3>Comprueba la conexión</h3>
+    <p>Abajo a la izquierda de la página principal:</p>
+    <p><span class="estado verde">● Conectado a la API</span>: todo listo.</p>
+    <p><span class="estado rojo">● Sin conexión con la API</span>: revisa la red antes de seguir.</p>
+    <div class="caja">El token es personal del equipo. No lo compartas por correo ni lo apuntes en papel.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Si algo falla</h2>
+    <table>
+      <tr><td><b>No se ha podido conectar con el servidor</b></td><td>Comprueba la red y vuelve a intentarlo. Dentro de un módulo, pulsa <b>Recargar</b>.</td></tr>
+      <tr><td><b>Falta el token de la API</b></td><td>Puedes consultar, pero no guardar. Avisa a informática.</td></tr>
+      <tr><td><b>No se ha podido guardar…</b></td><td>Corrige lo que dice el mensaje y guarda otra vez. Lo escrito no se pierde.</td></tr>
+      <tr><td><b>No se puede eliminar…</b></td><td>El registro tiene datos que dependen de él. Una oportunidad, márcala como Perdida.</td></tr>
+      <tr><td><b>… ya no existe</b></td><td>Otra persona lo ha borrado. Pulsa <b>Recargar</b>.</td></tr>
+    </table>
+    <img src="../capturas/09-sin-conexion.png" alt="Aviso sin conexión">
+    <p class="pie">Aviso que sale cuando no se llega al servidor.</p>
+    <h3>¿Más ayuda?</h3>
+    <p>El <b>manual de usuario</b> explica cada pantalla paso a paso y el <b>manual de instalación</b> cubre la configuración del servidor y del token.</p>
+    <div class="contra-pie">Grupo Rojo · 2DM3 · Reto 2<br>Aimar · Hugo · Jon · Mikel · Unai</div>
+  </div>
+
+  <div class="panel portada">
+    <div class="banda">
+      <div class="marca">Grupo Rojo · ERP</div>
+      <div class="sub">Gestión comercial para escritorio</div>
+    </div>
+    <div class="cuerpo">
+      <img src="../capturas/01-pagina-principal.png" alt="Página principal">
+      <p class="lema">Del primer contacto con el cliente al pedido confirmado, en una sola aplicación.</p>
+      <ul class="lista">
+        <li>Clientes, productos y oportunidades</li>
+        <li>Seguimiento de llamadas y reuniones</li>
+        <li>Presupuestos y pedidos</li>
+        <li>Informes exportables</li>
+      </ul>
+    </div>
+    <div class="firma">Guía rápida de uso</div>
+  </div>
+
+</section>
+
+<!-- CARA INTERIOR -->
+<section class="hoja">
+
+  <div class="panel">
+    <h2>Cómo se trabaja</h2>
+    <p>La aplicación sigue el recorrido de una venta, igual que un ERP comercial:</p>
+    <ol class="flujo">
+      <li><b>Cliente.</b> Se da de alta una vez y se usa en todos los módulos.</li>
+      <li><b>Oportunidad.</b> Una posible venta para ese cliente, con su etapa: Nueva, En proceso, Completada o Perdida.</li>
+      <li><b>Seguimiento.</b> Las llamadas, reuniones y notas de cada oportunidad.</li>
+      <li><b>Presupuesto.</b> Los productos, cantidades y precios que se ofrecen.</li>
+      <li><b>Pedido.</b> Cuando el cliente acepta, el presupuesto se confirma.</li>
+    </ol>
+    <div class="caja">Ganar una oportunidad <b>no</b> confirma su presupuesto: son dos pasos distintos.</div>
+    <h3>Todas las pantallas funcionan igual</h3>
+    <ul>
+      <li>En el centro, la lista. <b>Doble clic</b> en una fila abre el detalle.</li>
+      <li>Abajo, los botones. Modificar, Ver y Eliminar se activan al elegir una fila.</li>
+      <li><b>Recargar</b> trae los últimos cambios del servidor.</li>
+      <li><b>Salir</b> vuelve a la página principal.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Los módulos</h2>
+    <div class="modulo"><b>Clientes.</b> Alta, consulta y modificación de los datos de cada cliente.</div>
+    <div class="modulo"><b>Productos.</b> Catálogo con existencias y precio. Busca por nombre o id y oculta los agotados.</div>
+    <div class="modulo"><b>Oportunidades.</b> Filtra por etapa y busca a la vez por asunto, cliente o responsable. Las perdidas se guardan con su motivo y se pueden recuperar.</div>
+    <img src="../capturas/04-lista-oportunidades.png" alt="Lista de oportunidades">
+    <p class="pie">Lista de oportunidades con sus filtros.</p>
+    <div class="modulo"><b>Seguimiento comercial.</b> Historial de llamadas, reuniones y notas de cada oportunidad.</div>
+    <div class="modulo"><b>Presupuestos.</b> Se crean desde una oportunidad, se añaden productos y se calcula el total. El botón <b>Documento</b> lo saca en PDF para el cliente.</div>
+    <div class="modulo"><b>Pedidos.</b> Los presupuestos confirmados, con sus líneas de venta y su documento en PDF o HTML.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Informes</h2>
+    <p>Desde <b>Oportunidades → Informe</b> se ve un resumen por etapa: cuántas hay y cuánto suman sus ingresos previstos.</p>
+    <ul>
+      <li>Filtra por periodo de cierre y por situación.</li>
+      <li>Exporta a <b>HTML</b> o <b>PDF</b> con los mismos datos que se ven.</li>
+    </ul>
+    <img src="../capturas/08-informe-oportunidades.png" alt="Informe de oportunidades">
+    <p class="pie">Informe de oportunidades de un periodo.</p>
+    <h3>Sin ratón</h3>
+    <table class="teclas">
+      <tr><td><span class="tecla">Tab</span> / <span class="tecla">Mayús+Tab</span></td><td>Siguiente o anterior campo</td></tr>
+      <tr><td><span class="tecla">Alt</span> + letra subrayada</td><td>Pulsa ese botón</td></tr>
+      <tr><td><span class="tecla">Alt+A</span> <span class="tecla">Alt+R</span> <span class="tecla">Alt+S</span></td><td>Añadir, Recargar, Salir</td></tr>
+      <tr><td><span class="tecla">Ctrl+F</span></td><td>Ir al buscador</td></tr>
+      <tr><td><span class="tecla">Intro</span></td><td>Abrir el detalle de la fila</td></tr>
+      <tr><td><span class="tecla">Esc</span></td><td>Borrar la búsqueda</td></tr>
+    </table>
+  </div>
+
+</section>
+</body>
+</html>
