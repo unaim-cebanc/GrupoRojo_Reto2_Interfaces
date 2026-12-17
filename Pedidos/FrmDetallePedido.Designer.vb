@@ -37,6 +37,7 @@ Partial Class FrmDetallePedido
         TxtValidez = New TextBox()
         PnlBotones = New Panel()
         BtnVolver = New Button()
+        BtnDocumento = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
         GbContenido.SuspendLayout()
@@ -282,6 +283,7 @@ Partial Class FrmDetallePedido
         '
         ' PnlBotones
         '
+        PnlBotones.Controls.Add(BtnDocumento)
         PnlBotones.Controls.Add(BtnVolver)
         PnlBotones.Dock = DockStyle.Bottom
         PnlBotones.Location = New Point(0, 704)
@@ -306,6 +308,20 @@ Partial Class FrmDetallePedido
         BtnVolver.TabIndex = 1
         BtnVolver.Text = "&Volver"
         BtnVolver.UseVisualStyleBackColor = True
+        '
+        ' BtnDocumento
+        '
+        BtnDocumento.Cursor = Cursors.Hand
+        BtnDocumento.Dock = DockStyle.Left
+        BtnDocumento.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnDocumento.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnDocumento.FlatStyle = FlatStyle.Flat
+        BtnDocumento.Font = New Font("Segoe UI", 9.5F)
+        BtnDocumento.Name = "BtnDocumento"
+        BtnDocumento.Size = New Size(200, 53)
+        BtnDocumento.TabIndex = 0
+        BtnDocumento.Text = "&Documento del pedido"
+        BtnDocumento.UseVisualStyleBackColor = True
         '
         ' FrmDetallePedido
         '
@@ -350,5 +366,6 @@ Partial Class FrmDetallePedido
     Friend WithEvents TxtValidez As TextBox
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents BtnVolver As Button
+    Friend WithEvents BtnDocumento As Button
 
 End Class
