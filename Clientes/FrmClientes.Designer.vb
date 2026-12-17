@@ -35,6 +35,14 @@ Partial Class FrmClientes
         BtnEliminarCliente = New Button()
         BtnRecargar = New Button()
         BtnVolver = New Button()
+        FlpFiltros = New FlowLayoutPanel()
+        LblBuscar = New Label()
+        TxtBuscar = New TextBox()
+        LblPostal = New Label()
+        CmbPostal = New ComboBox()
+        BtnLimpiarFiltros = New Button()
+        BtnAplicar = New Button()
+        LblResultados = New Label()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
         CType(DgvClientes, ComponentModel.ISupportInitialize).BeginInit()
@@ -80,6 +88,7 @@ Partial Class FrmClientes
         ' PnlContenido
         ' 
         PnlContenido.Controls.Add(DgvClientes)
+        PnlContenido.Controls.Add(FlpFiltros)
         PnlContenido.Dock = DockStyle.Fill
         PnlContenido.Location = New Point(0, 90)
         PnlContenido.Name = "PnlContenido"
@@ -135,6 +144,99 @@ Partial Class FrmClientes
         DgvClientes.Size = New Size(1232, 526)
         DgvClientes.StandardTab = True
         DgvClientes.TabIndex = 0
+        '
+        ' FlpFiltros
+        '
+        FlpFiltros.Controls.Add(LblBuscar)
+        FlpFiltros.Controls.Add(TxtBuscar)
+        FlpFiltros.Controls.Add(LblPostal)
+        FlpFiltros.Controls.Add(CmbPostal)
+        FlpFiltros.Controls.Add(BtnAplicar)
+        FlpFiltros.Controls.Add(BtnLimpiarFiltros)
+        FlpFiltros.Controls.Add(LblResultados)
+        FlpFiltros.Dock = DockStyle.Top
+        FlpFiltros.Margin = New Padding(0)
+        FlpFiltros.Name = "FlpFiltros"
+        FlpFiltros.Size = New Size(1232, 44)
+        FlpFiltros.TabIndex = 0
+        FlpFiltros.WrapContents = False
+        '
+        ' LblBuscar
+        '
+        LblBuscar.AutoSize = True
+        LblBuscar.Font = New Font("Segoe UI", 9.5F)
+        LblBuscar.Margin = New Padding(0, 7, 6, 0)
+        LblBuscar.Name = "LblBuscar"
+        LblBuscar.TabIndex = 0
+        LblBuscar.Text = "&Buscar:"
+        '
+        ' TxtBuscar
+        '
+        TxtBuscar.AccessibleName = "Buscar clientes por nombre"
+        TxtBuscar.Font = New Font("Segoe UI", 9.5F)
+        TxtBuscar.Margin = New Padding(0, 4, 20, 0)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Nombre del cliente"
+        TxtBuscar.Size = New Size(256, 24)
+        TxtBuscar.TabIndex = 1
+        '
+        ' LblPostal
+        '
+        LblPostal.AutoSize = True
+        LblPostal.Font = New Font("Segoe UI", 9.5F)
+        LblPostal.Margin = New Padding(0, 7, 6, 0)
+        LblPostal.Name = "LblCiudad"
+        LblPostal.TabIndex = 2
+        LblPostal.Text = "Codigo Postal:"
+        '
+        ' CmbPostal
+        '
+        CmbPostal.AccessibleName = "Filtrar por codigo postal"
+        CmbPostal.DropDownStyle = ComboBoxStyle.DropDownList
+        CmbPostal.Font = New Font("Segoe UI", 9.5F)
+        CmbPostal.Margin = New Padding(0, 4, 20, 0)
+        CmbPostal.Name = "CmbPostal"
+        CmbPostal.Size = New Size(180, 25)
+        CmbPostal.TabIndex = 3
+        '
+        ' BtnAplicar
+        '
+        BtnAplicar.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnAplicar.Cursor = Cursors.Hand
+        BtnAplicar.FlatAppearance.BorderSize = 0
+        BtnAplicar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
+        BtnAplicar.FlatStyle = FlatStyle.Flat
+        BtnAplicar.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
+        BtnAplicar.ForeColor = Color.White
+        BtnAplicar.Margin = New Padding(0, 0, 12, 0)
+        BtnAplicar.Name = "BtnAplicar"
+        BtnAplicar.Size = New Size(128, 32)
+        BtnAplicar.TabIndex = 4
+        BtnAplicar.Text = "Apli&car filtro"
+        BtnAplicar.UseVisualStyleBackColor = False
+        '
+        ' BtnLimpiarFiltros
+        '
+        BtnLimpiarFiltros.Cursor = Cursors.Hand
+        BtnLimpiarFiltros.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnLimpiarFiltros.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnLimpiarFiltros.FlatStyle = FlatStyle.Flat
+        BtnLimpiarFiltros.Font = New Font("Segoe UI", 9.5F)
+        BtnLimpiarFiltros.Margin = New Padding(0, 0, 16, 0)
+        BtnLimpiarFiltros.Name = "BtnLimpiarFiltros"
+        BtnLimpiarFiltros.Size = New Size(128, 32)
+        BtnLimpiarFiltros.TabIndex = 4
+        BtnLimpiarFiltros.Text = "&Limpiar filtros"
+        BtnLimpiarFiltros.UseVisualStyleBackColor = True
+        '
+        ' LblResultados
+        '
+        LblResultados.AutoSize = True
+        LblResultados.Font = New Font("Segoe UI", 9.5F)
+        LblResultados.ForeColor = Color.FromArgb(CByte(110), CByte(110), CByte(110))
+        LblResultados.Margin = New Padding(0, 7, 6, 0)
+        LblResultados.Name = "LblResultados"
+        LblResultados.TabIndex = 5
         ' 
         ' PnlBotones
         ' 
@@ -290,5 +392,13 @@ Partial Class FrmClientes
     Friend WithEvents BtnEliminarCliente As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnVolver As Button
+    Friend WithEvents FlpFiltros As FlowLayoutPanel
+    Friend WithEvents LblBuscar As Label
+    Friend WithEvents TxtBuscar As TextBox
+    Friend WithEvents LblPostal As Label
+    Friend WithEvents CmbPostal As ComboBox
+    Friend WithEvents BtnLimpiarFiltros As Button
+    Friend WithEvents LblResultados As Label
+    Friend WithEvents BtnAplicar As Button
 
 End Class

@@ -1,10 +1,10 @@
-ï»¿Imports System.ComponentModel
+Imports System.ComponentModel
 Imports System.IO
 
 Public Class FrmClientes
     Private ReadOnly clientes As New BindingList(Of Cliente)
-    Private idAplicado As Integer = 0
-    Private nombreAplicado As String = ""
+    Private _textoAplicado As String = ""
+    Private _postal As String = ""
     Private Sub BtnVolver_Click(sender As Object, e As EventArgs) Handles BtnVolver.Click
         Me.Close()
     End Sub
@@ -25,16 +25,7 @@ Public Class FrmClientes
         AgregarColumna("Nombre", "Nombre", 120)
         AgregarColumna("Contacto", "Contacto", 120)
         AgregarColumna("Correo", "Correo", 140)
-        AgregarColumna("Telefono", "TelÃ©fono", 90)
-    End Sub
-    Private Sub ActualizarTabla()
-        Dim visibles As New BindingList(Of Cliente)
-        For Each cliente As Cliente In clientes
-            If ClienteCoincide(cliente, idAplicado, nombreAplicado) Then
-                visibles.Add(cliente)
-            End If
-        Next
-        DgvClientes.DataSource = visibles
+        AgregarColumna("Telefono", "Teléfono", 90)
     End Sub
     Private Sub AgregarColumna(propiedad As String, rotulo As String, ancho As Integer,
                            Optional fijo As Boolean = False)
@@ -105,8 +96,8 @@ Public Class FrmClientes
     Private Function ConfirmarEliminar(cliente As Cliente) As Boolean
         Dim ventana As New TaskDialogPage() With {
             .Caption = "Eliminar cliente",
-            .Heading = $"Â¿Eliminar el cliente {cliente.Nombre}?",
-            .Text = "Solo se puede eliminar un cliente sin oportunidades ni presupuestos. Esta acciÃ³n no se puede deshacer.",
+            .Heading = $"¿Eliminar el cliente {cliente.Nombre}?",
+            .Text = "Solo se puede eliminar un cliente sin oportunidades ni presupuestos. Esta acción no se puede deshacer.",
             .Icon = TaskDialogIcon.Warning,
             .AllowCancel = True
         }
@@ -123,7 +114,7 @@ Public Class FrmClientes
         Await RecargarAsync()
     End Sub
     Private Sub BtnCrearCliente_Click(sender As Object, e As EventArgs) Handles BtnCrearCliente.Click
-        Using ventana As New FrmAÃ±adirCliente()
+        Using ventana As New FrmAñadirCliente()
             ventana.ShowDialog(Me)
         End Using
     End Sub
@@ -141,18 +132,100 @@ Public Class FrmClientes
             For Each fila As Cliente In nuevas
                 clientes.Add(fila)
             Next
-            ActualizarTabla()
+            ActualizarOpcionesPostal()
+            ActualizarListado()
         Catch ex As Exception
             MessageBox.Show(ex.Message, "Error al cargar los clientes",
                         MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
             BtnCrearCliente.Enabled = True
-            BtnModificarCliente.Enabled = True
-            BtnVerCliente.Enabled = True
-            BtnEliminarCliente.Enabled = DgvClientes.CurrentRow IsNot Nothing
+            Dim haySeleccion As Boolean = DgvClientes.CurrentRow IsNot Nothing
+            BtnModificarCliente.Enabled = haySeleccion
+            BtnVerCliente.Enabled = haySeleccion
+            BtnEliminarCliente.Enabled = haySeleccion
             BtnRecargar.Enabled = True
             BtnVolver.Enabled = True
             UseWaitCursor = False
         End Try
     End Function
+    Private Sub ActualizarOpcionesPostal()
+        Dim postalAnterior As String = _postal
+        Dim codigosPostales As New SortedSet(Of String)(StringComparer.OrdinalIgnoreCase)
+
+        For Each cliente As Cliente In clientes
+            If cliente IsNot Nothing AndAlso cliente.Direccion IsNot Nothing AndAlso
+               Not String.IsNullOrWhiteSpace(cliente.Direccion.CodigoPostal) Then
+                codigosPostales.Add(cliente.Direccion.CodigoPostal.Trim())
+            End If
+        Next
+
+        CmbPostal.BeginUpdate()
+        Try
+            CmbPostal.Items.Clear()
+            CmbPostal.Items.Add("Todos")
+            For Each codigoPostal As String In codigosPostales
+                CmbPostal.Items.Add(codigoPostal)
+            Next
+
+            If String.IsNullOrWhiteSpace(postalAnterior) Then
+                CmbPostal.SelectedIndex = 0
+            Else
+                Dim indicePostal As Integer = CmbPostal.Items.IndexOf(postalAnterior)
+                If indicePostal >= 0 Then
+                    CmbPostal.SelectedIndex = indicePostal
+                Else
+                    CmbPostal.SelectedIndex = 0
+                    _postal = ""
+                End If
+            End If
+        Finally
+            CmbPostal.EndUpdate()
+        End Try
+    End Sub
+    Private Sub ActualizarListado()
+        Dim visibles As New BindingList(Of Cliente)
+        For Each cliente As Cliente In clientes
+            If Coincide(cliente, _textoAplicado, _postal) Then
+                visibles.Add(cliente)
+            End If
+        Next
+        DgvClientes.DataSource = visibles
+        LblResultados.Text = visibles.Count.ToString() & " de " &
+            clientes.Count.ToString() & " clientes recibidos."
+
+        If clientes.Count = 0 Then
+            LblResultados.Text = "El servicio no tiene clientes."
+        ElseIf visibles.Count = 0 Then
+            LblResultados.Text = "0 de " & clientes.Count.ToString() &
+                " incidencias. Cambia la búsqueda o pulsa Limpiar filtros."
+        End If
+        BtnVerCliente.Enabled = visibles.Count > 0
+    End Sub
+    Public Function Coincide(cliente As Cliente, texto As String,
+                             postal As String) As Boolean
+        If cliente Is Nothing Then Return False
+
+        Dim nombre As String = If(cliente.Nombre, "")
+        Dim codigoPostal As String = If(cliente.Direccion?.CodigoPostal, "").Trim()
+        Dim coincideTexto As Boolean = String.IsNullOrWhiteSpace(texto) OrElse
+            nombre.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0 OrElse
+            codigoPostal.IndexOf(texto, StringComparison.OrdinalIgnoreCase) >= 0
+        Dim coincidePostal As Boolean = String.IsNullOrWhiteSpace(postal) OrElse
+            String.Equals(codigoPostal, postal.Trim(), StringComparison.OrdinalIgnoreCase)
+        Return coincideTexto AndAlso coincidePostal
+    End Function
+    Private Sub BtnAplicar_Click(sender As Object, e As EventArgs) Handles BtnAplicar.Click
+        _textoAplicado = TxtBuscar.Text.Trim()
+        _postal = If(CmbPostal.SelectedIndex > 0 AndAlso CmbPostal.SelectedItem IsNot Nothing,
+                     CmbPostal.SelectedItem.ToString().Trim(), "")
+        ActualizarListado()
+    End Sub
+    Private Sub BtnLimpiarFiltros_Click(sender As Object, e As EventArgs) Handles BtnLimpiarFiltros.Click
+        TxtBuscar.Clear()
+        If CmbPostal.Items.Count > 0 Then CmbPostal.SelectedIndex = 0
+        _textoAplicado = ""
+        _postal = ""
+        ActualizarListado()
+    End Sub
 End Class
+
