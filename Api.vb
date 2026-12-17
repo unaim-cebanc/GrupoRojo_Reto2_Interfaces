@@ -45,18 +45,23 @@ Public Module ConexionApi
                 api.DefaultRequestHeaders.Authorization = New AuthenticationHeaderValue("Bearer", token.Trim())
             End If
             Try
-                Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(10))
+                ' En la red local el servidor responde enseguida: con 5 segundos basta y no se hace esperar al usuario
+                Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(5))
                     Using respuesta = Await api.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
                         If respuesta.IsSuccessStatusCode Then Return api
                     End Using
                 End Using
             Catch ex As Exception When TypeOf ex Is HttpRequestException OrElse
                                        TypeOf ex Is TaskCanceledException
-                errores.Add($"{url}: {ex.ToString()}")
+                errores.Add($"{url}: {ex.Message}")
             End Try
             api.Dispose()
         Next
-        Throw New HttpRequestException("No se ha podido conectar a ninguna ruta" & vbCrLf & String.Join(vbCrLf, errores))
+        ' Al usuario se le explica qué pasa y qué hacer; el detalle técnico queda en la salida de depuración
+        Debug.WriteLine("Sin conexión con la API:" & vbCrLf & String.Join(vbCrLf, errores))
+        Throw New HttpRequestException("No se ha podido conectar con el servidor." & vbCrLf & vbCrLf &
+                                       "Comprueba que el equipo tiene conexión a la red y vuelve a intentarlo con Recargar. " &
+                                       "Si sigue sin funcionar, avisa al responsable del servidor.")
     End Function
 End Module
 

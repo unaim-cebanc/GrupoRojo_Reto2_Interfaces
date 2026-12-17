@@ -53,7 +53,11 @@ Public Class FrmInformeOportunidades
         Catch ex As Exception
             cargando = False
             CambiarEstadoBotones(True)
-            MostrarHtml(InformeOportunidades.Aviso($"No se han podido cargar las oportunidades: {ex.Message} Comprueba la conexión y pulsa Recargar datos."), False)
+            ' Si es un fallo de conexión, el mensaje de la API ya explica qué hacer; aquí solo se cambia el nombre del botón
+            Dim motivo As String = If(ex.Message.StartsWith("No se ha podido conectar con el servidor"),
+                                      "No hay conexión con el servidor. Comprueba que el equipo tiene red y pulsa Recargar datos. Si sigue sin funcionar, avisa al responsable del servidor.",
+                                      ex.Message & " Pulsa Recargar datos para volver a intentarlo.")
+            MostrarHtml(InformeOportunidades.Aviso("No se han podido cargar las oportunidades. " & motivo), False)
         End Try
     End Function
 
