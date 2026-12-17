@@ -26,16 +26,21 @@ Partial Class FrmProductos
         LblSubtitulo = New Label()
         LblTitulo = New Label()
         PnlContenido = New Panel()
+        FlpFiltros = New FlowLayoutPanel()
+        LblBuscar = New Label()
+        TxtBuscar = New TextBox()
+        ChkConExistencias = New CheckBox()
+        BtnLimpiarFiltros = New Button()
+        LblResultados = New Label()
         DgvProductos = New DataGridView()
         PnlBotones = New Panel()
         FlpAcciones = New FlowLayoutPanel()
-        BtnCrearProducto = New Button()
-        BtnModificarProducto = New Button()
         BtnVerProducto = New Button()
         BtnRecargar = New Button()
         BtnSalir = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
+        FlpFiltros.SuspendLayout()
         CType(DgvProductos, ComponentModel.ISupportInitialize).BeginInit()
         PnlBotones.SuspendLayout()
         FlpAcciones.SuspendLayout()
@@ -82,6 +87,7 @@ Partial Class FrmProductos
         ' PnlContenido
         ' 
         PnlContenido.Controls.Add(DgvProductos)
+        PnlContenido.Controls.Add(FlpFiltros)
         PnlContenido.Dock = DockStyle.Fill
         PnlContenido.Location = New Point(0, 112)
         PnlContenido.Margin = New Padding(4)
@@ -92,7 +98,7 @@ Partial Class FrmProductos
         ' 
         ' DgvProductos
         ' 
-        DgvProductos.AccessibleName = "Clientes encontrados"
+        DgvProductos.AccessibleName = "Productos encontrados"
         DgvProductos.AllowUserToAddRows = False
         DgvProductos.AllowUserToDeleteRows = False
         DgvProductos.AllowUserToResizeRows = False
@@ -139,7 +145,80 @@ Partial Class FrmProductos
         DgvProductos.SelectionMode = DataGridViewSelectionMode.FullRowSelect
         DgvProductos.Size = New Size(1520, 609)
         DgvProductos.StandardTab = True
-        DgvProductos.TabIndex = 0
+        DgvProductos.TabIndex = 1
+        ' 
+        ' FlpFiltros
+        ' 
+        FlpFiltros.Controls.Add(LblBuscar)
+        FlpFiltros.Controls.Add(TxtBuscar)
+        FlpFiltros.Controls.Add(ChkConExistencias)
+        FlpFiltros.Controls.Add(BtnLimpiarFiltros)
+        FlpFiltros.Controls.Add(LblResultados)
+        FlpFiltros.Dock = DockStyle.Top
+        FlpFiltros.Location = New Point(30, 30)
+        FlpFiltros.Margin = New Padding(0)
+        FlpFiltros.Name = "FlpFiltros"
+        FlpFiltros.Size = New Size(1520, 55)
+        FlpFiltros.TabIndex = 0
+        FlpFiltros.WrapContents = False
+        ' 
+        ' LblBuscar
+        ' 
+        LblBuscar.AutoSize = True
+        LblBuscar.Font = New Font("Segoe UI", 9.5F)
+        LblBuscar.Location = New Point(0, 9)
+        LblBuscar.Margin = New Padding(0, 9, 8, 0)
+        LblBuscar.Name = "LblBuscar"
+        LblBuscar.TabIndex = 0
+        LblBuscar.Text = "&Buscar:"
+        ' 
+        ' TxtBuscar
+        ' 
+        TxtBuscar.AccessibleName = "Buscar productos por nombre o id"
+        TxtBuscar.Font = New Font("Segoe UI", 9.5F)
+        TxtBuscar.Location = New Point(70, 6)
+        TxtBuscar.Margin = New Padding(0, 6, 24, 0)
+        TxtBuscar.Name = "TxtBuscar"
+        TxtBuscar.PlaceholderText = "Nombre o id"
+        TxtBuscar.Size = New Size(320, 29)
+        TxtBuscar.TabIndex = 1
+        ' 
+        ' ChkConExistencias
+        ' 
+        ChkConExistencias.AutoSize = True
+        ChkConExistencias.Font = New Font("Segoe UI", 9.5F)
+        ChkConExistencias.Location = New Point(414, 8)
+        ChkConExistencias.Margin = New Padding(0, 8, 24, 0)
+        ChkConExistencias.Name = "ChkConExistencias"
+        ChkConExistencias.TabIndex = 2
+        ChkConExistencias.Text = "Solo con &existencias"
+        ChkConExistencias.UseVisualStyleBackColor = True
+        ' 
+        ' BtnLimpiarFiltros
+        ' 
+        BtnLimpiarFiltros.Cursor = Cursors.Hand
+        BtnLimpiarFiltros.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnLimpiarFiltros.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnLimpiarFiltros.FlatStyle = FlatStyle.Flat
+        BtnLimpiarFiltros.Font = New Font("Segoe UI", 9.5F)
+        BtnLimpiarFiltros.Location = New Point(640, 0)
+        BtnLimpiarFiltros.Margin = New Padding(0, 0, 20, 0)
+        BtnLimpiarFiltros.Name = "BtnLimpiarFiltros"
+        BtnLimpiarFiltros.Size = New Size(160, 40)
+        BtnLimpiarFiltros.TabIndex = 3
+        BtnLimpiarFiltros.Text = "&Limpiar filtros"
+        BtnLimpiarFiltros.UseVisualStyleBackColor = True
+        ' 
+        ' LblResultados
+        ' 
+        LblResultados.AutoSize = True
+        LblResultados.Font = New Font("Segoe UI", 9.5F)
+        LblResultados.ForeColor = Color.FromArgb(CByte(110), CByte(110), CByte(110))
+        LblResultados.Location = New Point(820, 9)
+        LblResultados.Margin = New Padding(0, 9, 8, 0)
+        LblResultados.Name = "LblResultados"
+        LblResultados.TabIndex = 4
+        LblResultados.Text = ""
         ' 
         ' PnlBotones
         ' 
@@ -155,8 +234,6 @@ Partial Class FrmProductos
         ' 
         ' FlpAcciones
         ' 
-        FlpAcciones.Controls.Add(BtnCrearProducto)
-        FlpAcciones.Controls.Add(BtnModificarProducto)
         FlpAcciones.Controls.Add(BtnVerProducto)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
@@ -167,53 +244,23 @@ Partial Class FrmProductos
         FlpAcciones.TabIndex = 0
         FlpAcciones.WrapContents = False
         ' 
-        ' BtnCrearProducto
-        ' 
-        BtnCrearProducto.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
-        BtnCrearProducto.Cursor = Cursors.Hand
-        BtnCrearProducto.FlatAppearance.BorderSize = 0
-        BtnCrearProducto.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
-        BtnCrearProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
-        BtnCrearProducto.FlatStyle = FlatStyle.Flat
-        BtnCrearProducto.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
-        BtnCrearProducto.ForeColor = Color.White
-        BtnCrearProducto.Location = New Point(0, 0)
-        BtnCrearProducto.Margin = New Padding(0, 0, 15, 0)
-        BtnCrearProducto.Name = "BtnCrearProducto"
-        BtnCrearProducto.Size = New Size(175, 50)
-        BtnCrearProducto.TabIndex = 0
-        BtnCrearProducto.Text = "&Añadir Producto"
-        BtnCrearProducto.UseVisualStyleBackColor = False
-        ' 
-        ' BtnModificarProducto
-        ' 
-        BtnModificarProducto.Cursor = Cursors.Hand
-        BtnModificarProducto.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnModificarProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
-        BtnModificarProducto.FlatStyle = FlatStyle.Flat
-        BtnModificarProducto.Font = New Font("Segoe UI", 9.5F)
-        BtnModificarProducto.Location = New Point(190, 0)
-        BtnModificarProducto.Margin = New Padding(0, 0, 15, 0)
-        BtnModificarProducto.Name = "BtnModificarProducto"
-        BtnModificarProducto.Size = New Size(175, 50)
-        BtnModificarProducto.TabIndex = 1
-        BtnModificarProducto.Text = "&Modificar Producto"
-        BtnModificarProducto.UseVisualStyleBackColor = True
-        ' 
         ' BtnVerProducto
         ' 
+        BtnVerProducto.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
         BtnVerProducto.Cursor = Cursors.Hand
-        BtnVerProducto.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnVerProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnVerProducto.FlatAppearance.BorderSize = 0
+        BtnVerProducto.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnVerProducto.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
         BtnVerProducto.FlatStyle = FlatStyle.Flat
-        BtnVerProducto.Font = New Font("Segoe UI", 9.5F)
-        BtnVerProducto.Location = New Point(380, 0)
+        BtnVerProducto.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
+        BtnVerProducto.ForeColor = Color.White
+        BtnVerProducto.Location = New Point(0, 0)
         BtnVerProducto.Margin = New Padding(0, 0, 15, 0)
         BtnVerProducto.Name = "BtnVerProducto"
         BtnVerProducto.Size = New Size(175, 50)
-        BtnVerProducto.TabIndex = 2
+        BtnVerProducto.TabIndex = 0
         BtnVerProducto.Text = "&Ver Producto"
-        BtnVerProducto.UseVisualStyleBackColor = True
+        BtnVerProducto.UseVisualStyleBackColor = False
         ' 
         ' BtnRecargar
         ' 
@@ -222,11 +269,11 @@ Partial Class FrmProductos
         BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnRecargar.FlatStyle = FlatStyle.Flat
         BtnRecargar.Font = New Font("Segoe UI", 9.5F)
-        BtnRecargar.Location = New Point(570, 0)
+        BtnRecargar.Location = New Point(190, 0)
         BtnRecargar.Margin = New Padding(0, 0, 15, 0)
         BtnRecargar.Name = "BtnRecargar"
         BtnRecargar.Size = New Size(175, 50)
-        BtnRecargar.TabIndex = 3
+        BtnRecargar.TabIndex = 1
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
         ' 
@@ -257,6 +304,7 @@ Partial Class FrmProductos
         Controls.Add(PnlCabecera)
         Font = New Font("Segoe UI", 9.0F)
         Margin = New Padding(4)
+        KeyPreview = True
         MinimumSize = New Size(1246, 738)
         Name = "FrmProductos"
         StartPosition = FormStartPosition.CenterScreen
@@ -265,6 +313,8 @@ Partial Class FrmProductos
         PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         CType(DgvProductos, ComponentModel.ISupportInitialize).EndInit()
+        FlpFiltros.ResumeLayout(False)
+        FlpFiltros.PerformLayout()
         PnlBotones.ResumeLayout(False)
         FlpAcciones.ResumeLayout(False)
         ResumeLayout(False)
@@ -277,10 +327,14 @@ Partial Class FrmProductos
     Friend WithEvents DgvProductos As DataGridView
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents FlpAcciones As FlowLayoutPanel
-    Friend WithEvents BtnCrearProducto As Button
-    Friend WithEvents BtnModificarProducto As Button
     Friend WithEvents BtnVerProducto As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
+    Friend WithEvents FlpFiltros As FlowLayoutPanel
+    Friend WithEvents LblBuscar As Label
+    Friend WithEvents TxtBuscar As TextBox
+    Friend WithEvents ChkConExistencias As CheckBox
+    Friend WithEvents BtnLimpiarFiltros As Button
+    Friend WithEvents LblResultados As Label
 
 End Class

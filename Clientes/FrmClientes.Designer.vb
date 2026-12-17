@@ -32,8 +32,9 @@ Partial Class FrmClientes
         BtnCrearCliente = New Button()
         BtnModificarCliente = New Button()
         BtnVerCliente = New Button()
+        BtnEliminarCliente = New Button()
         BtnRecargar = New Button()
-        BtnSalir = New Button()
+        BtnVolver = New Button()
         PnlCabecera.SuspendLayout()
         PnlContenido.SuspendLayout()
         CType(DgvClientes, ComponentModel.ISupportInitialize).BeginInit()
@@ -138,7 +139,7 @@ Partial Class FrmClientes
         ' PnlBotones
         ' 
         PnlBotones.Controls.Add(FlpAcciones)
-        PnlBotones.Controls.Add(BtnSalir)
+        PnlBotones.Controls.Add(BtnVolver)
         PnlBotones.Dock = DockStyle.Bottom
         PnlBotones.Location = New Point(0, 648)
         PnlBotones.Name = "PnlBotones"
@@ -151,6 +152,7 @@ Partial Class FrmClientes
         FlpAcciones.Controls.Add(BtnCrearCliente)
         FlpAcciones.Controls.Add(BtnModificarCliente)
         FlpAcciones.Controls.Add(BtnVerCliente)
+        FlpAcciones.Controls.Add(BtnEliminarCliente)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
         FlpAcciones.Location = New Point(24, 12)
@@ -207,6 +209,22 @@ Partial Class FrmClientes
         BtnVerCliente.Text = "&Ver Cliente"
         BtnVerCliente.UseVisualStyleBackColor = True
         ' 
+        ' BtnEliminarCliente
+        ' 
+        BtnEliminarCliente.Cursor = Cursors.Hand
+        BtnEliminarCliente.FlatAppearance.BorderColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnEliminarCliente.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
+        BtnEliminarCliente.FlatStyle = FlatStyle.Flat
+        BtnEliminarCliente.Font = New Font("Segoe UI", 9.5F)
+        BtnEliminarCliente.ForeColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnEliminarCliente.Location = New Point(456, 0)
+        BtnEliminarCliente.Margin = New Padding(0, 0, 12, 0)
+        BtnEliminarCliente.Name = "BtnEliminarCliente"
+        BtnEliminarCliente.Size = New Size(140, 40)
+        BtnEliminarCliente.TabIndex = 3
+        BtnEliminarCliente.Text = "&Eliminar Cliente"
+        BtnEliminarCliente.UseVisualStyleBackColor = True
+        ' 
         ' BtnRecargar
         ' 
         BtnRecargar.Cursor = Cursors.Hand
@@ -214,28 +232,28 @@ Partial Class FrmClientes
         BtnRecargar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnRecargar.FlatStyle = FlatStyle.Flat
         BtnRecargar.Font = New Font("Segoe UI", 9.5F)
-        BtnRecargar.Location = New Point(456, 0)
+        BtnRecargar.Location = New Point(608, 0)
         BtnRecargar.Margin = New Padding(0, 0, 12, 0)
         BtnRecargar.Name = "BtnRecargar"
         BtnRecargar.Size = New Size(140, 40)
-        BtnRecargar.TabIndex = 3
+        BtnRecargar.TabIndex = 4
         BtnRecargar.Text = "&Recargar"
         BtnRecargar.UseVisualStyleBackColor = True
         ' 
-        ' BtnSalir
+        ' BtnVolver
         ' 
-        BtnSalir.Cursor = Cursors.Hand
-        BtnSalir.Dock = DockStyle.Right
-        BtnSalir.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
-        BtnSalir.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
-        BtnSalir.FlatStyle = FlatStyle.Flat
-        BtnSalir.Font = New Font("Segoe UI", 9.5F)
-        BtnSalir.Location = New Point(1116, 12)
-        BtnSalir.Name = "BtnSalir"
-        BtnSalir.Size = New Size(140, 40)
-        BtnSalir.TabIndex = 1
-        BtnSalir.Text = "&Salir"
-        BtnSalir.UseVisualStyleBackColor = True
+        BtnVolver.Cursor = Cursors.Hand
+        BtnVolver.Dock = DockStyle.Right
+        BtnVolver.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnVolver.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnVolver.FlatStyle = FlatStyle.Flat
+        BtnVolver.Font = New Font("Segoe UI", 9.5F)
+        BtnVolver.Location = New Point(1116, 12)
+        BtnVolver.Name = "BtnSalir"
+        BtnVolver.Size = New Size(140, 40)
+        BtnVolver.TabIndex = 1
+        BtnVolver.Text = "&Volver"
+        BtnVolver.UseVisualStyleBackColor = True
         ' 
         ' FrmClientes
         ' 
@@ -252,7 +270,6 @@ Partial Class FrmClientes
         StartPosition = FormStartPosition.CenterScreen
         Text = "Clientes"
         PnlCabecera.ResumeLayout(False)
-        PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         CType(DgvClientes, ComponentModel.ISupportInitialize).EndInit()
         PnlBotones.ResumeLayout(False)
@@ -270,7 +287,8 @@ Partial Class FrmClientes
     Friend WithEvents BtnCrearCliente As Button
     Friend WithEvents BtnModificarCliente As Button
     Friend WithEvents BtnVerCliente As Button
+    Friend WithEvents BtnEliminarCliente As Button
     Friend WithEvents BtnRecargar As Button
-    Friend WithEvents BtnSalir As Button
+    Friend WithEvents BtnVolver As Button
 
 End Class
