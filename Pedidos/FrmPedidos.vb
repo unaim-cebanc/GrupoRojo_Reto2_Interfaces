@@ -6,7 +6,6 @@ Public Class FrmPedidos
     Private Async Sub FrmPedidos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ConfigurarGrid()
         BtnVerPedido.Enabled = False
-        BtnEliminarPedido.Enabled = False
         Await RecargarAsync()
     End Sub
 
@@ -62,6 +61,9 @@ Public Class FrmPedidos
 
             pedidos.Clear()
             For Each fila As Pedido In Await tareaPedidos
+                ' Un pedido es un presupuesto confirmado
+                If fila.Estado <> "Aceptado" Then Continue For
+
                 Dim nombre As String = Nothing
                 fila.NombreCliente = If(nombres.TryGetValue(fila.IdCliente, nombre), nombre, $"Cliente {fila.IdCliente}")
                 pedidos.Add(fila)
@@ -90,46 +92,9 @@ Public Class FrmPedidos
         End Try
     End Sub
 
-    Private Async Sub BtnCrearPedido_Click(sender As Object, e As EventArgs) Handles BtnCrearPedido.Click
-        Using ventana As New FrmAñadirPedido()
-            If ventana.ShowDialog(Me) = DialogResult.OK Then Await RecargarAsync()
-        End Using
-    End Sub
-
     Private Sub DgvPedidos_SelectionChanged(sender As Object, e As EventArgs) Handles DgvPedidos.SelectionChanged
-        Dim haySeleccion As Boolean = DgvPedidos.CurrentRow IsNot Nothing
-        BtnVerPedido.Enabled = haySeleccion
-        BtnEliminarPedido.Enabled = haySeleccion
+        BtnVerPedido.Enabled = DgvPedidos.CurrentRow IsNot Nothing
     End Sub
-
-    Private Async Sub BtnEliminarPedido_Click(sender As Object, e As EventArgs) Handles BtnEliminarPedido.Click
-        If DgvPedidos.CurrentRow Is Nothing Then Return
-        Dim seleccionado As Pedido = TryCast(DgvPedidos.CurrentRow.DataBoundItem, Pedido)
-        If seleccionado Is Nothing Then Return
-        If Not ConfirmarEliminar(seleccionado) Then Return
-
-        BtnEliminarPedido.Enabled = False
-        Try
-            If Await Api.EliminarPedidoAsync(seleccionado.Id) Then Await RecargarAsync()
-        Finally
-            BtnEliminarPedido.Enabled = DgvPedidos.CurrentRow IsNot Nothing
-        End Try
-    End Sub
-
-    Private Function ConfirmarEliminar(pedido As Pedido) As Boolean
-        Dim ventana As New TaskDialogPage() With {
-            .Caption = "Eliminar pedido",
-            .Heading = $"¿Eliminar el pedido {pedido.Id}?",
-            .Text = $"Se borrará el pedido de {pedido.NombreCliente} y todas sus líneas. Esta acción no se puede deshacer.",
-            .Icon = TaskDialogIcon.Warning,
-            .AllowCancel = True
-        }
-        Dim btnEliminar As New TaskDialogButton("&Eliminar")
-        Dim btnCancelar As New TaskDialogButton("&Cancelar")
-        ventana.Buttons.Add(btnEliminar)
-        ventana.Buttons.Add(btnCancelar)
-        Return TaskDialog.ShowDialog(Me, ventana) Is btnEliminar
-    End Function
 
     Private Sub DgvPedidos_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles DgvPedidos.CellDoubleClick
         If e.RowIndex >= 0 Then BtnVerPedido.PerformClick()
