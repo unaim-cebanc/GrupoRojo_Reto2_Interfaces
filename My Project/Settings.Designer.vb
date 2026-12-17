@@ -53,15 +53,6 @@ Namespace My
                 Return defaultInstance
             End Get
         End Property
-        
-        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
-         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("fa29e94089f43b2390dd06b1ceafd09f7853c2b45dad0b4badbd471d7b9e2923")>  _
-        Public ReadOnly Property API_TOKEN() As String
-            Get
-                Return CType(Me("API_TOKEN"),String)
-            End Get
-        End Property
     End Class
 End Namespace
 
