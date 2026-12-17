@@ -100,12 +100,46 @@ Public Class FrmPrincipal
     End Function
 
     ' Abre el formulario correspondiente al módulo seleccionado.
-    Private Sub AbrirModulo(crear As Func(Of Form))
+    ' Antes se comprueba que el servidor responde: si no, el aviso sale aquí, encima de la
+    ' página principal, en vez de quedarse detrás de un módulo que se abriría vacío.
+    Private abriendo As Boolean
+
+    Private Async Sub AbrirModulo(crear As Func(Of Form))
+
+        If abriendo Then Return
+        abriendo = True
+        UseWaitCursor = True
+
+        Try
+            Await ConexionApi.ComprobarServidorAsync()
+            MostrarEstado(True)
+        Catch ex As Exception
+            MostrarEstado(False)
+            UseWaitCursor = False
+            abriendo = False
+            MessageBox.Show(Me, ex.Message, "Sin conexión con el servidor",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Return
+        End Try
+
+        UseWaitCursor = False
+        abriendo = False
 
         Using ventana As Form = crear()
             ventana.ShowDialog(Me)
         End Using
 
+    End Sub
+
+    ' Pone abajo a la izquierda si hay conexión con la API o no.
+    Private Sub MostrarEstado(conectado As Boolean)
+        If conectado Then
+            LblEstado.Text = "● Conectado a la API"
+            LblEstado.ForeColor = Color.SeaGreen
+        Else
+            LblEstado.Text = "● Sin conexión con la API"
+            LblEstado.ForeColor = Color.Firebrick
+        End If
     End Sub
 
     ' Comprueba la conexión con la API.
@@ -126,14 +160,11 @@ Public Class FrmPrincipal
         Try
 
             Await ConexionApi.ObtenerConexionAsync()
-
-            LblEstado.Text = "● Conectado a la API"
-            LblEstado.ForeColor = Color.SeaGreen
+            MostrarEstado(True)
 
         Catch ex As Exception
 
-            LblEstado.Text = "● Sin conexión con la API"
-            LblEstado.ForeColor = Color.Firebrick
+            MostrarEstado(False)
 
         Finally
 

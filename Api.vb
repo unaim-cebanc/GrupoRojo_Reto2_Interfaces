@@ -13,6 +13,32 @@ Public Module ConexionApi
     Private _http As HttpClient
     Private ReadOnly _bloqueo As New SemaphoreSlim(1, 1)
 
+    ' Texto que ve el usuario siempre que no se llega al servidor, pase en la pantalla que pase
+    Public Const MensajeSinConexion As String =
+        "No se ha podido conectar con el servidor." & vbCrLf & vbCrLf &
+        "Comprueba que el equipo tiene conexión a la red y vuelve a intentarlo. " &
+        "Si sigue sin funcionar, avisa al responsable del servidor."
+
+    ' Cambia los errores de red (servidor apagado, cable quitado, sin wifi...) por el aviso de arriba.
+    ' Así todas las pantallas dan el mismo mensaje aunque la conexión se pierda con la aplicación abierta.
+    Private Class ManejadorSinConexion
+        Inherits DelegatingHandler
+
+        Public Sub New()
+            MyBase.New(New HttpClientHandler())
+        End Sub
+
+        Protected Overrides Async Function SendAsync(peticion As HttpRequestMessage,
+                                                     cancelacion As CancellationToken) As Task(Of HttpResponseMessage)
+            Try
+                Return Await MyBase.SendAsync(peticion, cancelacion)
+            Catch ex As HttpRequestException
+                Debug.WriteLine($"Sin conexión con la API ({peticion.RequestUri}): {ex.Message}")
+                Throw New HttpRequestException(MensajeSinConexion, ex)
+            End Try
+        End Function
+    End Class
+
     Public Async Function ObtenerConexionAsync() As Task(Of HttpClient)
         If _http IsNot Nothing Then Return _http
         Await _bloqueo.WaitAsync()
@@ -24,6 +50,23 @@ Public Module ConexionApi
         Finally
             _bloqueo.Release()
         End Try
+    End Function
+
+    ' Comprueba que el servidor sigue respondiendo (por ejemplo, antes de abrir un módulo).
+    ' Si no responde, se olvida la conexión para que el siguiente intento vuelva a buscar el servidor.
+    Public Async Function ComprobarServidorAsync() As Task
+        Dim http As HttpClient = Await ObtenerConexionAsync()
+        Try
+            Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(5))
+                Using respuesta = Await http.GetAsync("health", HttpCompletionOption.ResponseHeadersRead, cts.Token)
+                    If respuesta.IsSuccessStatusCode Then Return
+                End Using
+            End Using
+        Catch ex As Exception When TypeOf ex Is HttpRequestException OrElse
+                                   TypeOf ex Is TaskCanceledException
+        End Try
+        _http = Nothing
+        Throw New HttpRequestException(MensajeSinConexion)
     End Function
 
     Public Async Function CrearConexionAsync() As Task(Of HttpClient)
@@ -38,7 +81,7 @@ Public Module ConexionApi
         End If
 
         For Each url As String In candidatos
-            Dim api As New HttpClient With {
+            Dim api As New HttpClient(New ManejadorSinConexion()) With {
                 .BaseAddress = New Uri(url)
             }
             If Not String.IsNullOrWhiteSpace(token) Then
@@ -53,15 +96,13 @@ Public Module ConexionApi
                 End Using
             Catch ex As Exception When TypeOf ex Is HttpRequestException OrElse
                                        TypeOf ex Is TaskCanceledException
-                errores.Add($"{url}: {ex.Message}")
+                errores.Add($"{url}: {If(ex.InnerException, ex).Message}")
             End Try
             api.Dispose()
         Next
         ' Al usuario se le explica qué pasa y qué hacer; el detalle técnico queda en la salida de depuración
         Debug.WriteLine("Sin conexión con la API:" & vbCrLf & String.Join(vbCrLf, errores))
-        Throw New HttpRequestException("No se ha podido conectar con el servidor." & vbCrLf & vbCrLf &
-                                       "Comprueba que el equipo tiene conexión a la red y vuelve a intentarlo con Recargar. " &
-                                       "Si sigue sin funcionar, avisa al responsable del servidor.")
+        Throw New HttpRequestException(MensajeSinConexion)
     End Function
 End Module
 
@@ -114,7 +155,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Function
@@ -151,7 +192,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Function
@@ -248,7 +289,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
@@ -319,7 +360,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
@@ -403,7 +444,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
@@ -451,7 +492,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
@@ -487,7 +528,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
@@ -506,7 +547,7 @@ Public Module Api
             MessageBox.Show("La petición ha superado el tiempo de espera.", "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Warning)
         Catch ex As HttpRequestException
-            MessageBox.Show("No se pudo conectar con el servidor: " & ex.Message, "Error",
+            MessageBox.Show(ex.Message, "Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
