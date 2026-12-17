@@ -26,9 +26,7 @@ Partial Class FrmPedidos
         DgvPedidos = New DataGridView()
         PnlBotones = New Panel()
         FlpAcciones = New FlowLayoutPanel()
-        BtnCrearPedido = New Button()
         BtnVerPedido = New Button()
-        BtnEliminarPedido = New Button()
         BtnRecargar = New Button()
         BtnSalir = New Button()
         PnlCabecera.SuspendLayout()
@@ -152,9 +150,7 @@ Partial Class FrmPedidos
         '
         ' FlpAcciones
         '
-        FlpAcciones.Controls.Add(BtnCrearPedido)
         FlpAcciones.Controls.Add(BtnVerPedido)
-        FlpAcciones.Controls.Add(BtnEliminarPedido)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
         FlpAcciones.Location = New Point(30, 15)
@@ -164,24 +160,6 @@ Partial Class FrmPedidos
         FlpAcciones.TabIndex = 0
         FlpAcciones.WrapContents = False
         '
-        ' BtnCrearPedido
-        '
-        BtnCrearPedido.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
-        BtnCrearPedido.Cursor = Cursors.Hand
-        BtnCrearPedido.FlatAppearance.BorderSize = 0
-        BtnCrearPedido.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
-        BtnCrearPedido.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
-        BtnCrearPedido.FlatStyle = FlatStyle.Flat
-        BtnCrearPedido.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
-        BtnCrearPedido.ForeColor = Color.White
-        BtnCrearPedido.Location = New Point(0, 0)
-        BtnCrearPedido.Margin = New Padding(0, 0, 15, 0)
-        BtnCrearPedido.Name = "BtnCrearPedido"
-        BtnCrearPedido.Size = New Size(175, 50)
-        BtnCrearPedido.TabIndex = 0
-        BtnCrearPedido.Text = "&Añadir Pedido"
-        BtnCrearPedido.UseVisualStyleBackColor = False
-        '
         ' BtnVerPedido
         '
         BtnVerPedido.Cursor = Cursors.Hand
@@ -189,29 +167,13 @@ Partial Class FrmPedidos
         BtnVerPedido.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
         BtnVerPedido.FlatStyle = FlatStyle.Flat
         BtnVerPedido.Font = New Font("Segoe UI", 9.5F)
-        BtnVerPedido.Location = New Point(190, 0)
+        BtnVerPedido.Location = New Point(0, 0)
         BtnVerPedido.Margin = New Padding(0, 0, 15, 0)
         BtnVerPedido.Name = "BtnVerPedido"
         BtnVerPedido.Size = New Size(175, 50)
-        BtnVerPedido.TabIndex = 1
+        BtnVerPedido.TabIndex = 0
         BtnVerPedido.Text = "&Ver Pedido"
         BtnVerPedido.UseVisualStyleBackColor = True
-        '
-        ' BtnEliminarPedido
-        '
-        BtnEliminarPedido.Cursor = Cursors.Hand
-        BtnEliminarPedido.FlatAppearance.BorderColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
-        BtnEliminarPedido.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
-        BtnEliminarPedido.FlatStyle = FlatStyle.Flat
-        BtnEliminarPedido.Font = New Font("Segoe UI", 9.5F)
-        BtnEliminarPedido.ForeColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
-        BtnEliminarPedido.Location = New Point(380, 0)
-        BtnEliminarPedido.Margin = New Padding(0, 0, 15, 0)
-        BtnEliminarPedido.Name = "BtnEliminarPedido"
-        BtnEliminarPedido.Size = New Size(175, 50)
-        BtnEliminarPedido.TabIndex = 2
-        BtnEliminarPedido.Text = "&Eliminar Pedido"
-        BtnEliminarPedido.UseVisualStyleBackColor = True
         '
         ' BtnRecargar
         '
@@ -275,9 +237,7 @@ Partial Class FrmPedidos
     Friend WithEvents DgvPedidos As DataGridView
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents FlpAcciones As FlowLayoutPanel
-    Friend WithEvents BtnCrearPedido As Button
     Friend WithEvents BtnVerPedido As Button
-    Friend WithEvents BtnEliminarPedido As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnSalir As Button
 
