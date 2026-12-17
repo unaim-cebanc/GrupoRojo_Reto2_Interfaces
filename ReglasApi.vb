@@ -20,13 +20,14 @@
     End Function
 
 
-    ' texto: busca en el asunto y en el nombre del cliente. etapa: vacia = cualquiera.
+    ' texto: busca en el asunto, en el nombre del cliente y en el del responsable. etapa: vacia = cualquiera.
     ' ocultarPerdidas: lo usa el filtro por defecto, que no enseña las perdidas
     Public Function OportunidadCoincide(oportunidad As Oportunidad, texto As String, etapa As String,
                                         Optional ocultarPerdidas As Boolean = False) As Boolean
         Dim coincideTexto As Boolean = String.IsNullOrEmpty(texto) OrElse
             (oportunidad.Asunto IsNot Nothing AndAlso oportunidad.Asunto.Contains(texto, StringComparison.OrdinalIgnoreCase)) OrElse
-            (oportunidad.NombreCliente IsNot Nothing AndAlso oportunidad.NombreCliente.Contains(texto, StringComparison.OrdinalIgnoreCase))
+            (oportunidad.NombreCliente IsNot Nothing AndAlso oportunidad.NombreCliente.Contains(texto, StringComparison.OrdinalIgnoreCase)) OrElse
+            oportunidad.NombreResponsable.Contains(texto, StringComparison.OrdinalIgnoreCase)
         Dim coincideEtapa As Boolean = String.IsNullOrEmpty(etapa) OrElse
             String.Equals(oportunidad.Etapa, etapa, StringComparison.OrdinalIgnoreCase)
         Dim esPerdida As Boolean = String.Equals(oportunidad.Etapa, "Perdida", StringComparison.OrdinalIgnoreCase)

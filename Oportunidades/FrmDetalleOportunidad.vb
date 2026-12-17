@@ -5,7 +5,7 @@
         LblTitulo.Text = oportunidad.Asunto
         TxtAsunto.Text = oportunidad.Asunto
         TxtCliente.Text = oportunidad.NombreCliente
-        TxtResponsable.Text = oportunidad.IdResponsable.ToString()
+        TxtResponsable.Text = Responsable.NombreDe(oportunidad.IdResponsable)
         TxtEtapa.Text = oportunidad.Etapa
         TxtEtapa.ForeColor = ColorEtapa(oportunidad.Etapa)
         TxtImporte.Text = If(oportunidad.IngresoPrevisto.HasValue, oportunidad.IngresoPrevisto.Value.ToString("C2"), "—")

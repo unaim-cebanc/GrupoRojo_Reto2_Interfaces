@@ -26,6 +26,7 @@ Public Class FrmOportunidades
         AgregarColumna("Id", "Id", 50, fijo:=True)
         AgregarColumna("Asunto", "Asunto", 220)
         AgregarColumna("NombreCliente", "Cliente", 150)
+        AgregarColumna("NombreResponsable", "Responsable", 120)
         AgregarColumna("Etapa", "Etapa", 90)
         AgregarColumna("IngresoPrevisto", "Ingreso previsto", 100, formato:="C2")
         AgregarColumna("FechaIngresoEstimada", "Fecha ingreso", 90, formato:="dd/MM/yyyy")
@@ -157,8 +158,10 @@ Public Class FrmOportunidades
         BtnCrearOportunidad.Enabled = activo
         BtnModificarOportunidad.Enabled = activo AndAlso haySeleccion
         BtnVerOportunidad.Enabled = activo AndAlso haySeleccion
+        BtnVerActuaciones.Enabled = activo AndAlso haySeleccion
         BtnEliminarOportunidad.Enabled = activo AndAlso haySeleccion
         BtnRecargar.Enabled = activo
+        BtnInforme.Enabled = activo
         BtnSalir.Enabled = activo
         UseWaitCursor = Not activo
     End Sub
@@ -200,6 +203,7 @@ Public Class FrmOportunidades
         Dim haySeleccion As Boolean = DgvOportunidades.CurrentRow IsNot Nothing
         BtnModificarOportunidad.Enabled = haySeleccion
         BtnVerOportunidad.Enabled = haySeleccion
+        BtnVerActuaciones.Enabled = haySeleccion
         BtnEliminarOportunidad.Enabled = haySeleccion
     End Sub
 
@@ -207,8 +211,22 @@ Public Class FrmOportunidades
         If e.RowIndex >= 0 Then BtnVerOportunidad.PerformClick()
     End Sub
 
+    ' Intro en la tabla abre el detalle, igual que el doble clic (por defecto bajaría a la fila siguiente)
+    Private Sub DgvOportunidades_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvOportunidades.KeyDown
+        If e.KeyCode = Keys.Enter AndAlso DgvOportunidades.CurrentRow IsNot Nothing Then
+            BtnVerOportunidad.PerformClick()
+            e.Handled = True
+        End If
+    End Sub
+
     Private Async Sub BtnRecargar_Click(sender As Object, e As EventArgs) Handles BtnRecargar.Click
         Await RecargarAsync()
+    End Sub
+
+    Private Sub BtnInforme_Click(sender As Object, e As EventArgs) Handles BtnInforme.Click
+        Using ventana As New FrmInformeOportunidades()
+            ventana.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub BtnSalir_Click(sender As Object, e As EventArgs) Handles BtnSalir.Click

@@ -33,7 +33,7 @@ Partial Class FrmAñadirOportunidad
         LblCliente = New Label()
         CmbCliente = New ComboBox()
         LblResponsable = New Label()
-        NudResponsable = New NumericUpDown()
+        CmbResponsable = New ComboBox()
         LblEtapa = New Label()
         CmbEtapa = New ComboBox()
         LblImporte = New Label()
@@ -51,7 +51,6 @@ Partial Class FrmAñadirOportunidad
         PnlContenido.SuspendLayout()
         GbContenido.SuspendLayout()
         TlpDatos.SuspendLayout()
-        CType(NudResponsable, ComponentModel.ISupportInitialize).BeginInit()
         PnlBotones.SuspendLayout()
         SuspendLayout()
         ' 
@@ -126,7 +125,7 @@ Partial Class FrmAñadirOportunidad
         TlpDatos.Controls.Add(LblCliente, 0, 1)
         TlpDatos.Controls.Add(CmbCliente, 1, 1)
         TlpDatos.Controls.Add(LblResponsable, 0, 2)
-        TlpDatos.Controls.Add(NudResponsable, 1, 2)
+        TlpDatos.Controls.Add(CmbResponsable, 1, 2)
         TlpDatos.Controls.Add(LblEtapa, 0, 3)
         TlpDatos.Controls.Add(CmbEtapa, 1, 3)
         TlpDatos.Controls.Add(LblImporte, 0, 4)
@@ -209,20 +208,17 @@ Partial Class FrmAñadirOportunidad
         LblResponsable.Name = "LblResponsable"
         LblResponsable.Size = New Size(125, 23)
         LblResponsable.TabIndex = 4
-        LblResponsable.Text = "Id responsable:"
+        LblResponsable.Text = "Responsable:"
         ' 
-        ' NudResponsable
+        ' CmbResponsable
         ' 
-        NudResponsable.Font = New Font("Segoe UI", 10.0F)
-        NudResponsable.Location = New Point(186, 114)
-        NudResponsable.Margin = New Padding(0, 8, 18, 8)
-        NudResponsable.Maximum = New Decimal(New Integer() {9999, 0, 0, 0})
-        NudResponsable.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
-        NudResponsable.Name = "NudResponsable"
-        NudResponsable.Size = New Size(120, 30)
-        NudResponsable.TabIndex = 5
-        NudResponsable.TextAlign = HorizontalAlignment.Right
-        NudResponsable.Value = New Decimal(New Integer() {1, 0, 0, 0})
+        CmbResponsable.AccessibleName = "Responsable de la oportunidad"
+        CmbResponsable.DropDownStyle = ComboBoxStyle.DropDownList
+        CmbResponsable.Font = New Font("Segoe UI", 10.0F)
+        CmbResponsable.Margin = New Padding(0, 8, 18, 8)
+        CmbResponsable.Name = "CmbResponsable"
+        CmbResponsable.Size = New Size(300, 31)
+        CmbResponsable.TabIndex = 5
         ' 
         ' LblEtapa
         ' 
@@ -404,7 +400,6 @@ Partial Class FrmAñadirOportunidad
         GbContenido.ResumeLayout(False)
         TlpDatos.ResumeLayout(False)
         TlpDatos.PerformLayout()
-        CType(NudResponsable, ComponentModel.ISupportInitialize).EndInit()
         PnlBotones.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
@@ -420,7 +415,7 @@ Partial Class FrmAñadirOportunidad
     Friend WithEvents LblCliente As Label
     Friend WithEvents CmbCliente As ComboBox
     Friend WithEvents LblResponsable As Label
-    Friend WithEvents NudResponsable As NumericUpDown
+    Friend WithEvents CmbResponsable As ComboBox
     Friend WithEvents LblEtapa As Label
     Friend WithEvents CmbEtapa As ComboBox
     Friend WithEvents LblImporte As Label

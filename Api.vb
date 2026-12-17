@@ -209,7 +209,6 @@ Public Module Api
 
     ' Si la oportunidad no tiene Id (0) se da de alta con POST; si lo tiene, se modifica con PUT
     Public Async Function GuardarOportunidadAsync(oportunidad As Oportunidad) As Task(Of Boolean)
-        Dim http = Await ConexionApi.ObtenerConexionAsync()
         Dim esNueva As Boolean = oportunidad.Id = 0
 
         Dim datos As New Dictionary(Of String, Object) From {
@@ -226,6 +225,8 @@ Public Module Api
         Dim json As String = JsonSerializer.Serialize(datos)
 
         Try
+            ' Dentro del Try: si no hay conexión se avisa en lugar de cerrarse la aplicación
+            Dim http = Await ConexionApi.ObtenerConexionAsync()
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await If(esNueva,
                         http.PostAsync(Oportunidades, contenido),
@@ -235,9 +236,7 @@ Public Module Api
                                         MessageBoxButtons.OK, MessageBoxIcon.Information)
                         Return True
                     End If
-                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
-                    MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
-                                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    MostrarRechazo(respuesta.StatusCode, Await LeerErrorAsync(respuesta), "la oportunidad")
                 End Using
             End Using
         Catch ex As TaskCanceledException
@@ -249,6 +248,35 @@ Public Module Api
         End Try
         Return False
     End Function
+
+    ' Explica por qué el servidor no ha aceptado un alta o una modificación y qué se puede hacer.
+    ' Los datos del formulario no se pierden: la ventana sigue abierta para corregirlos
+    Private Sub MostrarRechazo(codigo As Net.HttpStatusCode, mensaje As String, recurso As String)
+        Select Case codigo
+            Case Net.HttpStatusCode.BadRequest, Net.HttpStatusCode.Conflict
+                MessageBox.Show($"{mensaje}{Environment.NewLine}{Environment.NewLine}Corrige ese dato y vuelve a guardar.",
+                                $"No se ha podido guardar {recurso}", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Case Net.HttpStatusCode.Unauthorized, Net.HttpStatusCode.Forbidden
+                MessageBox.Show("El servidor no ha aceptado el token de acceso (variable API_TOKEN), así que no deja guardar cambios." &
+                                $"{Environment.NewLine}Pide el token correcto al responsable del servidor.",
+                                "Sin permiso para guardar", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Case Net.HttpStatusCode.NotFound
+                If mensaje.StartsWith("El servidor no tiene esta operación") Then
+                    MessageBox.Show($"{mensaje}{Environment.NewLine}Lo que has escrito no se ha perdido.",
+                                    "Operación no disponible", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Else
+                    MessageBox.Show($"{mensaje}{Environment.NewLine}Puede que se haya borrado mientras tanto. Recarga la lista.",
+                                    "No encontrado", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                End If
+            Case Net.HttpStatusCode.ServiceUnavailable
+                MessageBox.Show("El servidor no tiene configurado el token de acceso, así que ahora mismo no acepta cambios. " &
+                                $"Se pueden consultar los datos.{Environment.NewLine}Avisa al responsable del servidor. Lo que has escrito no se ha perdido.",
+                                "El servidor no acepta cambios", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Case Else
+                MessageBox.Show($"Error {CInt(codigo)}: {mensaje}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Select
+    End Sub
+
     Private Function FechaApi(fecha As Date?) As String
         If fecha.HasValue Then Return fecha.Value.ToString("yyyy-MM-dd")
         Return Nothing
@@ -302,6 +330,12 @@ Public Module Api
             End Using
         Catch ex As JsonException
         End Try
+        ' Si la ruta no existe en el servidor, Express responde con una página HTML ("Cannot PUT /...").
+        ' Eso pasa cuando el servidor tiene una versión antigua de la API
+        If cuerpo.TrimStart().StartsWith("<") Then
+            Return $"El servidor no tiene esta operación ({respuesta.RequestMessage?.Method} {respuesta.RequestMessage?.RequestUri?.AbsolutePath}). " &
+                   "Puede que tenga instalada una versión antigua de la API: avisa al responsable del servidor."
+        End If
         Return cuerpo
     End Function
 
