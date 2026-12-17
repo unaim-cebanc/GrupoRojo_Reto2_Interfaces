@@ -7,6 +7,8 @@
         InitializeComponent()
         CmbEtapa.Items.AddRange(etapas)
         CmbEtapa.SelectedIndex = 0
+        CmbResponsable.Items.AddRange(Responsable.Lista)
+        CmbResponsable.SelectedIndex = -1
         PonerFecha(DtpIngreso, Nothing)
         PonerFecha(DtpCierre, Nothing)
     End Sub
@@ -21,7 +23,8 @@
         BtnGuardar.Text = "&Guardar cambios"
 
         TxtAsunto.Text = oportunidad.Asunto
-        NudResponsable.Value = Math.Clamp(CDec(oportunidad.IdResponsable), NudResponsable.Minimum, NudResponsable.Maximum)
+        ' Si no tenía responsable el desplegable queda vacío y al guardar pide elegir uno
+        CmbResponsable.SelectedItem = Responsable.Buscar(oportunidad.IdResponsable)
         If etapas.Contains(oportunidad.Etapa) Then CmbEtapa.SelectedItem = oportunidad.Etapa
         If oportunidad.IngresoPrevisto.HasValue Then TxtImporte.Text = oportunidad.IngresoPrevisto.Value.ToString("N2")
         PonerFecha(DtpIngreso, oportunidad.FechaIngresoEstimada)
@@ -68,7 +71,7 @@
                 .Id = If(oportunidadEditada Is Nothing, 0, oportunidadEditada.Id),
                 .Asunto = TxtAsunto.Text.Trim(),
                 .IdCliente = CInt(CmbCliente.SelectedValue),
-                .IdResponsable = CInt(NudResponsable.Value),
+                .IdResponsable = DirectCast(CmbResponsable.SelectedItem, Responsable).Id,
                 .Etapa = CStr(CmbEtapa.SelectedItem),
                 .IngresoPrevisto = LeerImporte(),
                 .FechaIngresoEstimada = LeerFecha(DtpIngreso),
@@ -147,6 +150,9 @@
         ElseIf CmbCliente.SelectedIndex < 0 Then
             mensaje = "Elige un cliente."
             control = CmbCliente
+        ElseIf CmbResponsable.SelectedIndex < 0 Then
+            mensaje = "Elige el responsable de la oportunidad."
+            control = CmbResponsable
         ElseIf TxtImporte.Text.Trim().Length > 0 AndAlso
                (Not LeerImporte().HasValue OrElse LeerImporte().Value < 0) Then
             mensaje = "El ingreso previsto tiene que ser un importe en euros mayor o igual que 0 (por ejemplo 1500,00), o dejarse vacío."

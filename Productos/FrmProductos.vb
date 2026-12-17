@@ -137,6 +137,14 @@ Public Class FrmProductos
         If e.RowIndex >= 0 Then BtnVerProducto.PerformClick()
     End Sub
 
+    ' Intro en la tabla abre el detalle, igual que el doble clic (por defecto bajaría a la fila siguiente)
+    Private Sub DgvProductos_KeyDown(sender As Object, e As KeyEventArgs) Handles DgvProductos.KeyDown
+        If e.KeyCode = Keys.Enter AndAlso DgvProductos.CurrentRow IsNot Nothing Then
+            BtnVerProducto.PerformClick()
+            e.Handled = True
+        End If
+    End Sub
+
     Private Async Sub BtnRecargar_Click(sender As Object, e As EventArgs) Handles BtnRecargar.Click
         BtnRecargar.Enabled = False
         Try
