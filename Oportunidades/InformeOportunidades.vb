@@ -2,6 +2,7 @@
 Imports System.Net
 Imports System.Text
 
+
 ' Genera el informe de oportunidades en HTML. La misma página se enseña dentro de la aplicación y es
 ' la que se exporta, así el fichero guardado tiene exactamente los datos y criterios que se han visto
 Public Module InformeOportunidades
@@ -108,6 +109,7 @@ Public Module InformeOportunidades
         html.AppendLine("</body></html>")
         Return html.ToString()
     End Function
+
 
     ' Página sencilla para enseñar un aviso en lugar del informe (error de carga o filtros mal puestos)
     Public Function Aviso(mensaje As String) As String
