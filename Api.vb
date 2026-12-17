@@ -386,7 +386,7 @@ Public Module Api
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await http.PostAsync(Pedidos, contenido)
                     If respuesta.IsSuccessStatusCode Then
-                        MessageBox.Show("El pedido se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        MessageBox.Show("El presupuesto se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
                         Return True
                     End If
                     Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
