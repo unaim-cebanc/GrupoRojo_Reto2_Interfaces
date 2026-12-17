@@ -189,6 +189,24 @@ Public Module Api
         Return Await respuesta.Content.ReadFromJsonAsync(Of List(Of Actuacion))
     End Function
 
+    Public Async Function RegistrarActuacionAsync(idOportunidad As Integer, tipo As String, descripcion As String) As Task
+        Dim http = Await ConexionApi.ObtenerConexionAsync()
+        Dim datos = New With {
+            .tipo = tipo,
+            .fecha = Date.Today.ToString("yyyy-MM-dd"),
+            .descripcion = descripcion
+        }
+        Dim json As String = JsonSerializer.Serialize(datos)
+        Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
+            Using respuesta As HttpResponseMessage = Await http.PostAsync(Oportunidades & idOportunidad.ToString() & "/actuaciones", contenido)
+                If Not respuesta.IsSuccessStatusCode Then
+                    Dim mensaje As String = Await LeerErrorAsync(respuesta)
+                    Throw New HttpRequestException($"Error {CInt(respuesta.StatusCode)}: {mensaje}")
+                End If
+            End Using
+        End Using
+    End Function
+
     ' Si la oportunidad no tiene Id (0) se da de alta con POST; si lo tiene, se modifica con PUT
     Public Async Function GuardarOportunidadAsync(oportunidad As Oportunidad) As Task(Of Boolean)
         Dim http = Await ConexionApi.ObtenerConexionAsync()

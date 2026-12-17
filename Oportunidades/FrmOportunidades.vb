@@ -269,15 +269,16 @@ Public Class FrmOportunidades
         End Try
     End Sub
     Private Sub BtnVerActuaciones_Click(sender As Object, e As EventArgs) Handles BtnVerActuaciones.Click
-        If DgvOportunidades.CurrentRow Is Nothing Then
-            MessageBox.Show("Selecciona una oportunidad.")
+        If DgvOportunidades.SelectedRows.Count = 0 Then
+            MessageBox.Show("Selecciona una oportunidad para consultar sus actuaciones.", "Seguimiento comercial",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
             Return
         End If
 
-        ' Columna 0 = Id
-        Dim id As Integer = CInt(DgvOportunidades.CurrentRow.Cells(0).Value)
+        Dim seleccionada As Oportunidad = TryCast(DgvOportunidades.SelectedRows(0).DataBoundItem, Oportunidad)
+        If seleccionada Is Nothing Then Return
 
-        Using frm As New FrmSeguimiento(id)
+        Using frm As New FrmSeguimiento(seleccionada.Id)
             frm.ShowDialog(Me)
         End Using
     End Sub

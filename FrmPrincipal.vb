@@ -45,7 +45,7 @@ Public Class FrmPrincipal
         btnComercial = AgregarModulo(
             "Seguimiento comercial",
             "Evolución de las oportunidades",
-            Nothing
+            Function() New FrmOportunidades()
         )
 
         ' Módulo de Pedidos
@@ -119,6 +119,7 @@ Public Class FrmPrincipal
         btnOportunidades.Enabled = False
         btnPresupuestos.Enabled = False
         btnPedidos.Enabled = False
+        btnComercial.Enabled = False
 
         UseWaitCursor = True
 
@@ -141,6 +142,7 @@ Public Class FrmPrincipal
             btnOportunidades.Enabled = True
             btnPresupuestos.Enabled = True
             btnPedidos.Enabled = True
+            btnComercial.Enabled = True
 
             UseWaitCursor = False
 
