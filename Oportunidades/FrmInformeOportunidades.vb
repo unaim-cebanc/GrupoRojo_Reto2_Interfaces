@@ -12,6 +12,20 @@ Public Class FrmInformeOportunidades
         Await CargarAsync()
     End Sub
 
+    ' Un botón plano desactivado mantiene su color de fondo y parece que se puede pulsar.
+    ' Al desactivarlo se pone en gris para que se vea que no está disponible
+    Private Sub BtnExportar_EnabledChanged(sender As Object, e As EventArgs) Handles BtnExportar.EnabledChanged
+        If BtnExportar.Enabled Then
+            BtnExportar.BackColor = Color.FromArgb(255, 67, 67)
+            BtnExportar.ForeColor = Color.White
+            BtnExportar.Cursor = Cursors.Hand
+        Else
+            BtnExportar.BackColor = Color.FromArgb(225, 225, 225)
+            BtnExportar.ForeColor = Color.FromArgb(110, 110, 110)
+            BtnExportar.Cursor = Cursors.Default
+        End If
+    End Sub
+
     ' Pide los datos a la API (oportunidades y clientes, para poner el nombre del cliente)
     Private Async Function CargarAsync() As Task
         cargando = True
