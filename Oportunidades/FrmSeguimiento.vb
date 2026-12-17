@@ -116,8 +116,9 @@ Public Class FrmSeguimiento
 
         BtnGuardarActuacion.Enabled = False
         Try
-            Dim tipo As String = If(CmbTipoActuacion.SelectedIndex = 0, "llamada",
-                                 If(CmbTipoActuacion.SelectedIndex = 1, "reunion", "nota"))
+            ' La API solo acepta el tipo tal cual: "Llamada", "Reunión" o "Nota" (con mayúscula y tilde),
+            ' que son justo los textos de la lista
+            Dim tipo As String = CStr(CmbTipoActuacion.SelectedItem)
             Await Api.RegistrarActuacionAsync(_idOportunidad, tipo, descripcion)
             TxtNuevaActuacion.Clear()
             Await CargarDatosAsync()
