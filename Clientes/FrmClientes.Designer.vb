@@ -354,7 +354,7 @@ Partial Class FrmClientes
         BtnVolver.Name = "BtnSalir"
         BtnVolver.Size = New Size(140, 40)
         BtnVolver.TabIndex = 1
-        BtnVolver.Text = "&Volver"
+        BtnVolver.Text = "V&olver"
         BtnVolver.UseVisualStyleBackColor = True
         ' 
         ' FrmClientes
