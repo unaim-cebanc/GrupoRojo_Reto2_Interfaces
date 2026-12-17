@@ -34,6 +34,8 @@ Partial Class FrmDetallePresupuesto
         DgvLineas = New DataGridView()
         LblTotal = New Label()
         PnlBotones = New Panel()
+        BtnDocumento = New Button()
+        PnlHuecoBotones = New Panel()
         BtnVolver = New Button()
         BtnCancelar = New Button()
         BtnConfirmar = New Button()
@@ -268,6 +270,8 @@ Partial Class FrmDetallePresupuesto
         PnlBotones.Controls.Add(BtnGuardar)
         PnlBotones.Controls.Add(BtnConfirmar)
         PnlBotones.Controls.Add(BtnCancelar)
+        PnlBotones.Controls.Add(BtnDocumento)
+        PnlBotones.Controls.Add(PnlHuecoBotones)
         PnlBotones.Controls.Add(BtnVolver)
         PnlBotones.Dock = DockStyle.Bottom
         PnlBotones.Location = New Point(0, 540)
@@ -336,6 +340,27 @@ Partial Class FrmDetallePresupuesto
         BtnVolver.TabIndex = 0
         BtnVolver.Text = "&Cerrar"
         BtnVolver.UseVisualStyleBackColor = True
+        '
+        ' BtnDocumento
+        '
+        BtnDocumento.Cursor = Cursors.Hand
+        BtnDocumento.Dock = DockStyle.Right
+        BtnDocumento.FlatAppearance.BorderColor = Color.FromArgb(CByte(200), CByte(200), CByte(200))
+        BtnDocumento.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(245), CByte(245), CByte(245))
+        BtnDocumento.FlatStyle = FlatStyle.Flat
+        BtnDocumento.Font = New Font("Segoe UI", 9.5F)
+        BtnDocumento.Name = "BtnDocumento"
+        BtnDocumento.Size = New Size(150, 42)
+        BtnDocumento.TabIndex = 4
+        BtnDocumento.Text = "&Documento"
+        BtnDocumento.UseVisualStyleBackColor = True
+        '
+        ' PnlHuecoBotones
+        '
+        PnlHuecoBotones.Dock = DockStyle.Right
+        PnlHuecoBotones.Name = "PnlHuecoBotones"
+        PnlHuecoBotones.Size = New Size(10, 42)
+        PnlHuecoBotones.TabStop = False
 
         '
         ' FrmDetallePresupuesto
@@ -383,5 +408,7 @@ Partial Class FrmDetallePresupuesto
     Friend WithEvents BtnGuardar As Button
     Friend WithEvents BtnConfirmar As Button
     Friend WithEvents BtnCancelar As Button
+    Friend WithEvents BtnDocumento As Button
+    Friend WithEvents PnlHuecoBotones As Panel
 
 End Class

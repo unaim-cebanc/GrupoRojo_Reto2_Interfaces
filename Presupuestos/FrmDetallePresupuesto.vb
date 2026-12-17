@@ -5,6 +5,8 @@ Imports System.Linq
 Public Class FrmDetallePresupuesto
     Private ReadOnly _presupuesto As Pedido
     Private ReadOnly _lineas As List(Of LineaPedido)
+    ' Si se ha cambiado algo sin guardar, el documento no saldría igual que lo que hay en el servidor
+    Private _hayCambios As Boolean
 
     Public Sub New(presupuesto As Pedido, lineas As List(Of LineaPedido))
         InitializeComponent()
@@ -22,6 +24,7 @@ Public Class FrmDetallePresupuesto
         DgvLineas.DataSource = New BindingList(Of LineaPedido)(_lineas)
         RecalcularTotal()
         ActualizarEstadoControles()
+        _hayCambios = False
     End Sub
 
     Private Sub ConfigurarGrid()
@@ -75,6 +78,7 @@ Public Class FrmDetallePresupuesto
 
     Private Sub DgvLineas_CellValueChanged(sender As Object, e As DataGridViewCellEventArgs) Handles DgvLineas.CellValueChanged
         If e.RowIndex >= 0 Then
+            _hayCambios = True
             RecalcularTotal()
             DgvLineas.InvalidateRow(e.RowIndex)
         End If
@@ -186,6 +190,41 @@ Public Class FrmDetallePresupuesto
         BtnConfirmar.Enabled = Not bloqueado
         BtnCancelar.Enabled = Not bloqueado
         BtnVolver.Enabled = Not bloqueado
+        BtnDocumento.Enabled = Not bloqueado
+    End Sub
+
+    Private Sub Fechas_TextChanged(sender As Object, e As EventArgs) Handles TxtFecha.TextChanged, TxtValidez.TextChanged
+        _hayCambios = True
+    End Sub
+
+    ' Saca el presupuesto en HTML o PDF para dárselo al cliente
+    Private Async Sub BtnDocumento_Click(sender As Object, e As EventArgs) Handles BtnDocumento.Click
+        If _hayCambios Then
+            MessageBox.Show(Me, "Has cambiado el presupuesto y todavía no lo has guardado." & Environment.NewLine &
+                            "Pulsa Guardar cambios antes de sacar el documento, para que el cliente reciba lo mismo que queda guardado.",
+                            "Documento del presupuesto", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Return
+        End If
+
+        BtnDocumento.Enabled = False
+        Try
+            Dim cliente As Cliente
+            UseWaitCursor = True
+            Try
+                cliente = Await Api.ConsultarClientePorId(_presupuesto.IdCliente)
+            Catch ex As Exception
+                UseWaitCursor = False
+                MessageBox.Show(Me, "No se han podido cargar los datos del cliente." & Environment.NewLine & Environment.NewLine & ex.Message,
+                                "Documento del presupuesto", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            End Try
+            UseWaitCursor = False
+
+            Dim html As String = DocumentoComercial.Generar(_presupuesto, _lineas, cliente, esPresupuesto:=True, DateTime.Now)
+            Await ExportarDocumento.ExportarAsync(Me, html, $"presupuesto-{_presupuesto.Id}", "Documento del presupuesto")
+        Finally
+            BtnDocumento.Enabled = True
+        End Try
     End Sub
 
     Private Sub BtnVolver_Click(sender As Object, e As EventArgs) Handles BtnVolver.Click
