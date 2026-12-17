@@ -28,14 +28,29 @@ Public Module ConexionApi
             MyBase.New(New HttpClientHandler())
         End Sub
 
-        Protected Overrides Async Function SendAsync(peticion As HttpRequestMessage,
-                                                     cancelacion As CancellationToken) As Task(Of HttpResponseMessage)
-            Try
-                Return Await MyBase.SendAsync(peticion, cancelacion)
-            Catch ex As HttpRequestException
-                Debug.WriteLine($"Sin conexión con la API ({peticion.RequestUri}): {ex.Message}")
-                Throw New HttpRequestException(MensajeSinConexion, ex)
-            End Try
+        ' No se usa Try/Await a propósito: aquí no se lanza ninguna excepción, solo se pasa el resultado.
+        ' Si se lanzara, Visual Studio pararía la depuración cada vez que el servidor no responde
+        Protected Overrides Function SendAsync(peticion As HttpRequestMessage,
+                                               cancelacion As CancellationToken) As Task(Of HttpResponseMessage)
+            Dim resultado As New TaskCompletionSource(Of HttpResponseMessage)()
+            MyBase.SendAsync(peticion, cancelacion).ContinueWith(
+                Sub(envio)
+                    If envio.IsCanceled Then
+                        ' Se ha acabado el tiempo de espera: lo trata quien hizo la petición
+                        resultado.SetCanceled(cancelacion)
+                    ElseIf envio.IsFaulted Then
+                        Dim fallo As Exception = envio.Exception.InnerException
+                        If TypeOf fallo Is HttpRequestException Then
+                            Debug.WriteLine($"Sin conexión con la API ({peticion.RequestUri}): {fallo.Message}")
+                            resultado.SetException(New HttpRequestException(MensajeSinConexion, fallo))
+                        Else
+                            resultado.SetException(envio.Exception.InnerExceptions)
+                        End If
+                    Else
+                        resultado.SetResult(envio.Result)
+                    End If
+                End Sub, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default)
+            Return resultado.Task
         End Function
     End Class
 
