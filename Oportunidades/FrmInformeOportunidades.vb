@@ -1,4 +1,6 @@
 ﻿Imports System.IO
+Imports System.Threading.Tasks
+Imports Microsoft.Web.WebView2.Core
 
 Public Class FrmInformeOportunidades
     Private ReadOnly oportunidades As New List(Of Oportunidad)
@@ -14,15 +16,15 @@ Public Class FrmInformeOportunidades
 
     ' Un botón plano desactivado mantiene su color de fondo y parece que se puede pulsar.
     ' Al desactivarlo se pone en gris para que se vea que no está disponible
-    Private Sub BtnExportar_EnabledChanged(sender As Object, e As EventArgs) Handles BtnExportar.EnabledChanged
-        If BtnExportar.Enabled Then
-            BtnExportar.BackColor = Color.FromArgb(255, 67, 67)
-            BtnExportar.ForeColor = Color.White
-            BtnExportar.Cursor = Cursors.Hand
+    Private Sub BtnHtml_EnabledChanged(sender As Object, e As EventArgs) Handles BtnHtml.EnabledChanged
+        If BtnHtml.Enabled Then
+            BtnHtml.BackColor = Color.FromArgb(255, 67, 67)
+            BtnHtml.ForeColor = Color.White
+            BtnHtml.Cursor = Cursors.Hand
         Else
-            BtnExportar.BackColor = Color.FromArgb(225, 225, 225)
-            BtnExportar.ForeColor = Color.FromArgb(110, 110, 110)
-            BtnExportar.Cursor = Cursors.Default
+            BtnHtml.BackColor = Color.FromArgb(225, 225, 225)
+            BtnHtml.ForeColor = Color.FromArgb(110, 110, 110)
+            BtnHtml.Cursor = Cursors.Default
         End If
     End Sub
 
@@ -74,7 +76,7 @@ Public Class FrmInformeOportunidades
     ' Solo se puede exportar un informe de verdad, no un aviso
     Private Sub MostrarHtml(html As String, esInforme As Boolean)
         htmlActual = If(esInforme, html, "")
-        BtnExportar.Enabled = esInforme
+        BtnHtml.Enabled = esInforme
         WebInforme.DocumentText = html
     End Sub
 
@@ -100,7 +102,7 @@ Public Class FrmInformeOportunidades
         DtpDesde.Focus()
     End Sub
 
-    Private Sub BtnExportar_Click(sender As Object, e As EventArgs) Handles BtnExportar.Click
+    Private Sub BtnHtml_Click(sender As Object, e As EventArgs) Handles BtnHtml.Click
         If htmlActual.Length = 0 Then Return
 
         Using dialogo As New SaveFileDialog With {
@@ -151,4 +153,57 @@ Public Class FrmInformeOportunidades
         FlpFiltros.Enabled = activo
         UseWaitCursor = Not activo
     End Sub
+    Private Async Sub BtnPdf_Click(sender As Object, e As EventArgs) Handles BtnPdf.Click
+        If htmlActual.Length = 0 Then Return
+
+        Using dialogo As New SaveFileDialog With {
+            .Title = "Exportar informe de oportunidades",
+            .Filter = "Documento PDF (*.pdf)|*.pdf",
+            .FileName = $"informe-oportunidades-{DateTime.Now:yyyyMMdd-HHmm}.pdf",
+            .OverwritePrompt = True
+        }
+            If dialogo.ShowDialog(Me) <> DialogResult.OK Then Return
+
+            BtnPdf.Enabled = False
+            Try
+                Await GuardarPdfAsync(htmlActual.ToString(), dialogo.FileName)
+            Catch ex As Exception
+                MessageBox.Show($"No se ha podido guardar el informe: {ex.Message}{Environment.NewLine}Comprueba que el PDF no esté abierto o prueba con otra carpeta.",
+                                "Error al exportar", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            Finally
+                BtnPdf.Enabled = True
+            End Try
+
+            If PreguntarAbrir(dialogo.FileName) Then
+                Process.Start(New ProcessStartInfo(dialogo.FileName) With {.UseShellExecute = True})
+            End If
+        End Using
+    End Sub
+    Public Async Function GuardarPdfAsync(html As String, ruta As String) As Task
+        Dim carpetaDatos = Path.Combine(Path.GetTempPath(), "InformePdfWebView2")
+        Dim entorno = Await CoreWebView2Environment.CreateAsync(Nothing, carpetaDatos)
+
+        ' Navegador oculto, solo para generar el PDF
+        Dim controlador = Await entorno.CreateCoreWebView2ControllerAsync(Me.Handle)
+        Try
+            controlador.IsVisible = False
+
+            Dim carga As New TaskCompletionSource(Of Boolean)()
+            AddHandler controlador.CoreWebView2.NavigationCompleted,
+            Sub(s, args) carga.TrySetResult(args.IsSuccess)
+
+            controlador.CoreWebView2.NavigateToString(html)
+            If Not Await carga.Task Then Throw New IOException("No se ha podido cargar el HTML.")
+
+            Dim ajustes = entorno.CreatePrintSettings()
+            ajustes.ShouldPrintBackgrounds = True   ' conserva los colores de fondo
+
+            If Not Await controlador.CoreWebView2.PrintToPdfAsync(ruta, ajustes) Then
+                Throw New IOException("No se ha podido escribir el PDF.")
+            End If
+        Finally
+            controlador.Close()
+        End Try
+    End Function
 End Class

@@ -34,7 +34,8 @@ Partial Class FrmInformeOportunidades
         BtnLimpiarFiltros = New Button()
         PnlBotones = New Panel()
         FlpAcciones = New FlowLayoutPanel()
-        BtnExportar = New Button()
+        BtnHtml = New Button()
+        BtnPdf = New Button()
         BtnRecargar = New Button()
         BtnVolver = New Button()
         PnlCabecera.SuspendLayout()
@@ -210,7 +211,8 @@ Partial Class FrmInformeOportunidades
         ' 
         ' FlpAcciones
         ' 
-        FlpAcciones.Controls.Add(BtnExportar)
+        FlpAcciones.Controls.Add(BtnHtml)
+        FlpAcciones.Controls.Add(BtnPdf)
         FlpAcciones.Controls.Add(BtnRecargar)
         FlpAcciones.Dock = DockStyle.Fill
         FlpAcciones.Location = New Point(30, 15)
@@ -220,23 +222,41 @@ Partial Class FrmInformeOportunidades
         FlpAcciones.TabIndex = 0
         FlpAcciones.WrapContents = False
         ' 
-        ' BtnExportar
+        ' BtnHtml
         ' 
-        BtnExportar.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
-        BtnExportar.Cursor = Cursors.Hand
-        BtnExportar.FlatAppearance.BorderSize = 0
-        BtnExportar.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
-        BtnExportar.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
-        BtnExportar.FlatStyle = FlatStyle.Flat
-        BtnExportar.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
-        BtnExportar.ForeColor = Color.White
-        BtnExportar.Location = New Point(0, 0)
-        BtnExportar.Margin = New Padding(0, 0, 15, 0)
-        BtnExportar.Name = "BtnExportar"
-        BtnExportar.Size = New Size(175, 50)
-        BtnExportar.TabIndex = 0
-        BtnExportar.Text = "&Exportar a HTML"
-        BtnExportar.UseVisualStyleBackColor = False
+        BtnHtml.BackColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnHtml.Cursor = Cursors.Hand
+        BtnHtml.FlatAppearance.BorderSize = 0
+        BtnHtml.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(200), CByte(40), CByte(40))
+        BtnHtml.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(230), CByte(52), CByte(52))
+        BtnHtml.FlatStyle = FlatStyle.Flat
+        BtnHtml.Font = New Font("Segoe UI Semibold", 9.5F, FontStyle.Bold)
+        BtnHtml.ForeColor = Color.White
+        BtnHtml.Location = New Point(0, 0)
+        BtnHtml.Margin = New Padding(0, 0, 15, 0)
+        BtnHtml.Name = "BtnExportar"
+        BtnHtml.Size = New Size(175, 50)
+        BtnHtml.TabIndex = 0
+        BtnHtml.Text = "&Exportar a HTML"
+        BtnHtml.UseVisualStyleBackColor = False
+        ' 
+        ' BtnPdf
+        ' 
+        BtnPdf.BackColor = Color.FromArgb(CByte(255), CByte(255), CByte(255))
+        BtnPdf.Cursor = Cursors.Hand
+        BtnPdf.FlatAppearance.BorderColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnPdf.FlatAppearance.MouseOverBackColor = Color.FromArgb(CByte(255), CByte(226), CByte(226))
+        BtnPdf.FlatAppearance.MouseDownBackColor = Color.FromArgb(CByte(255), CByte(200), CByte(200))
+        BtnPdf.ForeColor = Color.FromArgb(CByte(255), CByte(67), CByte(67))
+        BtnPdf.FlatStyle = FlatStyle.Flat
+        BtnPdf.Font = New Font("Segoe UI", 9.5F)
+        BtnPdf.Location = New Point(0, 0)
+        BtnPdf.Margin = New Padding(0, 0, 15, 0)
+        BtnPdf.Name = "BtnExportar"
+        BtnPdf.Size = New Size(175, 50)
+        BtnPdf.TabIndex = 1
+        BtnPdf.Text = "Exportar a &PDF"
+        BtnPdf.UseVisualStyleBackColor = False
         ' 
         ' BtnRecargar
         ' 
@@ -285,10 +305,8 @@ Partial Class FrmInformeOportunidades
         StartPosition = FormStartPosition.CenterScreen
         Text = "Informe de oportunidades"
         PnlCabecera.ResumeLayout(False)
-        PnlCabecera.PerformLayout()
         PnlContenido.ResumeLayout(False)
         FlpFiltros.ResumeLayout(False)
-        FlpFiltros.PerformLayout()
         PnlBotones.ResumeLayout(False)
         FlpAcciones.ResumeLayout(False)
         ResumeLayout(False)
@@ -309,7 +327,8 @@ Partial Class FrmInformeOportunidades
     Friend WithEvents BtnLimpiarFiltros As Button
     Friend WithEvents PnlBotones As Panel
     Friend WithEvents FlpAcciones As FlowLayoutPanel
-    Friend WithEvents BtnExportar As Button
+    Friend WithEvents BtnHtml As Button
+    Friend WithEvents BtnPdf As Button
     Friend WithEvents BtnRecargar As Button
     Friend WithEvents BtnVolver As Button
 
