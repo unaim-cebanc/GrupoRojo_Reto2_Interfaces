@@ -25,7 +25,7 @@
             Dim nuevoCliente As New Cliente With {
                 .Id = _id,
                 .Nombre = TxtNombre.Text.Trim(),
-                .Contacto = TxtNombre.Text.Trim(),
+                .Contacto = TxtContacto.Text.Trim(),
                 .Correo = TxtCorreo.Text.Trim(),
                 .Telefono = TxtTelefono.Text.Trim(),
                 .Direccion = New Direccion With {

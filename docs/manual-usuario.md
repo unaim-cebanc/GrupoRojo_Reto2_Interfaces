@@ -67,24 +67,56 @@ Cuando algo se guarda bien sale un mensaje de confirmación y la lista se actual
 
 ## 3. Clientes
 
-Los clientes se dan de alta una vez y se usan en el resto de módulos.
+Los clientes se dan de alta una vez y después se eligen en las oportunidades y en los presupuestos. Desde esta pantalla se **consultan**, se **añaden**, se **modifican** y se **eliminan**.
+
+![Lista de clientes filtrada por nombre](capturas/13-lista-clientes.png)
+
+La lista enseña de cada cliente su **id**, **nombre**, **persona de contacto**, **correo** y **teléfono**. Arriba a la derecha se ve cuántos salen del total, por ejemplo "3 de 13 clientes recibidos".
 
 ### Buscar un cliente
 
-- **Buscar:** escribe parte del nombre o del código postal.
-- **Código postal:** elige uno de la lista para ver solo los clientes de esa zona.
-- Pulsa **Aplicar filtro**. **Limpiar filtros** vuelve a mostrarlos todos.
+- Escribe en **Buscar** parte del nombre o del código postal (da igual mayúsculas o minúsculas).
+- En **Código Postal** elige uno de la lista para ver solo los clientes de esa zona. La lista se rellena sola con los códigos de los clientes que hay.
+- Pulsa **Aplicar filtro**. **Limpiar filtros** quita los dos filtros y vuelve a enseñarlos todos.
 
-### Añadir o modificar un cliente
+### Añadir un cliente
 
-1. Pulsa **Añadir Cliente**, o selecciona uno y pulsa **Modificar Cliente**.
-2. Rellena el nombre, la persona de contacto, el correo, el teléfono y la dirección (calle, código postal y ciudad o provincia).
-3. Pulsa **Guardar**. Si el servidor rechaza algún dato, sale un aviso con el motivo.
+1. Pulsa **Añadir Cliente**.
+2. Rellena el nombre, la persona de contacto, el correo, el teléfono y la dirección (calle, código postal y ciudad o provincia). Todos los campos son obligatorios.
+3. Pulsa **Añadir**. Si el servidor lo acepta, sale el aviso "El cliente se ha creado correctamente".
+4. De vuelta en la lista, pulsa **Recargar** para que aparezca el cliente nuevo.
 
-### Ver y eliminar un cliente
+![Formulario para añadir un cliente](capturas/14-anadir-cliente.png)
 
-- **Ver Cliente** (o doble clic en la fila) abre su ficha, sin poder cambiar nada.
-- **Eliminar Cliente** pide confirmación antes de borrar. Un cliente que tiene oportunidades o presupuestos no se puede borrar: sale el aviso "No se puede eliminar..." (apartado 11).
+Antes de enviar nada, el formulario comprueba los datos. Si alguno falta o no cumple, avisa con un mensaje y deja el cursor en ese campo:
+
+- **Nombre, contacto y ciudad o provincia:** entre 2 y 100 caracteres.
+- **Correo:** entre 5 y 100 caracteres.
+- **Teléfono:** entre 9 y 20 caracteres.
+- **Calle:** entre 3 y 150 caracteres.
+- **Código postal:** exactamente 5 caracteres.
+
+**Volver** cierra el formulario sin guardar nada.
+
+### Modificar un cliente
+
+1. Selecciona el cliente en la lista y pulsa **Modificar Cliente**. Se abre el mismo formulario con sus datos ya puestos.
+2. Cambia lo que haga falta y pulsa **Guardar**. Se comprueban los mismos datos que al añadir.
+3. Pulsa **Recargar** en la lista para ver los cambios.
+
+### Ver el detalle
+
+Selecciona el cliente y pulsa **Ver Cliente** (o haz doble clic en la fila). La ficha enseña todos sus datos, también la dirección completa, sin poder cambiar nada. **Volver** la cierra.
+
+![Ficha de un cliente](capturas/15-detalle-cliente.png)
+
+### Eliminar un cliente
+
+Selecciona el cliente y pulsa **Eliminar Cliente**. Antes de borrar, la aplicación pide confirmación y avisa de que no se puede deshacer.
+
+Un cliente que tiene oportunidades o presupuestos no se puede eliminar: el servidor lo rechaza y sale el aviso "No se puede eliminar el cliente", que dice cuántos tiene de cada. Hay que borrarlos antes (apartado 11).
+
+Todos los botones de la pantalla tienen tecla rápida: **Alt** más la letra subrayada (por ejemplo, **Alt+A** para Añadir Cliente).
 
 ---
 
