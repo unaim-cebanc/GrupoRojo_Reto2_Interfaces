@@ -254,6 +254,8 @@ Aquí se apuntan las llamadas, reuniones y notas de cada oportunidad (las **actu
 
 La lista enseña los presupuestos que todavía no son pedidos: en **Borrador**, **Enviado**, **Rechazado** o **Cancelado**. Cuando se confirma uno, pasa a **Pedidos**.
 
+![Listado de presupuestos activos](capturas/16-lista-presupuestos.png)
+
 ### Crear un presupuesto
 
 1. Pulsa **Crear presupuesto**.
@@ -261,6 +263,8 @@ La lista enseña los presupuestos que todavía no son pedidos: en **Borrador**, 
 3. Revisa la **Fecha** y el campo **Válido hasta**.
 4. Añade las líneas: elige el producto y la cantidad y pulsa **Agregar línea**. **Quitar línea** borra la seleccionada. El total se calcula solo.
 5. Pulsa **Añadir**.
+
+![Formulario para crear un presupuesto con tres líneas](capturas/17-crear-presupuesto.png)
 
 Antes de guardar se comprueba que haya cliente, que la validez no sea anterior a la fecha y que haya al menos una línea. Al crear el presupuesto, la oportunidad pasa de **Nueva** a **En proceso**. Una oportunidad no puede tener dos presupuestos abiertos, y a una oportunidad ganada o perdida no se le puede hacer uno nuevo.
 
@@ -271,6 +275,8 @@ Selecciona el presupuesto y pulsa **Ver presupuesto**. Mientras esté en **Borra
 - Cambia la fecha, la validez o las líneas y pulsa **Guardar cambios**.
 - **Confirmar pedido** lo convierte en pedido: pasa a **Aceptado** y aparece en **Pedidos**.
 - **Cancelar** lo deja como **Cancelado**.
+
+![Detalle de un presupuesto en Borrador](capturas/18-detalle-presupuesto.png)
 
 Antes de confirmar o cancelar, la aplicación explica lo que va a pasar y pide que lo confirmes. Si el presupuesto no está en Borrador, se puede consultar pero no cambiar.
 
@@ -286,9 +292,13 @@ Selecciona el presupuesto y pulsa **Eliminar presupuesto**. Pide confirmación a
 
 Un pedido es un presupuesto confirmado. Esta pantalla es **solo de consulta**: los pedidos no se crean ni se borran aquí, salen de confirmar un presupuesto (apartado 7).
 
+![Lista de pedidos](capturas/19-lista-pedidos.png)
+
 1. Entra en **Pedidos**. La lista enseña los presupuestos en estado **Aceptado**.
 2. Selecciona uno y pulsa **Ver Pedido** (o doble clic). Se ven el cliente, la fecha, el estado, la validez, las líneas y el total.
 3. **Documento del pedido** saca el documento para el cliente (apartado 9.2).
+
+![Detalle de un pedido](capturas/20-detalle-pedido.png)
 
 ---
 
