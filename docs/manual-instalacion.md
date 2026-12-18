@@ -15,10 +15,9 @@ Una carpeta llamada `GrupoRojo_ERP` con estos ficheros:
 
 | Fichero | Para qué sirve |
 |---|---|
-| `GrupoRojo_Reto2.exe` | La aplicación. Es lo que se abre |
+| `GrupoRojo_Reto2.exe` | La aplicación. Es lo que se abre. Lleva dentro .NET y los componentes de WebView2 que usa para guardar los informes y los documentos en PDF |
 | `GrupoRojo_Reto2.dll.config` | Configuración de la aplicación |
 | `lib\logger.jar` | Programa Java que apunta en un fichero de texto lo que se hace en la aplicación (registro de actividad) |
-| `Microsoft.Web.WebView2.*.dll` y carpeta `runtimes` | Componentes que usa la aplicación para guardar los informes y los documentos en PDF |
 
 La carpeta `lib` tiene que estar siempre **al lado** del `.exe`. Si se mueve el `.exe` solo, la aplicación funciona pero no puede apuntar la actividad.
 
@@ -169,10 +168,11 @@ Esto es para quien tenga el código fuente y quiera generar otra vez la carpeta 
 Hace falta el SDK de .NET 10. En la carpeta del proyecto:
 
 ```powershell
-dotnet publish GrupoRojo_Reto2.vbproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o GrupoRojo_ERP
+dotnet publish GrupoRojo_Reto2.vbproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\GrupoRojo_ERP
 ```
 
 - `--self-contained true`: mete .NET dentro, por eso los equipos no necesitan instalarlo.
 - `-p:PublishSingleFile=true`: deja toda la aplicación en un solo `.exe`.
+- `-p:IncludeNativeLibrariesForSelfExtract=true`: mete también dentro del `.exe` las librerías nativas (las de WebView2), así que no hace falta copiarlas aparte.
 
-El resultado queda en la carpeta `GrupoRojo_ERP`. El fichero `GrupoRojo_Reto2.pdb` que aparece también solo sirve para depurar errores y no hace falta copiarlo a los equipos.
+El resultado queda en `publish\GrupoRojo_ERP` (la carpeta `publish` no se sube a GitHub). Los ficheros `GrupoRojo_Reto2.pdb` y `Microsoft.Web.WebView2.*.xml` que aparecen también solo sirven para depurar y programar, así que no hace falta copiarlos a los equipos. Lo que se entrega son los tres ficheros del apartado 1.
