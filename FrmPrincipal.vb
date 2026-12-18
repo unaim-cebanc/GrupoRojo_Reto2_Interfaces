@@ -55,6 +55,14 @@ Public Class FrmPrincipal
             Function() New FrmPedidos()
         )
 
+        ' Registro de actividad: lee actividad.log, así que no necesita el servidor
+        AgregarModulo(
+            "Registro de actividad",
+            "Consulta y exportación de actividad.log",
+            Function() New FrmRegistroActividad(),
+            necesitaServidor:=False
+        )
+
         Await EjecutarLogger(True)
 
         Await ComprobarConexionAsync()
@@ -66,7 +74,8 @@ Public Class FrmPrincipal
     Private Function AgregarModulo(
         titulo As String,
         descripcion As String,
-        crear As Func(Of Form)
+        crear As Func(Of Form),
+        Optional necesitaServidor As Boolean = True
     ) As Button
 
         Dim disponible As Boolean = crear IsNot Nothing
@@ -90,7 +99,11 @@ Public Class FrmPrincipal
         tarjeta.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 226, 226)
 
         If disponible Then
-            AddHandler tarjeta.Click, Sub() AbrirModulo(crear)
+            If necesitaServidor Then
+                AddHandler tarjeta.Click, Sub() AbrirModulo(crear)
+            Else
+                AddHandler tarjeta.Click, Sub() AbrirSinServidor(crear)
+            End If
         End If
 
         FlpModulos.Controls.Add(tarjeta)
@@ -129,6 +142,13 @@ Public Class FrmPrincipal
             ventana.ShowDialog(Me)
         End Using
 
+    End Sub
+
+    ' Abre un módulo que no usa la API, sin comprobar antes el servidor.
+    Private Sub AbrirSinServidor(crear As Func(Of Form))
+        Using ventana As Form = crear()
+            ventana.ShowDialog(Me)
+        End Using
     End Sub
 
     ' Pone abajo a la izquierda si hay conexión con la API o no.
@@ -212,29 +232,11 @@ Public Class FrmPrincipal
 
     End Function
 
-    ' Ejecuta el sistema de registro mediante Java.
+    ' Apunta en el registro de actividad que se abre (True) o se cierra (False) la aplicación.
+    ' Lo hace logger.jar; si no hay Java o falla, la aplicación sigue funcionando igual.
     Private Async Function EjecutarLogger(inicio As Boolean) As Task
 
-        Dim jarPath As String = Path.Combine(
-            AppContext.BaseDirectory,
-            "lib",
-            "logger.jar"
-        )
-
-        Debug.WriteLine(jarPath)
-
-        Dim psi As New ProcessStartInfo()
-
-        psi.FileName = "java"
-        psi.Arguments = $"-jar ""{jarPath}"" {inicio.ToString().ToLower()}"
-        psi.UseShellExecute = False
-        psi.CreateNoWindow = True
-
-        Using p As Process = Process.Start(psi)
-
-            Await p.WaitForExitAsync()
-
-        End Using
+        Await RegistroActividad.RegistrarAplicacionAsync(inicio)
 
     End Function
 

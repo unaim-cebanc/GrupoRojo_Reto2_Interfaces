@@ -7,7 +7,7 @@ Este recorrido está pensado para alguien que abre la aplicación por primera ve
 ## Antes de empezar
 
 - Un equipo con Windows y el SDK de .NET 10.
-- Java instalado y accesible desde la línea de comandos, porque el registro de entrada y salida es un `.jar`.
+- Java instalado y accesible desde la línea de comandos, porque el registro de actividad es un `.jar`.
 - La variable de entorno `API_TOKEN` configurada, para poder guardar (ver el [manual de instalación](manual-instalacion.md), apartado 3.3).
 - Acceso a la red en la que está publicada la API.
 

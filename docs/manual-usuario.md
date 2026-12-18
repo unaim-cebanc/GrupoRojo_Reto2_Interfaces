@@ -376,13 +376,34 @@ Si has cambiado un presupuesto en borrador y no lo has guardado, la aplicación 
 
 ## 10. Registro de actividad
 
-Cada vez que se abre y se cierra la aplicación queda apuntado, con la fecha, en un fichero de texto:
+La aplicación apunta en un fichero de texto lo que se hace con ella, para poder revisar después qué se ha hecho y cuándo:
 
 ```
-C:\Users\<usuario>\Documents\logs\log.txt
+C:\Users\<usuario>\Documents\logs\actividad.log
 ```
 
-No hay que hacer nada con él. Lo usa informática para saber cuándo se ha usado la aplicación (más detalles en el manual de instalación).
+Se apunta al abrir y al cerrar la aplicación, y cada vez que se crea, modifica o elimina algo: clientes, oportunidades, actuaciones de seguimiento y presupuestos, y también cuando un presupuesto se confirma como pedido o se cancela. Solo se apunta después de que el servidor conteste, con lo que dijo:
+
+- **OK** si el servidor lo ha guardado.
+- **Rechazado (código)** si no lo ha aceptado, por ejemplo `Rechazado (401)` si falta el token o `Rechazado (409)` si el asunto ya existe.
+
+Cada línea lleva la fecha y hora, el módulo, el número del registro, la operación y el resultado:
+
+```
+2026-12-18 16:29:03 | Clientes | 2 | Modificar cliente | OK
+```
+
+### Consultar el registro
+
+En la ventana principal, pulsa **Registro de actividad**. Esta pantalla no necesita el servidor, así que se puede abrir aunque no haya conexión.
+
+- Arriba se elige cuántas de las últimas entradas se quieren ver (100 por defecto). Al cambiar el número y pulsar **Intro** o **Recargar** se vuelve a leer el fichero.
+- Lo más reciente sale arriba. Las operaciones rechazadas se ven en rojo, y al lado del número se indica cuántas han dado error.
+- **Exportar a HTML** guarda en una página web lo que se está viendo, con la fecha en la que se ha generado. Al terminar se puede abrir en el navegador.
+
+![Registro de actividad con una operación rechazada](capturas/21-registro-actividad.png)
+
+Si el equipo no tiene Java, la aplicación avisa una vez al abrirla y sigue funcionando con normalidad; lo único que no se hace es apuntar la actividad. Para arreglarlo, mira el manual de instalación (apartado 3.2).
 
 ---
 
@@ -398,6 +419,7 @@ No hay que hacer nada con él. Lo usa informática para saber cuándo se ha usad
 | "No se puede eliminar..." | El registro tiene otros que dependen de él (por ejemplo, una oportunidad con presupuestos) | Es normal: los datos con historial no se borran. Marca la oportunidad como Perdida en su lugar |
 | "... ya no existe. Recarga la lista." | Otra persona lo ha borrado mientras tanto | Pulsa **Recargar** |
 | "La petición ha superado el tiempo de espera" | El servidor tarda demasiado | Vuelve a intentarlo en un momento |
+| "No se ha podido apuntar la actividad en el registro" | Falta Java, es muy antiguo o el fichero `actividad.log` no se puede escribir | La aplicación sigue funcionando. Avisa a informática |
 
 ![Aviso cuando no hay conexión con el servidor](capturas/09-sin-conexion.png)
 
