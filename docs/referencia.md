@@ -21,6 +21,7 @@
 | Presupuestos | Listar, ver, crear, modificar, confirmar, cancelar y eliminar |
 | Pedidos | Listar y ver detalle y estado (solo consulta) |
 | Seguimiento comercial | Consultar y registrar actuaciones de cada oportunidad |
+| Registro de actividad | Consultar las últimas entradas de `actividad.log` y exportarlas a HTML |
 
 ## Rutas de la API que usa la aplicación
 
@@ -44,4 +45,5 @@ Las operaciones que cambian datos (POST, PUT y DELETE) llevan el token en la cab
 - `ReglasApi.vb`: las reglas de búsqueda y filtrado.
 - `Clientes`, `Productos`, `Oportunidades`, `Presupuestos` y `Pedidos`: una carpeta por módulo, con sus formularios y sus clases.
 - `Documentos`: el documento del presupuesto o pedido y su exportación a HTML o PDF.
-- `lib\logger.jar`: el registro de actividad.
+- `Registro`: la llamada a `logger.jar`, la pantalla del registro de actividad y su exportación a HTML.
+- `lib\logger.jar`: el registro de actividad ya compilado. Su código fuente (Java) está en `logger`.

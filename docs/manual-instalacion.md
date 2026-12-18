@@ -20,7 +20,7 @@ Una carpeta llamada `GrupoRojo_ERP` con estos ficheros:
 | `lib\logger.jar` | Programa Java que apunta en un fichero de texto lo que se hace en la aplicación (registro de actividad) |
 | `Microsoft.Web.WebView2.*.dll` y carpeta `runtimes` | Componentes que usa la aplicación para guardar los informes y los documentos en PDF |
 
-La carpeta `lib` tiene que estar siempre **al lado** del `.exe`. Si se mueve el `.exe` solo, el registro de actividad deja de funcionar.
+La carpeta `lib` tiene que estar siempre **al lado** del `.exe`. Si se mueve el `.exe` solo, la aplicación funciona pero no puede apuntar la actividad.
 
 ---
 
@@ -30,7 +30,7 @@ La carpeta `lib` tiene que estar siempre **al lado** del `.exe`. Si se mueve el 
 |---|---|
 | Sistema operativo | Windows 10 u 11 de 64 bits |
 | .NET | **No hace falta instalarlo.** La aplicación lo lleva incluido |
-| Java | **Java 25 o posterior.** Lo usa el registro de actividad. Se comprueba con `java -version` |
+| Java | **Java 17 o posterior.** Lo usa el registro de actividad. Se comprueba con `java -version` |
 | WebView2 | Para exportar a PDF. Viene con Windows 11; en Windows 10 se instala con Microsoft Edge actualizado o desde la web de Microsoft (*Microsoft Edge WebView2 Runtime*) |
 | Red | El equipo tiene que llegar al servidor de la API (apartado 4) |
 | Pantalla | 1366 × 768 o más con el escalado de Windows al 100 %. En pantallas Full HD (1920 × 1080) funciona hasta con el escalado al 125 % |
@@ -53,7 +53,7 @@ Abre PowerShell y escribe:
 java -version
 ```
 
-Tiene que salir `java version "25..."` o un número mayor. Si sale un error o una versión más baja, instala Java desde https://www.oracle.com/java/technologies/downloads/ y vuelve a probar.
+Tiene que salir `java version "17..."` o un número mayor. Si sale un error o una versión más baja, instala Java desde https://www.oracle.com/java/technologies/downloads/ y vuelve a probar.
 
 ### 3.3 Configurar el token de la API
 
@@ -106,7 +106,7 @@ Tiene que salir algo como `{"status":"ok", ...}`.
 | Sale **"No está configurada la variable de entorno API_TOKEN"** | Falta el paso 3.3 | Haz el paso 3.3 y vuelve a entrar en Windows |
 | Al guardar sale un error **401 o 403** | El token no es el correcto | Vuelve a poner el token del paso 3.3 (puede que haya cambiado) |
 | Al guardar sale un error **503** | El servidor no tiene configurado su token | Avisa al responsable del servidor |
-| La aplicación **no arranca** o se cierra nada más abrirla | Falta Java, o la carpeta `lib` no está al lado del `.exe` | Haz el paso 3.2 y comprueba que existe `lib\logger.jar` |
+| Al abrir sale **"No se ha podido apuntar la actividad en el registro"** | Falta Java o es anterior a la 17, o la carpeta `lib` no está al lado del `.exe` | Haz el paso 3.2 y comprueba que existe `lib\logger.jar`. Mientras tanto la aplicación funciona, pero no apunta nada |
 | Las ventanas se ven cortadas | La pantalla es pequeña para el escalado de Windows que tiene puesto (apartado 2) | Maximiza la ventana o baja el escalado en Configuración → Pantalla |
 | Un dato no aparece después de guardarlo | La lista no se ha vuelto a pedir al servidor | Pulsa **Recargar** en esa pantalla |
 
@@ -114,15 +114,26 @@ Tiene que salir algo como `{"status":"ok", ...}`.
 
 ## 6. Registro de actividad
 
-La aplicación apunta lo que se hace en un fichero de texto, con el programa `lib\logger.jar`. Las líneas anteriores no se borran: cada vez se añaden al final.
+La aplicación apunta lo que se hace en un fichero de texto, con el programa `lib\logger.jar`. Las líneas anteriores no se borran: cada vez se añaden al final. Si la carpeta o el fichero no existen, se crean solos.
 
-Ahora mismo el fichero está en:
+El fichero está en:
 
 ```
-C:\Users\<usuario>\Documents\logs\log.txt
+C:\Users\<usuario>\Documents\logs\actividad.log
 ```
 
-Cada línea lleva la fecha y si el programa se ha iniciado o se ha cerrado. Sirve para saber cuándo se ha usado la aplicación en cada equipo.
+Para usar otro fichero (por ejemplo, para pruebas), se puede poner su ruta completa en la variable de entorno `ACTIVIDAD_LOG`.
+
+Cada línea lleva la fecha y hora, el módulo, el número del registro, la operación y el resultado (`OK` o `Rechazado (código)`). Se apunta al abrir y cerrar la aplicación y en cada alta, modificación, borrado, confirmación o cancelación, siempre después de que conteste el servidor. Desde la aplicación se consulta en **Registro de actividad** (manual de usuario, apartado 10).
+
+`logger.jar` también se puede usar a mano desde PowerShell:
+
+```powershell
+java -jar lib\logger.jar consultar 20
+java -jar lib\logger.jar registrar Clientes 3 "Modificar cliente" OK
+```
+
+El código fuente está en la carpeta `logger` del repositorio, junto con los pasos para compilarlo.
 
 ---
 

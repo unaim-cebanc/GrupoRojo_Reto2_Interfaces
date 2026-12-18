@@ -36,7 +36,7 @@ La documentación técnica sigue el formato [DIVIO](https://documentation.divio.
 
 - Windows 10 u 11.
 - Visual Studio con el SDK de .NET 10 (solo para compilarla; la carpeta de instalación ya lo lleva incluido).
-- Java 25 o posterior en el `PATH` (lo usa el registro de actividad, `lib\logger.jar`).
+- Java 17 o posterior en el `PATH` (lo usa el registro de actividad, `lib\logger.jar`; su código está en `logger/`).
 - La variable de entorno de usuario `API_TOKEN` para poder guardar cambios (apartado 3.3 del manual de instalación).
 - Acceso de red a la API del equipo.
 

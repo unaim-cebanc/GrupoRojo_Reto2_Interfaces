@@ -1,4 +1,4 @@
-# Casos de prueba · Oportunidades, Productos e informe de oportunidades
+# Casos de prueba · Oportunidades, Productos, informe de oportunidades y registro de actividad
 
 Casos para comprobar los módulos de Oportunidades y Productos y el informe de oportunidades. Cada caso dice cómo repetirlo, qué tiene que pasar y qué ha pasado al probarlo.
 
@@ -31,6 +31,13 @@ Casos para comprobar los módulos de Oportunidades y Productos y el informe de o
 | CP-15 | Productos: búsqueda por nombre e id, y solo con existencias | ⚠️ Correcto en parte |
 | CP-16 | Manejo con teclado | ✅ Correcto |
 | CP-17 | Perder una oportunidad cancela sus presupuestos abiertos | ✅ Correcto |
+| CP-18 | Registro: el fichero no existe | ✅ Correcto |
+| CP-19 | Registro: escrituras seguidas | ✅ Correcto |
+| CP-20 | Registro: leer las últimas entradas | ✅ Correcto |
+| CP-21 | Registro: errores de acceso y de argumentos | ✅ Correcto |
+| CP-22 | Registro: las operaciones se apuntan después de que conteste el servidor | ✅ Correcto |
+| CP-23 | Registro: consultar y exportar a HTML desde la aplicación | ✅ Correcto |
+| CP-24 | Registro: equipo sin Java | ✅ Correcto |
 
 ---
 
@@ -193,3 +200,64 @@ Casos para comprobar los módulos de Oportunidades y Productos y el informe de o
 - **Esperado:** la oportunidad deja de verse entre las activas y sale con el filtro Perdida. Su presupuesto pasa a **Cancelado**: no se borra, se conserva marcado como cancelado.
 - **Observado:** la nº 8 (con el presupuesto 10 en Borrador) se puso Perdida con el motivo "El cliente ha encontrado un precio más bajo en otra tienda.". Desaparece de las activas ("1 perdida(s) oculta(s)" pasa a 2) y en el servidor el presupuesto 10 queda **Cancelado**.
 - **Conclusión:** Correcto.
+
+---
+
+## Registro de actividad
+
+Probado el 18/12/2026 con la rama `feature/registro-actividad`. Para no mezclar las pruebas con el registro real, en CP-18 a CP-21 la variable `ACTIVIDAD_LOG` apuntaba a una carpeta de pruebas (`...\cp\logs\actividad.log`) y el jar se lanzó a mano desde PowerShell.
+
+### CP-18 · Registro: el fichero no existe
+
+- **Pasos:** con la carpeta `cp` sin crear, ejecutar `java -jar logger.jar consultar` y después `java -jar logger.jar registrar Presupuestos 1 "Crear presupuesto" OK`.
+- **Esperado:** consultar no da error, simplemente no devuelve nada. Al registrar se crean la carpeta `cp\logs` y el fichero `actividad.log`.
+- **Observado:** consultar no escribe nada y termina con código 0; la carpeta sigue sin existir. Al registrar aparecen la carpeta y el fichero con la primera línea.
+- **Conclusión:** Correcto.
+
+### CP-19 · Registro: escrituras seguidas
+
+- **Pasos:** registrar tres presupuestos seguidos y después `registrar Clientes 4 "Nombre | raro" "Rechazado (409)"`.
+- **Esperado:** quedan las cuatro líneas, en orden y sin borrar las anteriores. La barra `|` que venía en el texto no rompe la línea.
+- **Observado:** el fichero tiene las cuatro líneas en orden. La última queda como `Clientes | 4 | Nombre / raro | Rechazado (409)`.
+- **Conclusión:** Correcto.
+
+### CP-20 · Registro: leer las últimas entradas
+
+- **Pasos:** con las cuatro líneas de CP-19, ejecutar `java -jar logger.jar consultar 2`.
+- **Esperado:** salen solo las dos últimas, la más antigua primero.
+- **Observado:** salen la del presupuesto 3 y la del cliente 4. Código 0.
+- **Conclusión:** Correcto.
+
+### CP-21 · Registro: errores de acceso y de argumentos
+
+- **Pasos:**
+  1. Marcar `actividad.log` como solo lectura y registrar una entrada.
+  2. Ejecutar `consultar 0`.
+  3. Ejecutar una operación que no existe (`borrar`).
+- **Esperado:** ninguno se queda colgado ni muestra un error de Java sin explicar. Cada caso dice qué ha pasado y termina con un código distinto de 0.
+- **Observado:**
+  1. "No se ha podido usar el fichero ...actividad.log: no hay permiso para leerlo o escribirlo (puede que sea de solo lectura o que lo tenga abierto otro programa)." Código 1.
+  2. "La cantidad de entradas tiene que ser un número mayor que 0." Código 2.
+  3. "Operación desconocida: borrar" y la forma de uso. Código 2.
+- **Conclusión:** Correcto.
+
+### CP-22 · Registro: las operaciones se apuntan después de que conteste el servidor
+
+- **Pasos:** abrir la aplicación, guardar el cliente 2 sin cambiar nada y cerrar. Volver a abrirla sin la variable `API_TOKEN` e intentar guardar el cliente 1.
+- **Esperado:** se apuntan la apertura, el cliente 2 con `OK`, el cierre, la nueva apertura y el cliente 1 con el código con el que lo ha rechazado el servidor.
+- **Observado:** en el fichero quedan, en orden: Inicio de la aplicación, `Clientes | 2 | Modificar cliente | OK`, Inicio de la aplicación, `Clientes | 1 | Modificar cliente | Rechazado (401)` y Cierre de la aplicación. El cliente 2 queda igual en el servidor.
+- **Conclusión:** Correcto.
+
+### CP-23 · Registro: consultar y exportar a HTML desde la aplicación
+
+- **Pasos:** en la ventana principal, abrir **Registro de actividad**, mirar la tabla y pulsar **Exportar a HTML**.
+- **Esperado:** se ven las últimas entradas con la más reciente arriba y la rechazada en rojo. El HTML tiene las mismas filas y el mismo orden.
+- **Observado:** la pantalla muestra "4 entradas (1 con error)" y la ruta del fichero; la fila del 401 sale en rojo. El HTML guardado tiene las 4 filas en el mismo orden, "Correctas / con error: 3 / 1" y la fecha en la que se generó.
+- **Conclusión:** Correcto. Antes de esta prueba la exportación daba un error de conversión: el nombre de la función que escapa el HTML coincidía con el de una variable (en Visual Basic no se distinguen mayúsculas). Se cambió el nombre y se volvió a probar.
+
+### CP-24 · Registro: equipo sin Java
+
+- **Pasos:** abrir la aplicación con un `PATH` en el que no hay Java.
+- **Esperado:** la aplicación avisa de que no puede apuntar la actividad, pero se abre y funciona.
+- **Observado:** sale una sola vez el aviso "No se ha podido apuntar la actividad en el registro (actividad.log). La aplicación sigue funcionando con normalidad." y "No se ha encontrado Java en este equipo. Instala Java 17 o una versión posterior y vuelve a abrir la aplicación." Después la ventana principal funciona con normalidad.
+- **Conclusión:** Correcto. Antes de este cambio, sin Java la aplicación fallaba al arrancar.
