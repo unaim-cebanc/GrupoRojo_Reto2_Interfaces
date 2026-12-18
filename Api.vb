@@ -158,6 +158,7 @@ Public Module Api
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await http.PostAsync(Clientes, contenido)
                     Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    Await RegistroActividad.RegistrarAsync("Clientes", IdDe(cuerpo), "Crear cliente", Resultado(respuesta))
                     If respuesta.IsSuccessStatusCode Then
                         MessageBox.Show("El cliente se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
                     Else
@@ -195,6 +196,7 @@ Public Module Api
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using res As HttpResponseMessage = Await http.PutAsync(Clientes & datos.id, contenido)
                     Dim cuerpo As String = Await res.Content.ReadAsStringAsync()
+                    Await RegistroActividad.RegistrarAsync("Clientes", cliente.Id.ToString(), "Modificar cliente", Resultado(res))
                     If res.IsSuccessStatusCode Then
                         MessageBox.Show("El cliente se ha modificado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
                     Else
@@ -260,6 +262,7 @@ Public Module Api
         Dim json As String = JsonSerializer.Serialize(datos)
         Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
             Using respuesta As HttpResponseMessage = Await http.PostAsync(Oportunidades & idOportunidad.ToString() & "/actuaciones", contenido)
+                Await RegistroActividad.RegistrarAsync("Seguimiento", idOportunidad.ToString(), $"Añadir actuación ({tipo})", Resultado(respuesta))
                 If Not respuesta.IsSuccessStatusCode Then
                     Dim mensaje As String = Await LeerErrorAsync(respuesta)
                     Throw New HttpRequestException($"Error {CInt(respuesta.StatusCode)}: {mensaje}")
@@ -292,6 +295,11 @@ Public Module Api
                 Using respuesta As HttpResponseMessage = Await If(esNueva,
                         http.PostAsync(Oportunidades, contenido),
                         http.PutAsync(Oportunidades & oportunidad.Id.ToString(), contenido))
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    Await RegistroActividad.RegistrarAsync("Oportunidades",
+                                                           If(esNueva, IdDe(cuerpo), oportunidad.Id.ToString()),
+                                                           If(esNueva, "Crear oportunidad", $"Modificar oportunidad (etapa {oportunidad.Etapa})"),
+                                                           Resultado(respuesta))
                     If respuesta.IsSuccessStatusCode Then
                         MessageBox.Show($"La oportunidad se ha {If(esNueva, "creado", "modificado")} correctamente", "OK",
                                         MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -357,6 +365,9 @@ Public Module Api
         Try
             Dim http = Await ConexionApi.ObtenerConexionAsync()
             Using respuesta As HttpResponseMessage = Await http.DeleteAsync(ruta)
+                Await RegistroActividad.RegistrarAsync(If(recurso = "cliente", "Clientes", "Oportunidades"),
+                                                       ruta.Substring(ruta.LastIndexOf("/"c) + 1),
+                                                       $"Eliminar {recurso}", Resultado(respuesta))
                 If respuesta.IsSuccessStatusCode Then Return True
                 Dim mensaje As String = Await LeerErrorAsync(respuesta)
                 Select Case respuesta.StatusCode
@@ -379,6 +390,26 @@ Public Module Api
                             MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
         Return False
+    End Function
+
+    ' La API devuelve el recurso creado; de ahí sale el id que se apunta en el registro de actividad
+    Private Function IdDe(cuerpo As String) As String
+        Try
+            Using doc As JsonDocument = JsonDocument.Parse(cuerpo)
+                Dim id As JsonElement
+                If doc.RootElement.ValueKind = JsonValueKind.Object AndAlso doc.RootElement.TryGetProperty("id", id) Then
+                    Return id.ToString()
+                End If
+            End Using
+        Catch ex As JsonException
+        End Try
+        Return "-"
+    End Function
+
+    ' Lo que se apunta como resultado: OK, o el código con el que el servidor lo ha rechazado
+    Private Function Resultado(respuesta As HttpResponseMessage) As String
+        If respuesta.IsSuccessStatusCode Then Return "OK"
+        Return $"Rechazado ({CInt(respuesta.StatusCode)})"
     End Function
 
     ' La API devuelve los errores como {"error": "texto"}; si no viene así se enseña el cuerpo tal cual
@@ -446,11 +477,12 @@ Public Module Api
         Try
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await http.PostAsync(Pedidos, contenido)
+                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
+                    Await RegistroActividad.RegistrarAsync("Presupuestos", IdDe(cuerpo), "Crear presupuesto", Resultado(respuesta))
                     If respuesta.IsSuccessStatusCode Then
                         MessageBox.Show("El presupuesto se ha creado correctamente", "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
                         Return True
                     End If
-                    Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
                     MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
                                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                 End Using
@@ -493,6 +525,7 @@ Public Module Api
         Try
             Using contenido As New StringContent(json, Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await http.PutAsync(Pedidos & id.ToString(), contenido)
+                    Await RegistroActividad.RegistrarAsync("Presupuestos", id.ToString(), "Modificar presupuesto", Resultado(respuesta))
                     If respuesta.IsSuccessStatusCode Then
                         MessageBox.Show("El presupuesto se ha modificado correctamente", "OK",
                                         MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -516,20 +549,24 @@ Public Module Api
     ' Confirmar presupuesto para que pase a pedido (ajusta la ruta si tu compañero la llamó distinto)
     Public Async Function ConfirmarPresupuestoAsync(id As Integer) As Task(Of Boolean)
         Return Await EjecutarAccionPresupuestoAsync(Pedidos & id.ToString() & "/confirmar",
-                                                    "El presupuesto se ha confirmado y pasado a pedido.")
+                                                    "El presupuesto se ha confirmado y pasado a pedido.",
+                                                    "Pedidos", "Confirmar pedido", id)
     End Function
 
     ' Cancelar presupuesto (queda marcado como Cancelado en la API y no se borra)
     Public Async Function CancelarPresupuestoAsync(id As Integer) As Task(Of Boolean)
         Return Await EjecutarAccionPresupuestoAsync(Pedidos & id.ToString() & "/cancelar",
-                                                    "El presupuesto se ha marcado como Cancelado.")
+                                                    "El presupuesto se ha marcado como Cancelado.",
+                                                    "Presupuestos", "Cancelar presupuesto", id)
     End Function
 
-    Private Async Function EjecutarAccionPresupuestoAsync(ruta As String, mensajeOk As String) As Task(Of Boolean)
+    Private Async Function EjecutarAccionPresupuestoAsync(ruta As String, mensajeOk As String,
+                                                          modulo As String, operacion As String, id As Integer) As Task(Of Boolean)
         Try
             Dim http = Await ConexionApi.ObtenerConexionAsync()
             Using contenido As New StringContent("{}", Encoding.UTF8, "application/json")
                 Using respuesta As HttpResponseMessage = Await http.PostAsync(ruta, contenido)
+                    Await RegistroActividad.RegistrarAsync(modulo, id.ToString(), operacion, Resultado(respuesta))
                     If respuesta.IsSuccessStatusCode Then
                         MessageBox.Show(mensajeOk, "OK", MessageBoxButtons.OK, MessageBoxIcon.Information)
                         Return True
@@ -553,6 +590,7 @@ Public Module Api
         Dim http = Await ConexionApi.ObtenerConexionAsync()
         Try
             Using respuesta As HttpResponseMessage = Await http.DeleteAsync(Pedidos & id.ToString())
+                Await RegistroActividad.RegistrarAsync("Presupuestos", id.ToString(), "Eliminar presupuesto", Resultado(respuesta))
                 If respuesta.IsSuccessStatusCode Then Return True
                 Dim cuerpo As String = Await respuesta.Content.ReadAsStringAsync()
                 MessageBox.Show($"Error {respuesta.StatusCode} {respuesta.ReasonPhrase}: {Environment.NewLine}{cuerpo}",
